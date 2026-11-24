@@ -97,7 +97,6 @@ Public Class Bullet
         Me.Direction = Direction + Delta * Rnd() - Delta / 2
         InitAppearance()
         IsEnabled = False
-        Background = Textures.bulletin(BulletColor)
     End Sub
     ''' <summary>
     ''' 创建一个自机狙子弹
@@ -117,7 +116,7 @@ Public Class Bullet
         Me.Speed = Speed
         InitAppearance()
         IsEnabled = False
-        Background = Textures.bulletin(BulletColor)
+
 
     End Sub
     Private Sub InitAppearance()
@@ -126,25 +125,54 @@ Public Class Bullet
                 Exit Select
             Case 1, 2, 3, 7
                 SetSize(16, 16, 6)
+                Background = Textures.bulletin(BulletColor)
                 Exit Select
             Case 4, 5, 6, 8, 9, 10
                 SetSize(16, 16, 3)
+                Background = Textures.bulletin(BulletColor)
                 Exit Select
             Case 11, 13, 15, 18
                 SetSize(32, 32, 6)
+                If BulletColor <= 5 Then
+                    Background = Textures.bulletin(BulletColor * 2)
+                Else
+                    Background = Textures.bulletin(BulletColor * 2 + 1)
+                End If
                 Exit Select
             Case 12, 16
                 SetSize(32, 32, 8)
+                If BulletColor <= 5 Then
+                    Background = Textures.bulletin(BulletColor * 2)
+                Else
+                    Background = Textures.bulletin(BulletColor * 2 + 1)
+                End If
                 Exit Select
             Case 14, 17
                 SetSize(32, 32, 3)
+                If BulletColor <= 5 Then
+                    Background = Textures.bulletin(BulletColor * 2)
+                Else
+                    Background = Textures.bulletin(BulletColor * 2 + 1)
+                End If
                 Me_Translate.Y = 8
                 Exit Select
             Case 19
-                SetSize(8, 8, 3)
+                SetSize(8, 8, 2)
+                If BulletColor = 0 Then
+                    Background = Textures.bulletin(1)
+                ElseIf BulletColor = 1 Then
+                    Background = Textures.bulletin(6)
+                ElseIf BulletColor = 2 Then
+                    Background = Textures.bulletin(9)
+                ElseIf BulletColor = 3 Then
+                    Background = Textures.bulletin(14)
+                End If
+                Exit Select
             Case 20
                 SetSize(64, 64, 20)
+                Exit Select
         End Select
+
     End Sub
     Public Overrides Sub Render()
         If Ticks <= 10 Then
@@ -153,13 +181,33 @@ Public Class Bullet
                     Sounds.PlaySound(SoundEffect, 0.2)
                 End If
             End If
+            Me_Scale.ScaleX = 1 + (10 - Ticks) / 10
+            Me_Scale.ScaleY = 1 + (10 - Ticks) / 10
             Opacity = (10 - Ticks) / 10
         ElseIf Ticks = 11 Then
             Opacity = 1
             Background = Textures.bullet(BulletType, BulletColor)
             IsEnabled = True
         ElseIf FadeOutFrame > 0 Then
-            Background = Textures.bulletbreak(BulletColor, FadeOutFrame \ 4)
+            If BulletType >= 11 AndAlso BulletType <= 18 Then
+                If BulletColor <= 5 Then
+                    Background = Textures.bulletbreak(BulletColor * 2, FadeOutFrame \ 4)
+                Else
+                    Background = Textures.bulletbreak(BulletColor * 2 + 1, FadeOutFrame \ 4)
+                End If
+            ElseIf BulletType = 20 Then
+                If BulletColor = 0 Then
+                    Background = Textures.bulletbreak(1, FadeOutFrame \ 4)
+                ElseIf BulletColor = 1 Then
+                    Background = Textures.bulletbreak(6, FadeOutFrame \ 4)
+                ElseIf BulletColor = 2 Then
+                    Background = Textures.bulletbreak(9, FadeOutFrame \ 4)
+                ElseIf BulletColor = 3 Then
+                    Background = Textures.bulletbreak(14, FadeOutFrame \ 4)
+                End If
+            Else
+                Background = Textures.bulletbreak(BulletColor, FadeOutFrame \ 4)
+            End If
             Opacity = (32 - FadeOutFrame) / 32
             Me_Scale.ScaleX = 1 + FadeOutFrame / 16
             Me_Scale.ScaleY = 1 + FadeOutFrame / 16
