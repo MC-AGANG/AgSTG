@@ -14,7 +14,7 @@ Public Class GroupBox
     ''' <summary>
     ''' 当前选中的按钮。
     ''' </summary>
-    Public SelectedIndex As Integer = 0
+    Public Property SelectedIndex As Integer = 0
     Public CV_Main As New Canvas
     ''' <summary>
     ''' 获取或设置组的排布逻辑

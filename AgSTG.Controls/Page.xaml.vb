@@ -21,6 +21,18 @@ Public Class Page
             _Activated = value
             If Activated Then
                 Timer.Act.Add(AddressOf Render)
+                For Each c In Controls
+                    If c.GetType = GetType(GroupBox) Then
+                        Dim gb As GroupBox = c
+                        If gb.Buttons(0) IsNot Nothing Then
+                            For Each bt In gb.Buttons
+                                bt.Selected = False
+                            Next
+                            gb.Buttons(0).Selected = True
+                        End If
+                        gb.SelectedIndex = 0
+                    End If
+                Next
                 FreezeTime = 15
             Else
                 Timer.Act.Remove(AddressOf Render)
