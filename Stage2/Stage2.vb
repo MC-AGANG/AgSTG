@@ -590,6 +590,7 @@ Public Class B1S0E
         HaveUsual = False
         Items = "000000000011111111114"
         SpellName = "卵隐「凤凰伪装」"
+        Illustration = Textures.illustrations(1)(1)
     End Sub
     Public Overrides Sub Render()
         MyBase.Render()
@@ -640,6 +641,7 @@ Public Class B1S1E
         HaveUsual = False
         Items = "000000000011111111114"
         SpellName = "梅印「天仙宣告」"
+        Illustration = Textures.illustrations(1)(1)
     End Sub
     Public Overrides Sub Render()
         MyBase.Render()
@@ -698,6 +700,7 @@ Public Class B2S0E
         HaveUsual = True
         Items = "000000000011111111114"
         SpellName = "式神「八云蓝」"
+        Illustration = Textures.illustrations(1)(1)
     End Sub
     Public Overrides Sub Render()
         MyBase.Render()
@@ -781,6 +784,7 @@ Public Class B2S1E
         HaveUsual = True
         Items = "000000000011111111114"
         SpellName = "式神「八云紫」"
+        Illustration = Textures.illustrations(1)(1)
     End Sub
     Public Overrides Sub Render()
         MyBase.Render()
@@ -1343,6 +1347,7 @@ Public Class B1S0N
         HaveUsual = False
         Items = "000000000011111111114"
         SpellName = "卵隐「凤凰伪装」"
+        Illustration = Textures.illustrations(1)(1)
     End Sub
     Public Overrides Sub Render()
         MyBase.Render()
@@ -1397,6 +1402,7 @@ Public Class B1S1N
         HaveUsual = False
         Items = "000000000011111111114"
         SpellName = "梅印「天仙宣告」"
+        Illustration = Textures.illustrations(1)(1)
     End Sub
     Public Overrides Sub Render()
         MyBase.Render()
@@ -1455,6 +1461,7 @@ Public Class B2S0N
         HaveUsual = True
         Items = "000000000011111111114"
         SpellName = "式神「八云蓝」"
+        Illustration = Textures.illustrations(1)(1)
     End Sub
     Public Overrides Sub Render()
         MyBase.Render()
@@ -1553,6 +1560,7 @@ Public Class B2S1N
         HaveUsual = True
         Items = "000000000011111111114"
         SpellName = "式神「八云紫」"
+        Illustration = Textures.illustrations(1)(1)
     End Sub
     Public Overrides Sub Render()
         MyBase.Render()
@@ -2117,6 +2125,7 @@ Public Class B1S0H
         HaveUsual = False
         Items = "000000000011111111114"
         SpellName = "卵隐「凤凰伪装」"
+        Illustration = Textures.illustrations(1)(1)
     End Sub
     Public Overrides Sub Render()
         MyBase.Render()
@@ -2176,6 +2185,7 @@ Public Class B1S1H
         HaveUsual = False
         Items = "000000000011111111114"
         SpellName = "梅印「天仙宣告」"
+        Illustration = Textures.illustrations(1)(1)
     End Sub
     Public Overrides Sub Render()
         MyBase.Render()
@@ -2234,6 +2244,7 @@ Public Class B2S0H
         HaveUsual = True
         Items = "000000000011111111114"
         SpellName = "式神「八云蓝」"
+        Illustration = Textures.illustrations(1)(1)
     End Sub
     Public Overrides Sub Render()
         MyBase.Render()
@@ -2337,6 +2348,7 @@ Public Class B2S1H
         HaveUsual = True
         Items = "000000000011111111114"
         SpellName = "式神「八云紫」"
+        Illustration = Textures.illustrations(1)(1)
     End Sub
     Public Overrides Sub Render()
         MyBase.Render()
@@ -2911,6 +2923,7 @@ Public Class B1S0L
         HaveUsual = False
         Items = "000000000011111111114"
         SpellName = "卵隐「凤凰伪装」"
+        Illustration = Textures.illustrations(1)(1)
     End Sub
     Public Overrides Sub Render()
         MyBase.Render()
@@ -2976,6 +2989,7 @@ Public Class B1S1L
         HaveUsual = False
         Items = "000000000011111111114"
         SpellName = "梅印「天仙宣告」"
+        Illustration = Textures.illustrations(1)(1)
     End Sub
     Public Overrides Sub Render()
         MyBase.Render()
@@ -3034,6 +3048,7 @@ Public Class B2S0L
         HaveUsual = True
         Items = "000000000011111111114"
         SpellName = "式神「八云蓝」"
+        Illustration = Textures.illustrations(1)(1)
     End Sub
     Public Overrides Sub Render()
         MyBase.Render()
@@ -3144,6 +3159,7 @@ Public Class B2S1L
         HaveUsual = True
         Items = "000000000011111111114"
         SpellName = "式神「八云紫」"
+        Illustration = Textures.illustrations(1)(1)
     End Sub
     Public Overrides Sub Render()
         MyBase.Render()

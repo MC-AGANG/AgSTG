@@ -130,6 +130,13 @@
                 </Rectangle.RenderTransform>
             </Rectangle>
         </Canvas>
+        <Canvas Name="CV_Illustration" Opacity="0">
+            <Rectangle Name="RC_Illustration" Height="448" Width="448" HorizontalAlignment="Center" VerticalAlignment="Center">
+                <Rectangle.Fill>
+                    <ImageBrush x:Name="IB_Illustration" Stretch="Uniform"/>
+                </Rectangle.Fill>
+            </Rectangle>
+        </Canvas>
         <Grid Height="128" Width="256" HorizontalAlignment="Right" VerticalAlignment="Top">
             <Grid.RowDefinitions>
                 <RowDefinition Height="8"/>

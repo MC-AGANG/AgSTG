@@ -119,6 +119,7 @@ Public Class B8S0E
         HaveUsual = True
         Items = "000000000011111111114"
         SpellName = "「生的本能、死的欲望」"
+        Illustration = Textures.illustrations(5)(1)
     End Sub
     Public Overrides Sub Render()
         MyBase.Render()
@@ -172,6 +173,7 @@ Public Class B8S1E
         HaveUsual = True
         Items = "000000000011111111114"
         SpellName = "本能「超我」"
+        Illustration = Textures.illustrations(5)(1)
     End Sub
     Public Overrides Sub Render()
         MyBase.Render()
@@ -231,6 +233,7 @@ Public Class B8S2E
         HaveUsual = True
         Items = "000000000011111111114"
         SpellName = "灵素「接近维克多」"
+        Illustration = Textures.illustrations(5)(1)
     End Sub
     Private c As Double
 
@@ -288,6 +291,7 @@ Public Class B8S3E
         HaveUsual = False
         Items = "000000000011111111114"
         SpellName = "吸魂「渐远的自我」"
+        Illustration = Textures.illustrations(5)(1)
     End Sub
 
     Public Overrides Sub Render()
@@ -343,6 +347,7 @@ Public Class B8S4E
         HaveUsual = False
         Items = "000000000011111111114"
         SpellName = "咀嚼「玛格丽特·马拉」"
+        Illustration = Textures.illustrations(5)(1)
         For i = 0 To 3
             cleared(i) = False
         Next
@@ -867,6 +872,7 @@ Public Class B8S0N
         HaveUsual = True
         Items = "000000000011111111114"
         SpellName = "「生的本能、死的欲望」"
+        Illustration = Textures.illustrations(5)(1)
     End Sub
     Public Overrides Sub Render()
         MyBase.Render()
@@ -920,6 +926,7 @@ Public Class B8S1N
         HaveUsual = True
         Items = "000000000011111111114"
         SpellName = "本能「超我」"
+        Illustration = Textures.illustrations(5)(1)
     End Sub
     Public Overrides Sub Render()
         MyBase.Render()
@@ -979,6 +986,7 @@ Public Class B8S2N
         HaveUsual = True
         Items = "000000000011111111114"
         SpellName = "灵素「接近维克多」"
+        Illustration = Textures.illustrations(5)(1)
     End Sub
     Private c As Double
 
@@ -1036,6 +1044,7 @@ Public Class B8S3N
         HaveUsual = False
         Items = "000000000011111111114"
         SpellName = "吸魂「渐远的自我」"
+        Illustration = Textures.illustrations(5)(1)
     End Sub
 
     Public Overrides Sub Render()
@@ -1091,6 +1100,7 @@ Public Class B8S4N
         HaveUsual = False
         Items = "000000000011111111114"
         SpellName = "咀嚼「玛格丽特·马拉」"
+        Illustration = Textures.illustrations(5)(1)
         For i = 0 To 3
             cleared(i) = False
         Next
@@ -1615,6 +1625,7 @@ Public Class B8S0H
         HaveUsual = True
         Items = "000000000011111111114"
         SpellName = "「生的本能、死的欲望」"
+        Illustration = Textures.illustrations(5)(1)
     End Sub
     Public Overrides Sub Render()
         MyBase.Render()
@@ -1668,6 +1679,7 @@ Public Class B8S1H
         HaveUsual = True
         Items = "000000000011111111114"
         SpellName = "本能「超我」"
+        Illustration = Textures.illustrations(5)(1)
     End Sub
     Public Overrides Sub Render()
         MyBase.Render()
@@ -1729,6 +1741,7 @@ Public Class B8S2H
         HaveUsual = True
         Items = "000000000011111111114"
         SpellName = "灵素「接近维克多」"
+        Illustration = Textures.illustrations(5)(1)
     End Sub
     Private c As Double
 
@@ -1786,6 +1799,7 @@ Public Class B8S3H
         HaveUsual = False
         Items = "000000000011111111114"
         SpellName = "吸魂「渐远的自我」"
+        Illustration = Textures.illustrations(5)(1)
     End Sub
 
     Public Overrides Sub Render()
@@ -1841,6 +1855,7 @@ Public Class B8S4H
         HaveUsual = False
         Items = "000000000011111111114"
         SpellName = "咀嚼「玛格丽特·马拉」"
+        Illustration = Textures.illustrations(5)(1)
         For i = 0 To 3
             cleared(i) = False
         Next
@@ -2365,6 +2380,7 @@ Public Class B8S0L
         HaveUsual = True
         Items = "000000000011111111114"
         SpellName = "「生的本能、死的欲望」"
+        Illustration = Textures.illustrations(5)(1)
     End Sub
     Public Overrides Sub Render()
         MyBase.Render()
@@ -2418,6 +2434,7 @@ Public Class B8S1L
         HaveUsual = True
         Items = "000000000011111111114"
         SpellName = "本能「超我」"
+        Illustration = Textures.illustrations(5)(1)
     End Sub
     Public Overrides Sub Render()
         MyBase.Render()
@@ -2479,6 +2496,7 @@ Public Class B8S2L
         HaveUsual = True
         Items = "000000000011111111114"
         SpellName = "灵素「接近维克多」"
+        Illustration = Textures.illustrations(5)(1)
     End Sub
     Private c As Double
 
@@ -2536,6 +2554,7 @@ Public Class B8S3L
         HaveUsual = False
         Items = "000000000011111111114"
         SpellName = "吸魂「渐远的自我」"
+        Illustration = Textures.illustrations(5)(1)
     End Sub
 
     Public Overrides Sub Render()
@@ -2591,6 +2610,7 @@ Public Class B8S4L
         HaveUsual = False
         Items = "000000000011111111114"
         SpellName = "咀嚼「玛格丽特·马拉」"
+        Illustration = Textures.illustrations(5)(1)
         For i = 0 To 3
             cleared(i) = False
         Next

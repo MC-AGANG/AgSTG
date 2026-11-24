@@ -115,7 +115,7 @@ Public Class CardLabel
             End If
         End If
     End Sub
-    Public Sub Show(CardName As String)
+    Public Sub Show(CardName As String, Optional Illustration As ImageBrush = Nothing)
         Visibility = Visibility.Visible
         Me.cardname.Content = CardName
         bg.Visibility = Visibility.Visible
@@ -132,8 +132,13 @@ Public Class CardLabel
         FadeOutFrame = 0
         failed.Visibility = Visibility.Hidden
         Sounds.PlaySound(Sounds.cat00, 0.8)
+        If Illustration Is Nothing Then
+            IB_Illustration.ImageSource = Nothing
+        Else
+            IB_Illustration.ImageSource = Illustration.ImageSource
+        End If
     End Sub
-    Public Sub Show(CardName As String, history As String)
+    Public Sub Show(CardName As String, history As String, Optional Illustration As ImageBrush = Nothing)
         Visibility = Visibility.Visible
         Me.cardname.Content = CardName
         bg.Visibility = Visibility.Visible
@@ -152,6 +157,11 @@ Public Class CardLabel
         FadeOutFrame = 0
         failed.Visibility = Visibility.Hidden
         Sounds.PlaySound(Sounds.cat00, 0.8)
+        If Illustration Is Nothing Then
+            IB_Illustration.ImageSource = Nothing
+        Else
+            IB_Illustration.ImageSource = Illustration.ImageSource
+        End If
     End Sub
     Public Sub Success()
         FadeOutFrame = 120
@@ -206,5 +216,17 @@ Public Class CardLabel
                 End If
             Next
         Next
+        If FadeInFrame >= 75 Then
+            Canvas.SetLeft(RC_Illustration, 384 - (90 - FadeInFrame) * 25)
+            Canvas.SetTop(RC_Illustration, -75 + (90 - FadeInFrame) * 5)
+            CV_Illustration.Opacity = (90 - FadeInFrame) * 0.06
+        ElseIf FadeInFrame >= 15 Then
+            Canvas.SetLeft(RC_Illustration, 9 - (75 - FadeInFrame) * 4)
+            Canvas.SetTop(RC_Illustration, 75 - FadeInFrame)
+        Else
+            Canvas.SetLeft(RC_Illustration, -231 - (15 - FadeInFrame) * 25)
+            Canvas.SetTop(RC_Illustration, 15 + (15 - FadeInFrame) * 5)
+            CV_Illustration.Opacity = (FadeInFrame - 1) * 0.06
+        End If
     End Sub
 End Class

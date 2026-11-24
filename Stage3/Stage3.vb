@@ -799,6 +799,7 @@ Public Class B4S0E
         HaveUsual = True
         Items = "000000000011111111114"
         SpellName = "一符"
+        Illustration = Textures.illustrations(2)(0)
     End Sub
     Private px, py, pd As Double
     Public Overrides Sub Render()
@@ -873,6 +874,7 @@ Public Class B4S1E
         HaveUsual = True
         Items = "000000000011111111114"
         SpellName = "二符"
+        Illustration = Textures.illustrations(2)(0)
     End Sub
     Private px, py As Double
     Public Overrides Sub Render()
@@ -937,6 +939,7 @@ Public Class B4S2E
         HaveUsual = False
         Items = "000000000011111111114"
         SpellName = "终符"
+        Illustration = Textures.illustrations(2)(0)
     End Sub
     Private px, py As Double
     Public Overrides Sub Render()
@@ -1241,6 +1244,7 @@ Public Class B4S0N
         HaveUsual = True
         Items = "000000000011111111114"
         SpellName = "一符"
+        Illustration = Textures.illustrations(2)(0)
     End Sub
     Private px, py, pd As Double
     Public Overrides Sub Render()
@@ -1315,6 +1319,7 @@ Public Class B4S1N
         HaveUsual = True
         Items = "000000000011111111114"
         SpellName = "二符"
+        Illustration = Textures.illustrations(2)(0)
     End Sub
     Private px, py As Double
     Public Overrides Sub Render()
@@ -1379,6 +1384,7 @@ Public Class B4S2N
         HaveUsual = False
         Items = "000000000011111111114"
         SpellName = "终符"
+        Illustration = Textures.illustrations(2)(0)
     End Sub
     Private px, py As Double
     Public Overrides Sub Render()
@@ -1683,6 +1689,7 @@ Public Class B4S0H
         HaveUsual = True
         Items = "000000000011111111114"
         SpellName = "一符"
+        Illustration = Textures.illustrations(2)(0)
     End Sub
     Private px, py, pd As Double
     Public Overrides Sub Render()
@@ -1757,6 +1764,7 @@ Public Class B4S1H
         HaveUsual = True
         Items = "000000000011111111114"
         SpellName = "二符"
+        Illustration = Textures.illustrations(2)(0)
     End Sub
     Private px, py As Double
     Public Overrides Sub Render()
@@ -1823,6 +1831,7 @@ Public Class B4S2H
         HaveUsual = False
         Items = "000000000011111111114"
         SpellName = "终符"
+        Illustration = Textures.illustrations(2)(0)
     End Sub
     Private px, py As Double
     Public Overrides Sub Render()
@@ -2127,6 +2136,7 @@ Public Class B4S0L
         HaveUsual = True
         Items = "000000000011111111114"
         SpellName = "一符"
+        Illustration = Textures.illustrations(2)(0)
     End Sub
     Private px, py, pd As Double
     Public Overrides Sub Render()
@@ -2201,6 +2211,7 @@ Public Class B4S1L
         HaveUsual = True
         Items = "000000000011111111114"
         SpellName = "二符"
+        Illustration = Textures.illustrations(2)(0)
     End Sub
     Private px, py As Double
     Public Overrides Sub Render()
@@ -2267,6 +2278,7 @@ Public Class B4S2L
         HaveUsual = False
         Items = "000000000011111111114"
         SpellName = "终符"
+        Illustration = Textures.illustrations(2)(0)
     End Sub
     Private px, py As Double
     Public Overrides Sub Render()

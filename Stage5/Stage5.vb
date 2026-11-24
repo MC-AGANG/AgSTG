@@ -100,6 +100,7 @@ Public Class B7S0E
         HaveUsual = False
         Items = "000000000011111111114"
         SpellName = "人智剑「天女返」"
+        Illustration = Textures.illustrations(4)(0)
     End Sub
 
     Public Overrides Sub Render()
@@ -143,6 +144,7 @@ Public Class B7S1E
         HaveUsual = False
         Items = "000000000011111111114"
         SpellName = "樱花剑「闪闪散华」"
+        Illustration = Textures.illustrations(4)(0)
     End Sub
     Private tx, ty As Double
     Public Overrides Sub Render()
@@ -205,6 +207,7 @@ Public Class B7S2E
         HaveUsual = False
         Items = "000000000011111111114"
         SpellName = "断想剑「草木成佛斩」"
+        Illustration = Textures.illustrations(4)(0)
     End Sub
     Public Overrides Sub Render()
         MyBase.Render()
@@ -247,6 +250,7 @@ Public Class B7S3E
         HaveUsual = False
         Items = "000000000011111111114"
         SpellName = "瞑斩「楼观赐我斩断弹幕之心眼」"
+        Illustration = Textures.illustrations(4)(0)
     End Sub
     Private ry As Double
     Private rd As Double
@@ -329,6 +333,7 @@ Public Class B7S4E
         HaveUsual = False
         Items = "000000000011111111114"
         SpellName = "空观剑「六根清净斩」"
+        Illustration = Textures.illustrations(4)(0)
     End Sub
     Private Activated As Boolean = False
     Private px, py As Double
@@ -526,6 +531,7 @@ Public Class B7S0N
         HaveUsual = False
         Items = "000000000011111111114"
         SpellName = "人智剑「天女返」"
+        Illustration = Textures.illustrations(4)(0)
     End Sub
 
     Public Overrides Sub Render()
@@ -569,6 +575,7 @@ Public Class B7S1N
         HaveUsual = False
         Items = "000000000011111111114"
         SpellName = "樱花剑「闪闪散华」"
+        Illustration = Textures.illustrations(4)(0)
     End Sub
     Private tx, ty As Double
     Public Overrides Sub Render()
@@ -631,6 +638,7 @@ Public Class B7S2N
         HaveUsual = False
         Items = "000000000011111111114"
         SpellName = "断想剑「草木成佛斩」"
+        Illustration = Textures.illustrations(4)(0)
     End Sub
     Public Overrides Sub Render()
         MyBase.Render()
@@ -673,6 +681,7 @@ Public Class B7S3N
         HaveUsual = False
         Items = "000000000011111111114"
         SpellName = "瞑斩「楼观赐我斩断弹幕之心眼」"
+        Illustration = Textures.illustrations(4)(0)
     End Sub
     Private ry As Double
     Private rd As Double
@@ -771,6 +780,7 @@ Public Class B7S4N
         HaveUsual = False
         Items = "000000000011111111114"
         SpellName = "空观剑「六根清净斩」"
+        Illustration = Textures.illustrations(4)(0)
     End Sub
     Private Activated As Boolean = False
     Private px, py As Double
@@ -967,6 +977,7 @@ Public Class B7S0H
         HaveUsual = False
         Items = "000000000011111111114"
         SpellName = "人智剑「天女返」"
+        Illustration = Textures.illustrations(4)(0)
     End Sub
 
     Public Overrides Sub Render()
@@ -1010,6 +1021,7 @@ Public Class B7S1H
         HaveUsual = False
         Items = "000000000011111111114"
         SpellName = "樱花剑「闪闪散华」"
+        Illustration = Textures.illustrations(4)(0)
     End Sub
     Private tx, ty As Double
     Public Overrides Sub Render()
@@ -1072,6 +1084,7 @@ Public Class B7S2H
         HaveUsual = False
         Items = "000000000011111111114"
         SpellName = "断想剑「草木成佛斩」"
+        Illustration = Textures.illustrations(4)(0)
     End Sub
     Public Overrides Sub Render()
         MyBase.Render()
@@ -1114,6 +1127,7 @@ Public Class B7S3H
         HaveUsual = False
         Items = "000000000011111111114"
         SpellName = "瞑斩「楼观赐我斩断弹幕之心眼」"
+        Illustration = Textures.illustrations(4)(0)
     End Sub
     Private ry As Double
     Private rd As Double
@@ -1212,6 +1226,7 @@ Public Class B7S4H
         HaveUsual = False
         Items = "000000000011111111114"
         SpellName = "空观剑「六根清净斩」"
+        Illustration = Textures.illustrations(4)(0)
     End Sub
     Private Activated As Boolean = False
     Private px, py As Double
@@ -1408,6 +1423,7 @@ Public Class B7S0L
         HaveUsual = False
         Items = "000000000011111111114"
         SpellName = "人智剑「天女返」"
+        Illustration = Textures.illustrations(4)(0)
     End Sub
 
     Public Overrides Sub Render()
@@ -1451,6 +1467,7 @@ Public Class B7S1L
         HaveUsual = False
         Items = "000000000011111111114"
         SpellName = "樱花剑「闪闪散华」"
+        Illustration = Textures.illustrations(4)(0)
     End Sub
     Private tx, ty As Double
     Public Overrides Sub Render()
@@ -1513,6 +1530,7 @@ Public Class B7S2L
         HaveUsual = False
         Items = "000000000011111111114"
         SpellName = "断想剑「草木成佛斩」"
+        Illustration = Textures.illustrations(4)(0)
     End Sub
     Public Overrides Sub Render()
         MyBase.Render()
@@ -1555,6 +1573,7 @@ Public Class B7S3L
         HaveUsual = False
         Items = "000000000011111111114"
         SpellName = "瞑斩「楼观赐我斩断弹幕之心眼」"
+        Illustration = Textures.illustrations(4)(0)
     End Sub
     Private ry As Double
     Private rd As Double
@@ -1653,6 +1672,7 @@ Public Class B7S4L
         HaveUsual = False
         Items = "000000000011111111114"
         SpellName = "空观剑「六根清净斩」"
+        Illustration = Textures.illustrations(4)(0)
     End Sub
     Private Activated As Boolean = False
     Private px, py As Double

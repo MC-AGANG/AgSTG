@@ -77,6 +77,11 @@ Public MustInherit Class SpellCard
     ''' </summary>
     ''' <returns></returns>
     Public Property SpellName As String
+    ''' <summary>
+    ''' 获取或设置符卡对应Boss的立绘
+    ''' </summary>
+    ''' <returns></returns>
+    Public Property Illustration As ImageBrush = Nothing
     Public StagePercent() As Double
     ''' <summary>
     ''' 控制符卡的行为<br/>
@@ -97,14 +102,14 @@ Public MustInherit Class SpellCard
                     Dim flag As Boolean = False
                     For Each sc In STG.ScoreRecord.SpellCards
                         If sc.ClassName = Me.GetType.Name AndAlso sc.SpellName = SpellName Then
-                            STG.SpellCardLabel.Show(SpellName, sc.Success & "/" & sc.Total)
+                            STG.SpellCardLabel.Show(SpellName, sc.Success & "/" & sc.Total, Illustration)
                             flag = True
                             Exit For
                         End If
                     Next
                     If Not flag Then
                         STG.ScoreRecord.SpellCards.Add(New Core.SpellCardHistory With {.ClassName = Me.GetType.Name, .SpellName = SpellName, .Total = 0, .Success = 0})
-                        STG.SpellCardLabel.Show(SpellName, "0/0")
+                        STG.SpellCardLabel.Show(SpellName, "0/0", Illustration)
                     End If
                 Else
                     STG.SpellCardLabel.Show(SpellName)
