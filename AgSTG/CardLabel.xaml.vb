@@ -219,14 +219,14 @@ Public Class CardLabel
         If FadeInFrame >= 75 Then
             Canvas.SetLeft(RC_Illustration, 384 - (90 - FadeInFrame) * 25)
             Canvas.SetTop(RC_Illustration, -75 + (90 - FadeInFrame) * 5)
-            CV_Illustration.Opacity = (90 - FadeInFrame) * 0.06
+            CV_Illustration.Opacity = (90 - FadeInFrame) * 0.05
         ElseIf FadeInFrame >= 15 Then
             Canvas.SetLeft(RC_Illustration, 9 - (75 - FadeInFrame) * 4)
             Canvas.SetTop(RC_Illustration, 75 - FadeInFrame)
         Else
             Canvas.SetLeft(RC_Illustration, -231 - (15 - FadeInFrame) * 25)
             Canvas.SetTop(RC_Illustration, 15 + (15 - FadeInFrame) * 5)
-            CV_Illustration.Opacity = (FadeInFrame - 1) * 0.06
+            CV_Illustration.Opacity = (FadeInFrame - 1) * 0.05
         End If
     End Sub
 End Class

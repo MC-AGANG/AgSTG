@@ -62,6 +62,7 @@ Public Class TitlePage
             STG.Stages.Add(New Stage4.Stage4(rf.Difficulty))
             STG.Stages.Add(New Stage5.Stage5(rf.Difficulty))
             STG.Stages.Add(New Stage6.Stage6(rf.Difficulty))
+            STG.Difficulty = rf.Difficulty
             STG.Reset()
             MW.GP.PropertyBoard.SetDifficulty(rf.Difficulty)
             Page.Activated = False

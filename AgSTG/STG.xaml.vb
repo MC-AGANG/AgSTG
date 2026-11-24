@@ -275,7 +275,16 @@ Public Class STG
         Spell = 3
         SpellPiece = 0
         Graze = 0
-        PointValue = 10000
+        Select Case Difficulty
+            Case Difficulty.Easy
+                PointValue = 5000
+            Case Difficulty.Normal
+                PointValue = 10000
+            Case Difficulty.Hard
+                PointValue = 15000
+            Case Difficulty.Lunatic
+                PointValue = 20000
+        End Select
         Power = 100
         If Not ReplayMode Then
             Replays.Clear()

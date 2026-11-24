@@ -113,7 +113,7 @@ Public Class B8S0E
         Type = SpellType.Life
         UsualHP = 3200
         UsualTime = 2400
-        SpellHP = 2800
+        SpellHP = 3200
         SpellTime = 2700
         Score = 8000000
         HaveUsual = True
@@ -167,7 +167,7 @@ Public Class B8S1E
         Type = SpellType.Life
         UsualHP = 3200
         UsualTime = 2400
-        SpellHP = 2800
+        SpellHP = 3200
         SpellTime = 2700
         Score = 8000000
         HaveUsual = True
@@ -227,7 +227,7 @@ Public Class B8S2E
         Type = SpellType.Life
         UsualHP = 3200
         UsualTime = 2400
-        SpellHP = 2800
+        SpellHP = 3200
         SpellTime = 2700
         Score = 8000000
         HaveUsual = True
@@ -285,7 +285,7 @@ Public Class B8S3E
     Public Sub New(owner As Enemy.Boss)
         MyBase.New(owner)
         Type = SpellType.Life
-        SpellHP = 3200
+        SpellHP = 3600
         SpellTime = 2700
         Score = 8000000
         HaveUsual = False
@@ -866,7 +866,7 @@ Public Class B8S0N
         Type = SpellType.Life
         UsualHP = 3200
         UsualTime = 2400
-        SpellHP = 2800
+        SpellHP = 3200
         SpellTime = 2700
         Score = 8000000
         HaveUsual = True
@@ -920,7 +920,7 @@ Public Class B8S1N
         Type = SpellType.Life
         UsualHP = 3200
         UsualTime = 2400
-        SpellHP = 2800
+        SpellHP = 3200
         SpellTime = 2700
         Score = 8000000
         HaveUsual = True
@@ -980,7 +980,7 @@ Public Class B8S2N
         Type = SpellType.Life
         UsualHP = 3200
         UsualTime = 2400
-        SpellHP = 2800
+        SpellHP = 3200
         SpellTime = 2700
         Score = 8000000
         HaveUsual = True
@@ -1038,7 +1038,7 @@ Public Class B8S3N
     Public Sub New(owner As Enemy.Boss)
         MyBase.New(owner)
         Type = SpellType.Life
-        SpellHP = 3200
+        SpellHP = 3600
         SpellTime = 2700
         Score = 8000000
         HaveUsual = False
@@ -1619,7 +1619,7 @@ Public Class B8S0H
         Type = SpellType.Life
         UsualHP = 3200
         UsualTime = 2400
-        SpellHP = 2800
+        SpellHP = 3200
         SpellTime = 2700
         Score = 8000000
         HaveUsual = True
@@ -1673,7 +1673,7 @@ Public Class B8S1H
         Type = SpellType.Life
         UsualHP = 3200
         UsualTime = 2400
-        SpellHP = 2800
+        SpellHP = 3200
         SpellTime = 2700
         Score = 8000000
         HaveUsual = True
@@ -1735,7 +1735,7 @@ Public Class B8S2H
         Type = SpellType.Life
         UsualHP = 3200
         UsualTime = 2400
-        SpellHP = 2800
+        SpellHP = 3200
         SpellTime = 2700
         Score = 8000000
         HaveUsual = True
@@ -1793,7 +1793,7 @@ Public Class B8S3H
     Public Sub New(owner As Enemy.Boss)
         MyBase.New(owner)
         Type = SpellType.Life
-        SpellHP = 3200
+        SpellHP = 3600
         SpellTime = 2700
         Score = 8000000
         HaveUsual = False
@@ -2374,7 +2374,7 @@ Public Class B8S0L
         Type = SpellType.Life
         UsualHP = 3200
         UsualTime = 2400
-        SpellHP = 2800
+        SpellHP = 3200
         SpellTime = 2700
         Score = 8000000
         HaveUsual = True
@@ -2428,7 +2428,7 @@ Public Class B8S1L
         Type = SpellType.Life
         UsualHP = 3200
         UsualTime = 2400
-        SpellHP = 2800
+        SpellHP = 3200
         SpellTime = 2700
         Score = 8000000
         HaveUsual = True
@@ -2490,7 +2490,7 @@ Public Class B8S2L
         Type = SpellType.Life
         UsualHP = 3200
         UsualTime = 2400
-        SpellHP = 2800
+        SpellHP = 3200
         SpellTime = 2700
         Score = 8000000
         HaveUsual = True
@@ -2548,7 +2548,7 @@ Public Class B8S3L
     Public Sub New(owner As Enemy.Boss)
         MyBase.New(owner)
         Type = SpellType.Life
-        SpellHP = 3200
+        SpellHP = 3600
         SpellTime = 2700
         Score = 8000000
         HaveUsual = False
