@@ -120,7 +120,7 @@ Public Class DataPage
                 Next
             End If
         Next
-        Page.FreezeTime = 15
+        Page.FreezeTime = 10
     End Sub
     Private Sub Action()
         If KeyState.Bomb OrElse KeyState.Escape Then

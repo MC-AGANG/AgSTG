@@ -235,6 +235,7 @@ Public Class Item
                 Exit Select
             Case 2
                 STG.PointValue += 10
+                STG.Score += (STG.Graze \ 10) * 10
                 Clear()
                 Exit Select
             Case 3
@@ -320,7 +321,7 @@ Public Enum ItemType
     ''' </summary>
     Point = 1
     ''' <summary>
-    ''' 信仰点
+    ''' 消弹道具
     ''' </summary>
     PointValue = 2
     ''' <summary>
