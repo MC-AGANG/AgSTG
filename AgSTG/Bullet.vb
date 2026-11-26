@@ -125,54 +125,46 @@ Public Class Bullet
                 Exit Select
             Case 1, 2, 3, 7
                 SetSize(16, 16, 6)
-                Background = Textures.bulletin(BulletColor)
                 Exit Select
             Case 4, 5, 6, 8, 9, 10
                 SetSize(16, 16, 3)
-                Background = Textures.bulletin(BulletColor)
                 Exit Select
-            Case 11, 13, 15, 18
+            Case 33, 35, 37, 40
                 SetSize(32, 32, 6)
-                If BulletColor <= 5 Then
-                    Background = Textures.bulletin(BulletColor * 2)
-                Else
-                    Background = Textures.bulletin(BulletColor * 2 + 1)
-                End If
                 Exit Select
-            Case 12, 16
+            Case 34, 38
                 SetSize(32, 32, 8)
-                If BulletColor <= 5 Then
-                    Background = Textures.bulletin(BulletColor * 2)
-                Else
-                    Background = Textures.bulletin(BulletColor * 2 + 1)
-                End If
                 Exit Select
-            Case 14, 17
+            Case 36, 39
                 SetSize(32, 32, 3)
-                If BulletColor <= 5 Then
-                    Background = Textures.bulletin(BulletColor * 2)
-                Else
-                    Background = Textures.bulletin(BulletColor * 2 + 1)
-                End If
                 Me_Translate.Y = 8
                 Exit Select
-            Case 19
+            Case 11
                 SetSize(8, 8, 2)
-                If BulletColor = 0 Then
-                    Background = Textures.bulletin(1)
-                ElseIf BulletColor = 1 Then
-                    Background = Textures.bulletin(6)
-                ElseIf BulletColor = 2 Then
-                    Background = Textures.bulletin(9)
-                ElseIf BulletColor = 3 Then
-                    Background = Textures.bulletin(14)
-                End If
                 Exit Select
-            Case 20
+            Case 65
                 SetSize(64, 64, 20)
                 Exit Select
         End Select
-
+        If BulletType <= 32 Then
+            Background = Textures.bulletin(BulletColor)
+        ElseIf BulletType <= 64 Then
+            If BulletColor <= 5 Then
+                Background = Textures.bulletin(BulletColor * 2)
+            Else
+                Background = Textures.bulletin(BulletColor * 2 + 1)
+            End If
+        Else
+            If BulletColor = 0 Then
+                Background = Textures.bulletin(1)
+            ElseIf BulletColor = 1 Then
+                Background = Textures.bulletin(6)
+            ElseIf BulletColor = 2 Then
+                Background = Textures.bulletin(9)
+            ElseIf BulletColor = 3 Then
+                Background = Textures.bulletin(14)
+            End If
+        End If
     End Sub
     Public Overrides Sub Render()
         If Ticks <= 10 Then
@@ -189,13 +181,15 @@ Public Class Bullet
             Background = Textures.bullet(BulletType, BulletColor)
             IsEnabled = True
         ElseIf FadeOutFrame > 0 Then
-            If BulletType >= 11 AndAlso BulletType <= 18 Then
+            If BulletType <= 32 Then
+                Background = Textures.bulletbreak(BulletColor, FadeOutFrame \ 4)
+            ElseIf Bullettype <= 64 Then
                 If BulletColor <= 5 Then
                     Background = Textures.bulletbreak(BulletColor * 2, FadeOutFrame \ 4)
                 Else
                     Background = Textures.bulletbreak(BulletColor * 2 + 1, FadeOutFrame \ 4)
                 End If
-            ElseIf BulletType = 20 Then
+            Else
                 If BulletColor = 0 Then
                     Background = Textures.bulletbreak(1, FadeOutFrame \ 4)
                 ElseIf BulletColor = 1 Then
@@ -205,8 +199,6 @@ Public Class Bullet
                 ElseIf BulletColor = 3 Then
                     Background = Textures.bulletbreak(14, FadeOutFrame \ 4)
                 End If
-            Else
-                Background = Textures.bulletbreak(BulletColor, FadeOutFrame \ 4)
             End If
             Opacity = (32 - FadeOutFrame) / 32
             Me_Scale.ScaleX = 1 + FadeOutFrame / 16
@@ -228,7 +220,7 @@ Public Class Bullet
         X += Speed * Sin(Direction / 180 * PI)
         Y -= Speed * Cos(Direction / 180 * PI)
         Judge()
-        If BulletType = 10 Or BulletType = 11 Or BulletType = 20 Then
+        If BulletType = 10 Or BulletType = 33 Or BulletType = 65 Then
             Me_Rotate.Angle += 8
         Else
             Me_Rotate.Angle = Direction
@@ -406,6 +398,8 @@ Public Enum BulletType As Byte
     ''' 请勿通过Bullet类创建激光，应使用Bullet.Laser
     ''' </summary>
     激光 = 0
+
+    '1~32：小型子弹（16色）
     鳞弹 = 1
     环弹 = 2
     小玉 = 3
@@ -416,16 +410,20 @@ Public Enum BulletType As Byte
     座药 = 8
     黑心弹 = 9
     小星弹 = 10
-    星弹 = 11
-    中玉 = 12
-    蝶弹 = 13
-    刀弹 = 14
-    椭弹 = 15
-    心弹 = 16
-    箭头 = 17
-    小光玉 = 18
-    点弹 = 19
-    大玉 = 20
+    点弹 = 11
+
+    '33~64：中型子弹(8色)
+    星弹 = 33
+    中玉 = 34
+    蝶弹 = 35
+    刀弹 = 36
+    椭弹 = 37
+    心弹 = 38
+    箭头 = 39
+    小光玉 = 40
+
+    '65~96：大型子弹（4色）
+    大玉 = 65
 End Enum
 Public Enum BulletColor As Byte
     灰 = 0

@@ -673,173 +673,233 @@
   <data name="bullet1107" type="System.Resources.ResXFileRef, System.Windows.Forms">
     <value>Resources\bullet1107.png;System.Byte[], mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
-  <data name="bullet1200" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>Resources\bullet1200.png;System.Byte[], mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  <data name="bullet1108" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>Resources\bullet1108.png;System.Byte[], mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
-  <data name="bullet1201" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>Resources\bullet1201.png;System.Byte[], mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  <data name="bullet1109" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>Resources\bullet1109.png;System.Byte[], mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
-  <data name="bullet1202" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>Resources\bullet1202.png;System.Byte[], mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  <data name="bullet1110" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>Resources\bullet1110.png;System.Byte[], mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
-  <data name="bullet1203" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>Resources\bullet1203.png;System.Byte[], mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  <data name="bullet1111" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>Resources\bullet1111.png;System.Byte[], mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
-  <data name="bullet1204" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>Resources\bullet1204.png;System.Byte[], mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  <data name="bullet1112" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>Resources\bullet1112.png;System.Byte[], mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
-  <data name="bullet1205" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>Resources\bullet1205.png;System.Byte[], mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  <data name="bullet1113" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>Resources\bullet1113.png;System.Byte[], mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
-  <data name="bullet1206" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>Resources\bullet1206.png;System.Byte[], mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  <data name="bullet1114" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>Resources\bullet1114.png;System.Byte[], mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
-  <data name="bullet1207" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>Resources\bullet1207.png;System.Byte[], mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  <data name="bullet1115" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>Resources\bullet1115.png;System.Byte[], mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
-  <data name="bullet1300" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>Resources\bullet1300.png;System.Byte[], mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  <data name="bullet3300" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>Resources\bullet3300.png;System.Byte[], mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
-  <data name="bullet1301" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>Resources\bullet1301.png;System.Byte[], mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  <data name="bullet3301" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>Resources\bullet3301.png;System.Byte[], mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
-  <data name="bullet1302" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>Resources\bullet1302.png;System.Byte[], mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  <data name="bullet3302" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>Resources\bullet3302.png;System.Byte[], mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
-  <data name="bullet1303" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>Resources\bullet1303.png;System.Byte[], mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  <data name="bullet3303" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>Resources\bullet3303.png;System.Byte[], mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
-  <data name="bullet1304" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>Resources\bullet1304.png;System.Byte[], mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  <data name="bullet3304" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>Resources\bullet3304.png;System.Byte[], mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
-  <data name="bullet1305" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>Resources\bullet1305.png;System.Byte[], mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  <data name="bullet3305" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>Resources\bullet3305.png;System.Byte[], mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
-  <data name="bullet1306" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>Resources\bullet1306.png;System.Byte[], mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  <data name="bullet3306" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>Resources\bullet3306.png;System.Byte[], mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
-  <data name="bullet1307" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>Resources\bullet1307.png;System.Byte[], mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  <data name="bullet3307" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>Resources\bullet3307.png;System.Byte[], mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
-  <data name="bullet1400" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>Resources\bullet1400.png;System.Byte[], mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  <data name="bullet3400" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>Resources\bullet3400.png;System.Byte[], mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
-  <data name="bullet1401" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>Resources\bullet1401.png;System.Byte[], mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  <data name="bullet3401" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>Resources\bullet3401.png;System.Byte[], mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
-  <data name="bullet1402" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>Resources\bullet1402.png;System.Byte[], mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  <data name="bullet3402" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>Resources\bullet3402.png;System.Byte[], mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
-  <data name="bullet1403" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>Resources\bullet1403.png;System.Byte[], mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  <data name="bullet3403" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>Resources\bullet3403.png;System.Byte[], mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
-  <data name="bullet1404" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>Resources\bullet1404.png;System.Byte[], mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  <data name="bullet3404" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>Resources\bullet3404.png;System.Byte[], mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
-  <data name="bullet1405" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>Resources\bullet1405.png;System.Byte[], mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  <data name="bullet3405" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>Resources\bullet3405.png;System.Byte[], mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
-  <data name="bullet1406" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>Resources\bullet1406.png;System.Byte[], mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  <data name="bullet3406" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>Resources\bullet3406.png;System.Byte[], mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
-  <data name="bullet1407" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>Resources\bullet1407.png;System.Byte[], mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  <data name="bullet3407" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>Resources\bullet3407.png;System.Byte[], mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
-  <data name="bullet1500" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>Resources\bullet1500.png;System.Byte[], mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  <data name="bullet3500" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>Resources\bullet3500.png;System.Byte[], mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
-  <data name="bullet1501" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>Resources\bullet1501.png;System.Byte[], mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  <data name="bullet3501" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>Resources\bullet3501.png;System.Byte[], mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
-  <data name="bullet1502" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>Resources\bullet1502.png;System.Byte[], mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  <data name="bullet3502" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>Resources\bullet3502.png;System.Byte[], mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
-  <data name="bullet1503" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>Resources\bullet1503.png;System.Byte[], mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  <data name="bullet3503" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>Resources\bullet3503.png;System.Byte[], mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
-  <data name="bullet1504" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>Resources\bullet1504.png;System.Byte[], mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  <data name="bullet3504" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>Resources\bullet3504.png;System.Byte[], mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
-  <data name="bullet1505" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>Resources\bullet1505.png;System.Byte[], mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  <data name="bullet3505" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>Resources\bullet3505.png;System.Byte[], mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
-  <data name="bullet1506" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>Resources\bullet1506.png;System.Byte[], mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  <data name="bullet3506" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>Resources\bullet3506.png;System.Byte[], mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
-  <data name="bullet1507" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>Resources\bullet1507.png;System.Byte[], mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  <data name="bullet3507" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>Resources\bullet3507.png;System.Byte[], mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
-  <data name="bullet1600" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>Resources\bullet1600.png;System.Byte[], mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  <data name="bullet3600" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>Resources\bullet3600.png;System.Byte[], mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
-  <data name="bullet1601" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>Resources\bullet1601.png;System.Byte[], mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  <data name="bullet3601" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>Resources\bullet3601.png;System.Byte[], mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
-  <data name="bullet1602" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>Resources\bullet1602.png;System.Byte[], mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  <data name="bullet3602" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>Resources\bullet3602.png;System.Byte[], mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
-  <data name="bullet1603" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>Resources\bullet1603.png;System.Byte[], mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  <data name="bullet3603" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>Resources\bullet3603.png;System.Byte[], mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
-  <data name="bullet1604" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>Resources\bullet1604.png;System.Byte[], mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  <data name="bullet3604" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>Resources\bullet3604.png;System.Byte[], mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
-  <data name="bullet1605" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>Resources\bullet1605.png;System.Byte[], mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  <data name="bullet3605" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>Resources\bullet3605.png;System.Byte[], mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
-  <data name="bullet1606" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>Resources\bullet1606.png;System.Byte[], mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  <data name="bullet3606" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>Resources\bullet3606.png;System.Byte[], mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
-  <data name="bullet1607" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>Resources\bullet1607.png;System.Byte[], mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  <data name="bullet3607" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>Resources\bullet3607.png;System.Byte[], mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
-  <data name="bullet1700" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>Resources\bullet1700.png;System.Byte[], mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  <data name="bullet3700" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>Resources\bullet3700.png;System.Byte[], mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
-  <data name="bullet1701" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>Resources\bullet1701.png;System.Byte[], mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  <data name="bullet3701" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>Resources\bullet3701.png;System.Byte[], mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
-  <data name="bullet1702" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>Resources\bullet1702.png;System.Byte[], mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  <data name="bullet3702" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>Resources\bullet3702.png;System.Byte[], mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
-  <data name="bullet1703" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>Resources\bullet1703.png;System.Byte[], mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  <data name="bullet3703" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>Resources\bullet3703.png;System.Byte[], mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
-  <data name="bullet1704" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>Resources\bullet1704.png;System.Byte[], mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  <data name="bullet3704" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>Resources\bullet3704.png;System.Byte[], mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
-  <data name="bullet1705" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>Resources\bullet1705.png;System.Byte[], mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  <data name="bullet3705" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>Resources\bullet3705.png;System.Byte[], mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
-  <data name="bullet1706" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>Resources\bullet1706.png;System.Byte[], mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  <data name="bullet3706" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>Resources\bullet3706.png;System.Byte[], mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
-  <data name="bullet1707" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>Resources\bullet1707.png;System.Byte[], mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  <data name="bullet3707" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>Resources\bullet3707.png;System.Byte[], mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
-  <data name="bullet1800" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>Resources\bullet1800.png;System.Byte[], mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  <data name="bullet3800" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>Resources\bullet3800.png;System.Byte[], mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
-  <data name="bullet1801" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>Resources\bullet1801.png;System.Byte[], mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  <data name="bullet3801" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>Resources\bullet3801.png;System.Byte[], mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
-  <data name="bullet1802" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>Resources\bullet1802.png;System.Byte[], mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  <data name="bullet3802" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>Resources\bullet3802.png;System.Byte[], mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
-  <data name="bullet1803" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>Resources\bullet1803.png;System.Byte[], mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  <data name="bullet3803" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>Resources\bullet3803.png;System.Byte[], mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
-  <data name="bullet1804" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>Resources\bullet1804.png;System.Byte[], mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  <data name="bullet3804" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>Resources\bullet3804.png;System.Byte[], mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
-  <data name="bullet1805" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>Resources\bullet1805.png;System.Byte[], mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  <data name="bullet3805" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>Resources\bullet3805.png;System.Byte[], mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
-  <data name="bullet1806" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>Resources\bullet1806.png;System.Byte[], mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  <data name="bullet3806" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>Resources\bullet3806.png;System.Byte[], mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
-  <data name="bullet1807" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>Resources\bullet1807.png;System.Byte[], mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  <data name="bullet3807" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>Resources\bullet3807.png;System.Byte[], mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="bullet3900" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>Resources\bullet3900.png;System.Byte[], mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="bullet3901" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>Resources\bullet3901.png;System.Byte[], mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="bullet3902" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>Resources\bullet3902.png;System.Byte[], mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="bullet3903" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>Resources\bullet3903.png;System.Byte[], mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="bullet3904" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>Resources\bullet3904.png;System.Byte[], mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="bullet3905" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>Resources\bullet3905.png;System.Byte[], mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="bullet3906" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>Resources\bullet3906.png;System.Byte[], mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="bullet3907" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>Resources\bullet3907.png;System.Byte[], mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="bullet4000" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>Resources\bullet4000.png;System.Byte[], mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="bullet4001" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>Resources\bullet4001.png;System.Byte[], mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="bullet4002" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>Resources\bullet4002.png;System.Byte[], mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="bullet4003" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>Resources\bullet4003.png;System.Byte[], mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="bullet4004" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>Resources\bullet4004.png;System.Byte[], mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="bullet4005" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>Resources\bullet4005.png;System.Byte[], mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="bullet4006" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>Resources\bullet4006.png;System.Byte[], mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="bullet4007" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>Resources\bullet4007.png;System.Byte[], mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="bullet6500" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>Resources\bullet6500.png;System.Byte[], mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="bullet6501" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>Resources\bullet6501.png;System.Byte[], mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="bullet6502" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>Resources\bullet6502.png;System.Byte[], mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="bullet6503" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>Resources\bullet6503.png;System.Byte[], mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
   <data name="bulletbreak00" type="System.Resources.ResXFileRef, System.Windows.Forms">
     <value>Resources\bulletbreak00.png;System.Byte[], mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
@@ -2688,66 +2748,6 @@
   </data>
   <data name="enemyspell" type="System.Resources.ResXFileRef, System.Windows.Forms">
     <value>Resources\enemyspell.png;System.Byte[], mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
-  </data>
-  <data name="bullet1900" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>Resources\bullet1900.png;System.Byte[], mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
-  </data>
-  <data name="bullet1901" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>Resources\bullet1901.png;System.Byte[], mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
-  </data>
-  <data name="bullet1902" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>Resources\bullet1902.png;System.Byte[], mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
-  </data>
-  <data name="bullet1903" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>Resources\bullet1903.png;System.Byte[], mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
-  </data>
-  <data name="bullet1904" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>Resources\bullet1904.png;System.Byte[], mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
-  </data>
-  <data name="bullet1905" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>Resources\bullet1905.png;System.Byte[], mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
-  </data>
-  <data name="bullet1906" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>Resources\bullet1906.png;System.Byte[], mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
-  </data>
-  <data name="bullet1907" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>Resources\bullet1907.png;System.Byte[], mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
-  </data>
-  <data name="bullet1908" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>Resources\bullet1908.png;System.Byte[], mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
-  </data>
-  <data name="bullet1909" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>Resources\bullet1909.png;System.Byte[], mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
-  </data>
-  <data name="bullet1910" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>Resources\bullet1910.png;System.Byte[], mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
-  </data>
-  <data name="bullet1911" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>Resources\bullet1911.png;System.Byte[], mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
-  </data>
-  <data name="bullet1912" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>Resources\bullet1912.png;System.Byte[], mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
-  </data>
-  <data name="bullet1913" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>Resources\bullet1913.png;System.Byte[], mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
-  </data>
-  <data name="bullet1914" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>Resources\bullet1914.png;System.Byte[], mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
-  </data>
-  <data name="bullet1915" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>Resources\bullet1915.png;System.Byte[], mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
-  </data>
-  <data name="bullet2000" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>Resources\bullet2000.png;System.Byte[], mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
-  </data>
-  <data name="bullet2001" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>Resources\bullet2001.png;System.Byte[], mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
-  </data>
-  <data name="bullet2002" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>Resources\bullet2002.png;System.Byte[], mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
-  </data>
-  <data name="bullet2003" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>Resources\bullet2003.png;System.Byte[], mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
   <data name="se_big" type="System.Resources.ResXFileRef, System.Windows.Forms">
     <value>Resources\se_big.wav;System.Byte[], mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>

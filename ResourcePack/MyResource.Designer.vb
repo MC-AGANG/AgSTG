@@ -1917,9 +1917,9 @@ Namespace My.Resources
         '''<summary>
         '''  查找 System.Byte[] 类型的本地化资源。
         '''</summary>
-        Friend Shared ReadOnly Property bullet1200() As Byte()
+        Friend Shared ReadOnly Property bullet1108() As Byte()
             Get
-                Dim obj As Object = ResourceManager.GetObject("bullet1200", resourceCulture)
+                Dim obj As Object = ResourceManager.GetObject("bullet1108", resourceCulture)
                 Return CType(obj,Byte())
             End Get
         End Property
@@ -1927,9 +1927,9 @@ Namespace My.Resources
         '''<summary>
         '''  查找 System.Byte[] 类型的本地化资源。
         '''</summary>
-        Friend Shared ReadOnly Property bullet1201() As Byte()
+        Friend Shared ReadOnly Property bullet1109() As Byte()
             Get
-                Dim obj As Object = ResourceManager.GetObject("bullet1201", resourceCulture)
+                Dim obj As Object = ResourceManager.GetObject("bullet1109", resourceCulture)
                 Return CType(obj,Byte())
             End Get
         End Property
@@ -1937,9 +1937,9 @@ Namespace My.Resources
         '''<summary>
         '''  查找 System.Byte[] 类型的本地化资源。
         '''</summary>
-        Friend Shared ReadOnly Property bullet1202() As Byte()
+        Friend Shared ReadOnly Property bullet1110() As Byte()
             Get
-                Dim obj As Object = ResourceManager.GetObject("bullet1202", resourceCulture)
+                Dim obj As Object = ResourceManager.GetObject("bullet1110", resourceCulture)
                 Return CType(obj,Byte())
             End Get
         End Property
@@ -1947,9 +1947,9 @@ Namespace My.Resources
         '''<summary>
         '''  查找 System.Byte[] 类型的本地化资源。
         '''</summary>
-        Friend Shared ReadOnly Property bullet1203() As Byte()
+        Friend Shared ReadOnly Property bullet1111() As Byte()
             Get
-                Dim obj As Object = ResourceManager.GetObject("bullet1203", resourceCulture)
+                Dim obj As Object = ResourceManager.GetObject("bullet1111", resourceCulture)
                 Return CType(obj,Byte())
             End Get
         End Property
@@ -1957,9 +1957,9 @@ Namespace My.Resources
         '''<summary>
         '''  查找 System.Byte[] 类型的本地化资源。
         '''</summary>
-        Friend Shared ReadOnly Property bullet1204() As Byte()
+        Friend Shared ReadOnly Property bullet1112() As Byte()
             Get
-                Dim obj As Object = ResourceManager.GetObject("bullet1204", resourceCulture)
+                Dim obj As Object = ResourceManager.GetObject("bullet1112", resourceCulture)
                 Return CType(obj,Byte())
             End Get
         End Property
@@ -1967,9 +1967,9 @@ Namespace My.Resources
         '''<summary>
         '''  查找 System.Byte[] 类型的本地化资源。
         '''</summary>
-        Friend Shared ReadOnly Property bullet1205() As Byte()
+        Friend Shared ReadOnly Property bullet1113() As Byte()
             Get
-                Dim obj As Object = ResourceManager.GetObject("bullet1205", resourceCulture)
+                Dim obj As Object = ResourceManager.GetObject("bullet1113", resourceCulture)
                 Return CType(obj,Byte())
             End Get
         End Property
@@ -1977,9 +1977,9 @@ Namespace My.Resources
         '''<summary>
         '''  查找 System.Byte[] 类型的本地化资源。
         '''</summary>
-        Friend Shared ReadOnly Property bullet1206() As Byte()
+        Friend Shared ReadOnly Property bullet1114() As Byte()
             Get
-                Dim obj As Object = ResourceManager.GetObject("bullet1206", resourceCulture)
+                Dim obj As Object = ResourceManager.GetObject("bullet1114", resourceCulture)
                 Return CType(obj,Byte())
             End Get
         End Property
@@ -1987,9 +1987,9 @@ Namespace My.Resources
         '''<summary>
         '''  查找 System.Byte[] 类型的本地化资源。
         '''</summary>
-        Friend Shared ReadOnly Property bullet1207() As Byte()
+        Friend Shared ReadOnly Property bullet1115() As Byte()
             Get
-                Dim obj As Object = ResourceManager.GetObject("bullet1207", resourceCulture)
+                Dim obj As Object = ResourceManager.GetObject("bullet1115", resourceCulture)
                 Return CType(obj,Byte())
             End Get
         End Property
@@ -1997,9 +1997,9 @@ Namespace My.Resources
         '''<summary>
         '''  查找 System.Byte[] 类型的本地化资源。
         '''</summary>
-        Friend Shared ReadOnly Property bullet1300() As Byte()
+        Friend Shared ReadOnly Property bullet3300() As Byte()
             Get
-                Dim obj As Object = ResourceManager.GetObject("bullet1300", resourceCulture)
+                Dim obj As Object = ResourceManager.GetObject("bullet3300", resourceCulture)
                 Return CType(obj,Byte())
             End Get
         End Property
@@ -2007,9 +2007,9 @@ Namespace My.Resources
         '''<summary>
         '''  查找 System.Byte[] 类型的本地化资源。
         '''</summary>
-        Friend Shared ReadOnly Property bullet1301() As Byte()
+        Friend Shared ReadOnly Property bullet3301() As Byte()
             Get
-                Dim obj As Object = ResourceManager.GetObject("bullet1301", resourceCulture)
+                Dim obj As Object = ResourceManager.GetObject("bullet3301", resourceCulture)
                 Return CType(obj,Byte())
             End Get
         End Property
@@ -2017,9 +2017,9 @@ Namespace My.Resources
         '''<summary>
         '''  查找 System.Byte[] 类型的本地化资源。
         '''</summary>
-        Friend Shared ReadOnly Property bullet1302() As Byte()
+        Friend Shared ReadOnly Property bullet3302() As Byte()
             Get
-                Dim obj As Object = ResourceManager.GetObject("bullet1302", resourceCulture)
+                Dim obj As Object = ResourceManager.GetObject("bullet3302", resourceCulture)
                 Return CType(obj,Byte())
             End Get
         End Property
@@ -2027,9 +2027,9 @@ Namespace My.Resources
         '''<summary>
         '''  查找 System.Byte[] 类型的本地化资源。
         '''</summary>
-        Friend Shared ReadOnly Property bullet1303() As Byte()
+        Friend Shared ReadOnly Property bullet3303() As Byte()
             Get
-                Dim obj As Object = ResourceManager.GetObject("bullet1303", resourceCulture)
+                Dim obj As Object = ResourceManager.GetObject("bullet3303", resourceCulture)
                 Return CType(obj,Byte())
             End Get
         End Property
@@ -2037,9 +2037,9 @@ Namespace My.Resources
         '''<summary>
         '''  查找 System.Byte[] 类型的本地化资源。
         '''</summary>
-        Friend Shared ReadOnly Property bullet1304() As Byte()
+        Friend Shared ReadOnly Property bullet3304() As Byte()
             Get
-                Dim obj As Object = ResourceManager.GetObject("bullet1304", resourceCulture)
+                Dim obj As Object = ResourceManager.GetObject("bullet3304", resourceCulture)
                 Return CType(obj,Byte())
             End Get
         End Property
@@ -2047,9 +2047,9 @@ Namespace My.Resources
         '''<summary>
         '''  查找 System.Byte[] 类型的本地化资源。
         '''</summary>
-        Friend Shared ReadOnly Property bullet1305() As Byte()
+        Friend Shared ReadOnly Property bullet3305() As Byte()
             Get
-                Dim obj As Object = ResourceManager.GetObject("bullet1305", resourceCulture)
+                Dim obj As Object = ResourceManager.GetObject("bullet3305", resourceCulture)
                 Return CType(obj,Byte())
             End Get
         End Property
@@ -2057,9 +2057,9 @@ Namespace My.Resources
         '''<summary>
         '''  查找 System.Byte[] 类型的本地化资源。
         '''</summary>
-        Friend Shared ReadOnly Property bullet1306() As Byte()
+        Friend Shared ReadOnly Property bullet3306() As Byte()
             Get
-                Dim obj As Object = ResourceManager.GetObject("bullet1306", resourceCulture)
+                Dim obj As Object = ResourceManager.GetObject("bullet3306", resourceCulture)
                 Return CType(obj,Byte())
             End Get
         End Property
@@ -2067,9 +2067,9 @@ Namespace My.Resources
         '''<summary>
         '''  查找 System.Byte[] 类型的本地化资源。
         '''</summary>
-        Friend Shared ReadOnly Property bullet1307() As Byte()
+        Friend Shared ReadOnly Property bullet3307() As Byte()
             Get
-                Dim obj As Object = ResourceManager.GetObject("bullet1307", resourceCulture)
+                Dim obj As Object = ResourceManager.GetObject("bullet3307", resourceCulture)
                 Return CType(obj,Byte())
             End Get
         End Property
@@ -2077,9 +2077,9 @@ Namespace My.Resources
         '''<summary>
         '''  查找 System.Byte[] 类型的本地化资源。
         '''</summary>
-        Friend Shared ReadOnly Property bullet1400() As Byte()
+        Friend Shared ReadOnly Property bullet3400() As Byte()
             Get
-                Dim obj As Object = ResourceManager.GetObject("bullet1400", resourceCulture)
+                Dim obj As Object = ResourceManager.GetObject("bullet3400", resourceCulture)
                 Return CType(obj,Byte())
             End Get
         End Property
@@ -2087,9 +2087,9 @@ Namespace My.Resources
         '''<summary>
         '''  查找 System.Byte[] 类型的本地化资源。
         '''</summary>
-        Friend Shared ReadOnly Property bullet1401() As Byte()
+        Friend Shared ReadOnly Property bullet3401() As Byte()
             Get
-                Dim obj As Object = ResourceManager.GetObject("bullet1401", resourceCulture)
+                Dim obj As Object = ResourceManager.GetObject("bullet3401", resourceCulture)
                 Return CType(obj,Byte())
             End Get
         End Property
@@ -2097,9 +2097,9 @@ Namespace My.Resources
         '''<summary>
         '''  查找 System.Byte[] 类型的本地化资源。
         '''</summary>
-        Friend Shared ReadOnly Property bullet1402() As Byte()
+        Friend Shared ReadOnly Property bullet3402() As Byte()
             Get
-                Dim obj As Object = ResourceManager.GetObject("bullet1402", resourceCulture)
+                Dim obj As Object = ResourceManager.GetObject("bullet3402", resourceCulture)
                 Return CType(obj,Byte())
             End Get
         End Property
@@ -2107,9 +2107,9 @@ Namespace My.Resources
         '''<summary>
         '''  查找 System.Byte[] 类型的本地化资源。
         '''</summary>
-        Friend Shared ReadOnly Property bullet1403() As Byte()
+        Friend Shared ReadOnly Property bullet3403() As Byte()
             Get
-                Dim obj As Object = ResourceManager.GetObject("bullet1403", resourceCulture)
+                Dim obj As Object = ResourceManager.GetObject("bullet3403", resourceCulture)
                 Return CType(obj,Byte())
             End Get
         End Property
@@ -2117,9 +2117,9 @@ Namespace My.Resources
         '''<summary>
         '''  查找 System.Byte[] 类型的本地化资源。
         '''</summary>
-        Friend Shared ReadOnly Property bullet1404() As Byte()
+        Friend Shared ReadOnly Property bullet3404() As Byte()
             Get
-                Dim obj As Object = ResourceManager.GetObject("bullet1404", resourceCulture)
+                Dim obj As Object = ResourceManager.GetObject("bullet3404", resourceCulture)
                 Return CType(obj,Byte())
             End Get
         End Property
@@ -2127,9 +2127,9 @@ Namespace My.Resources
         '''<summary>
         '''  查找 System.Byte[] 类型的本地化资源。
         '''</summary>
-        Friend Shared ReadOnly Property bullet1405() As Byte()
+        Friend Shared ReadOnly Property bullet3405() As Byte()
             Get
-                Dim obj As Object = ResourceManager.GetObject("bullet1405", resourceCulture)
+                Dim obj As Object = ResourceManager.GetObject("bullet3405", resourceCulture)
                 Return CType(obj,Byte())
             End Get
         End Property
@@ -2137,9 +2137,9 @@ Namespace My.Resources
         '''<summary>
         '''  查找 System.Byte[] 类型的本地化资源。
         '''</summary>
-        Friend Shared ReadOnly Property bullet1406() As Byte()
+        Friend Shared ReadOnly Property bullet3406() As Byte()
             Get
-                Dim obj As Object = ResourceManager.GetObject("bullet1406", resourceCulture)
+                Dim obj As Object = ResourceManager.GetObject("bullet3406", resourceCulture)
                 Return CType(obj,Byte())
             End Get
         End Property
@@ -2147,9 +2147,9 @@ Namespace My.Resources
         '''<summary>
         '''  查找 System.Byte[] 类型的本地化资源。
         '''</summary>
-        Friend Shared ReadOnly Property bullet1407() As Byte()
+        Friend Shared ReadOnly Property bullet3407() As Byte()
             Get
-                Dim obj As Object = ResourceManager.GetObject("bullet1407", resourceCulture)
+                Dim obj As Object = ResourceManager.GetObject("bullet3407", resourceCulture)
                 Return CType(obj,Byte())
             End Get
         End Property
@@ -2157,9 +2157,9 @@ Namespace My.Resources
         '''<summary>
         '''  查找 System.Byte[] 类型的本地化资源。
         '''</summary>
-        Friend Shared ReadOnly Property bullet1500() As Byte()
+        Friend Shared ReadOnly Property bullet3500() As Byte()
             Get
-                Dim obj As Object = ResourceManager.GetObject("bullet1500", resourceCulture)
+                Dim obj As Object = ResourceManager.GetObject("bullet3500", resourceCulture)
                 Return CType(obj,Byte())
             End Get
         End Property
@@ -2167,9 +2167,9 @@ Namespace My.Resources
         '''<summary>
         '''  查找 System.Byte[] 类型的本地化资源。
         '''</summary>
-        Friend Shared ReadOnly Property bullet1501() As Byte()
+        Friend Shared ReadOnly Property bullet3501() As Byte()
             Get
-                Dim obj As Object = ResourceManager.GetObject("bullet1501", resourceCulture)
+                Dim obj As Object = ResourceManager.GetObject("bullet3501", resourceCulture)
                 Return CType(obj,Byte())
             End Get
         End Property
@@ -2177,9 +2177,9 @@ Namespace My.Resources
         '''<summary>
         '''  查找 System.Byte[] 类型的本地化资源。
         '''</summary>
-        Friend Shared ReadOnly Property bullet1502() As Byte()
+        Friend Shared ReadOnly Property bullet3502() As Byte()
             Get
-                Dim obj As Object = ResourceManager.GetObject("bullet1502", resourceCulture)
+                Dim obj As Object = ResourceManager.GetObject("bullet3502", resourceCulture)
                 Return CType(obj,Byte())
             End Get
         End Property
@@ -2187,9 +2187,9 @@ Namespace My.Resources
         '''<summary>
         '''  查找 System.Byte[] 类型的本地化资源。
         '''</summary>
-        Friend Shared ReadOnly Property bullet1503() As Byte()
+        Friend Shared ReadOnly Property bullet3503() As Byte()
             Get
-                Dim obj As Object = ResourceManager.GetObject("bullet1503", resourceCulture)
+                Dim obj As Object = ResourceManager.GetObject("bullet3503", resourceCulture)
                 Return CType(obj,Byte())
             End Get
         End Property
@@ -2197,9 +2197,9 @@ Namespace My.Resources
         '''<summary>
         '''  查找 System.Byte[] 类型的本地化资源。
         '''</summary>
-        Friend Shared ReadOnly Property bullet1504() As Byte()
+        Friend Shared ReadOnly Property bullet3504() As Byte()
             Get
-                Dim obj As Object = ResourceManager.GetObject("bullet1504", resourceCulture)
+                Dim obj As Object = ResourceManager.GetObject("bullet3504", resourceCulture)
                 Return CType(obj,Byte())
             End Get
         End Property
@@ -2207,9 +2207,9 @@ Namespace My.Resources
         '''<summary>
         '''  查找 System.Byte[] 类型的本地化资源。
         '''</summary>
-        Friend Shared ReadOnly Property bullet1505() As Byte()
+        Friend Shared ReadOnly Property bullet3505() As Byte()
             Get
-                Dim obj As Object = ResourceManager.GetObject("bullet1505", resourceCulture)
+                Dim obj As Object = ResourceManager.GetObject("bullet3505", resourceCulture)
                 Return CType(obj,Byte())
             End Get
         End Property
@@ -2217,9 +2217,9 @@ Namespace My.Resources
         '''<summary>
         '''  查找 System.Byte[] 类型的本地化资源。
         '''</summary>
-        Friend Shared ReadOnly Property bullet1506() As Byte()
+        Friend Shared ReadOnly Property bullet3506() As Byte()
             Get
-                Dim obj As Object = ResourceManager.GetObject("bullet1506", resourceCulture)
+                Dim obj As Object = ResourceManager.GetObject("bullet3506", resourceCulture)
                 Return CType(obj,Byte())
             End Get
         End Property
@@ -2227,9 +2227,9 @@ Namespace My.Resources
         '''<summary>
         '''  查找 System.Byte[] 类型的本地化资源。
         '''</summary>
-        Friend Shared ReadOnly Property bullet1507() As Byte()
+        Friend Shared ReadOnly Property bullet3507() As Byte()
             Get
-                Dim obj As Object = ResourceManager.GetObject("bullet1507", resourceCulture)
+                Dim obj As Object = ResourceManager.GetObject("bullet3507", resourceCulture)
                 Return CType(obj,Byte())
             End Get
         End Property
@@ -2237,9 +2237,9 @@ Namespace My.Resources
         '''<summary>
         '''  查找 System.Byte[] 类型的本地化资源。
         '''</summary>
-        Friend Shared ReadOnly Property bullet1600() As Byte()
+        Friend Shared ReadOnly Property bullet3600() As Byte()
             Get
-                Dim obj As Object = ResourceManager.GetObject("bullet1600", resourceCulture)
+                Dim obj As Object = ResourceManager.GetObject("bullet3600", resourceCulture)
                 Return CType(obj,Byte())
             End Get
         End Property
@@ -2247,9 +2247,9 @@ Namespace My.Resources
         '''<summary>
         '''  查找 System.Byte[] 类型的本地化资源。
         '''</summary>
-        Friend Shared ReadOnly Property bullet1601() As Byte()
+        Friend Shared ReadOnly Property bullet3601() As Byte()
             Get
-                Dim obj As Object = ResourceManager.GetObject("bullet1601", resourceCulture)
+                Dim obj As Object = ResourceManager.GetObject("bullet3601", resourceCulture)
                 Return CType(obj,Byte())
             End Get
         End Property
@@ -2257,9 +2257,9 @@ Namespace My.Resources
         '''<summary>
         '''  查找 System.Byte[] 类型的本地化资源。
         '''</summary>
-        Friend Shared ReadOnly Property bullet1602() As Byte()
+        Friend Shared ReadOnly Property bullet3602() As Byte()
             Get
-                Dim obj As Object = ResourceManager.GetObject("bullet1602", resourceCulture)
+                Dim obj As Object = ResourceManager.GetObject("bullet3602", resourceCulture)
                 Return CType(obj,Byte())
             End Get
         End Property
@@ -2267,9 +2267,9 @@ Namespace My.Resources
         '''<summary>
         '''  查找 System.Byte[] 类型的本地化资源。
         '''</summary>
-        Friend Shared ReadOnly Property bullet1603() As Byte()
+        Friend Shared ReadOnly Property bullet3603() As Byte()
             Get
-                Dim obj As Object = ResourceManager.GetObject("bullet1603", resourceCulture)
+                Dim obj As Object = ResourceManager.GetObject("bullet3603", resourceCulture)
                 Return CType(obj,Byte())
             End Get
         End Property
@@ -2277,9 +2277,9 @@ Namespace My.Resources
         '''<summary>
         '''  查找 System.Byte[] 类型的本地化资源。
         '''</summary>
-        Friend Shared ReadOnly Property bullet1604() As Byte()
+        Friend Shared ReadOnly Property bullet3604() As Byte()
             Get
-                Dim obj As Object = ResourceManager.GetObject("bullet1604", resourceCulture)
+                Dim obj As Object = ResourceManager.GetObject("bullet3604", resourceCulture)
                 Return CType(obj,Byte())
             End Get
         End Property
@@ -2287,9 +2287,9 @@ Namespace My.Resources
         '''<summary>
         '''  查找 System.Byte[] 类型的本地化资源。
         '''</summary>
-        Friend Shared ReadOnly Property bullet1605() As Byte()
+        Friend Shared ReadOnly Property bullet3605() As Byte()
             Get
-                Dim obj As Object = ResourceManager.GetObject("bullet1605", resourceCulture)
+                Dim obj As Object = ResourceManager.GetObject("bullet3605", resourceCulture)
                 Return CType(obj,Byte())
             End Get
         End Property
@@ -2297,9 +2297,9 @@ Namespace My.Resources
         '''<summary>
         '''  查找 System.Byte[] 类型的本地化资源。
         '''</summary>
-        Friend Shared ReadOnly Property bullet1606() As Byte()
+        Friend Shared ReadOnly Property bullet3606() As Byte()
             Get
-                Dim obj As Object = ResourceManager.GetObject("bullet1606", resourceCulture)
+                Dim obj As Object = ResourceManager.GetObject("bullet3606", resourceCulture)
                 Return CType(obj,Byte())
             End Get
         End Property
@@ -2307,9 +2307,9 @@ Namespace My.Resources
         '''<summary>
         '''  查找 System.Byte[] 类型的本地化资源。
         '''</summary>
-        Friend Shared ReadOnly Property bullet1607() As Byte()
+        Friend Shared ReadOnly Property bullet3607() As Byte()
             Get
-                Dim obj As Object = ResourceManager.GetObject("bullet1607", resourceCulture)
+                Dim obj As Object = ResourceManager.GetObject("bullet3607", resourceCulture)
                 Return CType(obj,Byte())
             End Get
         End Property
@@ -2317,9 +2317,9 @@ Namespace My.Resources
         '''<summary>
         '''  查找 System.Byte[] 类型的本地化资源。
         '''</summary>
-        Friend Shared ReadOnly Property bullet1700() As Byte()
+        Friend Shared ReadOnly Property bullet3700() As Byte()
             Get
-                Dim obj As Object = ResourceManager.GetObject("bullet1700", resourceCulture)
+                Dim obj As Object = ResourceManager.GetObject("bullet3700", resourceCulture)
                 Return CType(obj,Byte())
             End Get
         End Property
@@ -2327,9 +2327,9 @@ Namespace My.Resources
         '''<summary>
         '''  查找 System.Byte[] 类型的本地化资源。
         '''</summary>
-        Friend Shared ReadOnly Property bullet1701() As Byte()
+        Friend Shared ReadOnly Property bullet3701() As Byte()
             Get
-                Dim obj As Object = ResourceManager.GetObject("bullet1701", resourceCulture)
+                Dim obj As Object = ResourceManager.GetObject("bullet3701", resourceCulture)
                 Return CType(obj,Byte())
             End Get
         End Property
@@ -2337,9 +2337,9 @@ Namespace My.Resources
         '''<summary>
         '''  查找 System.Byte[] 类型的本地化资源。
         '''</summary>
-        Friend Shared ReadOnly Property bullet1702() As Byte()
+        Friend Shared ReadOnly Property bullet3702() As Byte()
             Get
-                Dim obj As Object = ResourceManager.GetObject("bullet1702", resourceCulture)
+                Dim obj As Object = ResourceManager.GetObject("bullet3702", resourceCulture)
                 Return CType(obj,Byte())
             End Get
         End Property
@@ -2347,9 +2347,9 @@ Namespace My.Resources
         '''<summary>
         '''  查找 System.Byte[] 类型的本地化资源。
         '''</summary>
-        Friend Shared ReadOnly Property bullet1703() As Byte()
+        Friend Shared ReadOnly Property bullet3703() As Byte()
             Get
-                Dim obj As Object = ResourceManager.GetObject("bullet1703", resourceCulture)
+                Dim obj As Object = ResourceManager.GetObject("bullet3703", resourceCulture)
                 Return CType(obj,Byte())
             End Get
         End Property
@@ -2357,9 +2357,9 @@ Namespace My.Resources
         '''<summary>
         '''  查找 System.Byte[] 类型的本地化资源。
         '''</summary>
-        Friend Shared ReadOnly Property bullet1704() As Byte()
+        Friend Shared ReadOnly Property bullet3704() As Byte()
             Get
-                Dim obj As Object = ResourceManager.GetObject("bullet1704", resourceCulture)
+                Dim obj As Object = ResourceManager.GetObject("bullet3704", resourceCulture)
                 Return CType(obj,Byte())
             End Get
         End Property
@@ -2367,9 +2367,9 @@ Namespace My.Resources
         '''<summary>
         '''  查找 System.Byte[] 类型的本地化资源。
         '''</summary>
-        Friend Shared ReadOnly Property bullet1705() As Byte()
+        Friend Shared ReadOnly Property bullet3705() As Byte()
             Get
-                Dim obj As Object = ResourceManager.GetObject("bullet1705", resourceCulture)
+                Dim obj As Object = ResourceManager.GetObject("bullet3705", resourceCulture)
                 Return CType(obj,Byte())
             End Get
         End Property
@@ -2377,9 +2377,9 @@ Namespace My.Resources
         '''<summary>
         '''  查找 System.Byte[] 类型的本地化资源。
         '''</summary>
-        Friend Shared ReadOnly Property bullet1706() As Byte()
+        Friend Shared ReadOnly Property bullet3706() As Byte()
             Get
-                Dim obj As Object = ResourceManager.GetObject("bullet1706", resourceCulture)
+                Dim obj As Object = ResourceManager.GetObject("bullet3706", resourceCulture)
                 Return CType(obj,Byte())
             End Get
         End Property
@@ -2387,9 +2387,9 @@ Namespace My.Resources
         '''<summary>
         '''  查找 System.Byte[] 类型的本地化资源。
         '''</summary>
-        Friend Shared ReadOnly Property bullet1707() As Byte()
+        Friend Shared ReadOnly Property bullet3707() As Byte()
             Get
-                Dim obj As Object = ResourceManager.GetObject("bullet1707", resourceCulture)
+                Dim obj As Object = ResourceManager.GetObject("bullet3707", resourceCulture)
                 Return CType(obj,Byte())
             End Get
         End Property
@@ -2397,9 +2397,9 @@ Namespace My.Resources
         '''<summary>
         '''  查找 System.Byte[] 类型的本地化资源。
         '''</summary>
-        Friend Shared ReadOnly Property bullet1800() As Byte()
+        Friend Shared ReadOnly Property bullet3800() As Byte()
             Get
-                Dim obj As Object = ResourceManager.GetObject("bullet1800", resourceCulture)
+                Dim obj As Object = ResourceManager.GetObject("bullet3800", resourceCulture)
                 Return CType(obj,Byte())
             End Get
         End Property
@@ -2407,9 +2407,9 @@ Namespace My.Resources
         '''<summary>
         '''  查找 System.Byte[] 类型的本地化资源。
         '''</summary>
-        Friend Shared ReadOnly Property bullet1801() As Byte()
+        Friend Shared ReadOnly Property bullet3801() As Byte()
             Get
-                Dim obj As Object = ResourceManager.GetObject("bullet1801", resourceCulture)
+                Dim obj As Object = ResourceManager.GetObject("bullet3801", resourceCulture)
                 Return CType(obj,Byte())
             End Get
         End Property
@@ -2417,9 +2417,9 @@ Namespace My.Resources
         '''<summary>
         '''  查找 System.Byte[] 类型的本地化资源。
         '''</summary>
-        Friend Shared ReadOnly Property bullet1802() As Byte()
+        Friend Shared ReadOnly Property bullet3802() As Byte()
             Get
-                Dim obj As Object = ResourceManager.GetObject("bullet1802", resourceCulture)
+                Dim obj As Object = ResourceManager.GetObject("bullet3802", resourceCulture)
                 Return CType(obj,Byte())
             End Get
         End Property
@@ -2427,9 +2427,9 @@ Namespace My.Resources
         '''<summary>
         '''  查找 System.Byte[] 类型的本地化资源。
         '''</summary>
-        Friend Shared ReadOnly Property bullet1803() As Byte()
+        Friend Shared ReadOnly Property bullet3803() As Byte()
             Get
-                Dim obj As Object = ResourceManager.GetObject("bullet1803", resourceCulture)
+                Dim obj As Object = ResourceManager.GetObject("bullet3803", resourceCulture)
                 Return CType(obj,Byte())
             End Get
         End Property
@@ -2437,9 +2437,9 @@ Namespace My.Resources
         '''<summary>
         '''  查找 System.Byte[] 类型的本地化资源。
         '''</summary>
-        Friend Shared ReadOnly Property bullet1804() As Byte()
+        Friend Shared ReadOnly Property bullet3804() As Byte()
             Get
-                Dim obj As Object = ResourceManager.GetObject("bullet1804", resourceCulture)
+                Dim obj As Object = ResourceManager.GetObject("bullet3804", resourceCulture)
                 Return CType(obj,Byte())
             End Get
         End Property
@@ -2447,9 +2447,9 @@ Namespace My.Resources
         '''<summary>
         '''  查找 System.Byte[] 类型的本地化资源。
         '''</summary>
-        Friend Shared ReadOnly Property bullet1805() As Byte()
+        Friend Shared ReadOnly Property bullet3805() As Byte()
             Get
-                Dim obj As Object = ResourceManager.GetObject("bullet1805", resourceCulture)
+                Dim obj As Object = ResourceManager.GetObject("bullet3805", resourceCulture)
                 Return CType(obj,Byte())
             End Get
         End Property
@@ -2457,9 +2457,9 @@ Namespace My.Resources
         '''<summary>
         '''  查找 System.Byte[] 类型的本地化资源。
         '''</summary>
-        Friend Shared ReadOnly Property bullet1806() As Byte()
+        Friend Shared ReadOnly Property bullet3806() As Byte()
             Get
-                Dim obj As Object = ResourceManager.GetObject("bullet1806", resourceCulture)
+                Dim obj As Object = ResourceManager.GetObject("bullet3806", resourceCulture)
                 Return CType(obj,Byte())
             End Get
         End Property
@@ -2467,9 +2467,9 @@ Namespace My.Resources
         '''<summary>
         '''  查找 System.Byte[] 类型的本地化资源。
         '''</summary>
-        Friend Shared ReadOnly Property bullet1807() As Byte()
+        Friend Shared ReadOnly Property bullet3807() As Byte()
             Get
-                Dim obj As Object = ResourceManager.GetObject("bullet1807", resourceCulture)
+                Dim obj As Object = ResourceManager.GetObject("bullet3807", resourceCulture)
                 Return CType(obj,Byte())
             End Get
         End Property
@@ -2477,9 +2477,9 @@ Namespace My.Resources
         '''<summary>
         '''  查找 System.Byte[] 类型的本地化资源。
         '''</summary>
-        Friend Shared ReadOnly Property bullet1900() As Byte()
+        Friend Shared ReadOnly Property bullet3900() As Byte()
             Get
-                Dim obj As Object = ResourceManager.GetObject("bullet1900", resourceCulture)
+                Dim obj As Object = ResourceManager.GetObject("bullet3900", resourceCulture)
                 Return CType(obj,Byte())
             End Get
         End Property
@@ -2487,9 +2487,9 @@ Namespace My.Resources
         '''<summary>
         '''  查找 System.Byte[] 类型的本地化资源。
         '''</summary>
-        Friend Shared ReadOnly Property bullet1901() As Byte()
+        Friend Shared ReadOnly Property bullet3901() As Byte()
             Get
-                Dim obj As Object = ResourceManager.GetObject("bullet1901", resourceCulture)
+                Dim obj As Object = ResourceManager.GetObject("bullet3901", resourceCulture)
                 Return CType(obj,Byte())
             End Get
         End Property
@@ -2497,9 +2497,9 @@ Namespace My.Resources
         '''<summary>
         '''  查找 System.Byte[] 类型的本地化资源。
         '''</summary>
-        Friend Shared ReadOnly Property bullet1902() As Byte()
+        Friend Shared ReadOnly Property bullet3902() As Byte()
             Get
-                Dim obj As Object = ResourceManager.GetObject("bullet1902", resourceCulture)
+                Dim obj As Object = ResourceManager.GetObject("bullet3902", resourceCulture)
                 Return CType(obj,Byte())
             End Get
         End Property
@@ -2507,9 +2507,9 @@ Namespace My.Resources
         '''<summary>
         '''  查找 System.Byte[] 类型的本地化资源。
         '''</summary>
-        Friend Shared ReadOnly Property bullet1903() As Byte()
+        Friend Shared ReadOnly Property bullet3903() As Byte()
             Get
-                Dim obj As Object = ResourceManager.GetObject("bullet1903", resourceCulture)
+                Dim obj As Object = ResourceManager.GetObject("bullet3903", resourceCulture)
                 Return CType(obj,Byte())
             End Get
         End Property
@@ -2517,9 +2517,9 @@ Namespace My.Resources
         '''<summary>
         '''  查找 System.Byte[] 类型的本地化资源。
         '''</summary>
-        Friend Shared ReadOnly Property bullet1904() As Byte()
+        Friend Shared ReadOnly Property bullet3904() As Byte()
             Get
-                Dim obj As Object = ResourceManager.GetObject("bullet1904", resourceCulture)
+                Dim obj As Object = ResourceManager.GetObject("bullet3904", resourceCulture)
                 Return CType(obj,Byte())
             End Get
         End Property
@@ -2527,9 +2527,9 @@ Namespace My.Resources
         '''<summary>
         '''  查找 System.Byte[] 类型的本地化资源。
         '''</summary>
-        Friend Shared ReadOnly Property bullet1905() As Byte()
+        Friend Shared ReadOnly Property bullet3905() As Byte()
             Get
-                Dim obj As Object = ResourceManager.GetObject("bullet1905", resourceCulture)
+                Dim obj As Object = ResourceManager.GetObject("bullet3905", resourceCulture)
                 Return CType(obj,Byte())
             End Get
         End Property
@@ -2537,9 +2537,9 @@ Namespace My.Resources
         '''<summary>
         '''  查找 System.Byte[] 类型的本地化资源。
         '''</summary>
-        Friend Shared ReadOnly Property bullet1906() As Byte()
+        Friend Shared ReadOnly Property bullet3906() As Byte()
             Get
-                Dim obj As Object = ResourceManager.GetObject("bullet1906", resourceCulture)
+                Dim obj As Object = ResourceManager.GetObject("bullet3906", resourceCulture)
                 Return CType(obj,Byte())
             End Get
         End Property
@@ -2547,9 +2547,9 @@ Namespace My.Resources
         '''<summary>
         '''  查找 System.Byte[] 类型的本地化资源。
         '''</summary>
-        Friend Shared ReadOnly Property bullet1907() As Byte()
+        Friend Shared ReadOnly Property bullet3907() As Byte()
             Get
-                Dim obj As Object = ResourceManager.GetObject("bullet1907", resourceCulture)
+                Dim obj As Object = ResourceManager.GetObject("bullet3907", resourceCulture)
                 Return CType(obj,Byte())
             End Get
         End Property
@@ -2557,9 +2557,9 @@ Namespace My.Resources
         '''<summary>
         '''  查找 System.Byte[] 类型的本地化资源。
         '''</summary>
-        Friend Shared ReadOnly Property bullet1908() As Byte()
+        Friend Shared ReadOnly Property bullet4000() As Byte()
             Get
-                Dim obj As Object = ResourceManager.GetObject("bullet1908", resourceCulture)
+                Dim obj As Object = ResourceManager.GetObject("bullet4000", resourceCulture)
                 Return CType(obj,Byte())
             End Get
         End Property
@@ -2567,9 +2567,9 @@ Namespace My.Resources
         '''<summary>
         '''  查找 System.Byte[] 类型的本地化资源。
         '''</summary>
-        Friend Shared ReadOnly Property bullet1909() As Byte()
+        Friend Shared ReadOnly Property bullet4001() As Byte()
             Get
-                Dim obj As Object = ResourceManager.GetObject("bullet1909", resourceCulture)
+                Dim obj As Object = ResourceManager.GetObject("bullet4001", resourceCulture)
                 Return CType(obj,Byte())
             End Get
         End Property
@@ -2577,9 +2577,9 @@ Namespace My.Resources
         '''<summary>
         '''  查找 System.Byte[] 类型的本地化资源。
         '''</summary>
-        Friend Shared ReadOnly Property bullet1910() As Byte()
+        Friend Shared ReadOnly Property bullet4002() As Byte()
             Get
-                Dim obj As Object = ResourceManager.GetObject("bullet1910", resourceCulture)
+                Dim obj As Object = ResourceManager.GetObject("bullet4002", resourceCulture)
                 Return CType(obj,Byte())
             End Get
         End Property
@@ -2587,9 +2587,9 @@ Namespace My.Resources
         '''<summary>
         '''  查找 System.Byte[] 类型的本地化资源。
         '''</summary>
-        Friend Shared ReadOnly Property bullet1911() As Byte()
+        Friend Shared ReadOnly Property bullet4003() As Byte()
             Get
-                Dim obj As Object = ResourceManager.GetObject("bullet1911", resourceCulture)
+                Dim obj As Object = ResourceManager.GetObject("bullet4003", resourceCulture)
                 Return CType(obj,Byte())
             End Get
         End Property
@@ -2597,9 +2597,9 @@ Namespace My.Resources
         '''<summary>
         '''  查找 System.Byte[] 类型的本地化资源。
         '''</summary>
-        Friend Shared ReadOnly Property bullet1912() As Byte()
+        Friend Shared ReadOnly Property bullet4004() As Byte()
             Get
-                Dim obj As Object = ResourceManager.GetObject("bullet1912", resourceCulture)
+                Dim obj As Object = ResourceManager.GetObject("bullet4004", resourceCulture)
                 Return CType(obj,Byte())
             End Get
         End Property
@@ -2607,9 +2607,9 @@ Namespace My.Resources
         '''<summary>
         '''  查找 System.Byte[] 类型的本地化资源。
         '''</summary>
-        Friend Shared ReadOnly Property bullet1913() As Byte()
+        Friend Shared ReadOnly Property bullet4005() As Byte()
             Get
-                Dim obj As Object = ResourceManager.GetObject("bullet1913", resourceCulture)
+                Dim obj As Object = ResourceManager.GetObject("bullet4005", resourceCulture)
                 Return CType(obj,Byte())
             End Get
         End Property
@@ -2617,9 +2617,9 @@ Namespace My.Resources
         '''<summary>
         '''  查找 System.Byte[] 类型的本地化资源。
         '''</summary>
-        Friend Shared ReadOnly Property bullet1914() As Byte()
+        Friend Shared ReadOnly Property bullet4006() As Byte()
             Get
-                Dim obj As Object = ResourceManager.GetObject("bullet1914", resourceCulture)
+                Dim obj As Object = ResourceManager.GetObject("bullet4006", resourceCulture)
                 Return CType(obj,Byte())
             End Get
         End Property
@@ -2627,9 +2627,9 @@ Namespace My.Resources
         '''<summary>
         '''  查找 System.Byte[] 类型的本地化资源。
         '''</summary>
-        Friend Shared ReadOnly Property bullet1915() As Byte()
+        Friend Shared ReadOnly Property bullet4007() As Byte()
             Get
-                Dim obj As Object = ResourceManager.GetObject("bullet1915", resourceCulture)
+                Dim obj As Object = ResourceManager.GetObject("bullet4007", resourceCulture)
                 Return CType(obj,Byte())
             End Get
         End Property
@@ -2637,9 +2637,9 @@ Namespace My.Resources
         '''<summary>
         '''  查找 System.Byte[] 类型的本地化资源。
         '''</summary>
-        Friend Shared ReadOnly Property bullet2000() As Byte()
+        Friend Shared ReadOnly Property bullet6500() As Byte()
             Get
-                Dim obj As Object = ResourceManager.GetObject("bullet2000", resourceCulture)
+                Dim obj As Object = ResourceManager.GetObject("bullet6500", resourceCulture)
                 Return CType(obj,Byte())
             End Get
         End Property
@@ -2647,9 +2647,9 @@ Namespace My.Resources
         '''<summary>
         '''  查找 System.Byte[] 类型的本地化资源。
         '''</summary>
-        Friend Shared ReadOnly Property bullet2001() As Byte()
+        Friend Shared ReadOnly Property bullet6501() As Byte()
             Get
-                Dim obj As Object = ResourceManager.GetObject("bullet2001", resourceCulture)
+                Dim obj As Object = ResourceManager.GetObject("bullet6501", resourceCulture)
                 Return CType(obj,Byte())
             End Get
         End Property
@@ -2657,9 +2657,9 @@ Namespace My.Resources
         '''<summary>
         '''  查找 System.Byte[] 类型的本地化资源。
         '''</summary>
-        Friend Shared ReadOnly Property bullet2002() As Byte()
+        Friend Shared ReadOnly Property bullet6502() As Byte()
             Get
-                Dim obj As Object = ResourceManager.GetObject("bullet2002", resourceCulture)
+                Dim obj As Object = ResourceManager.GetObject("bullet6502", resourceCulture)
                 Return CType(obj,Byte())
             End Get
         End Property
@@ -2667,9 +2667,9 @@ Namespace My.Resources
         '''<summary>
         '''  查找 System.Byte[] 类型的本地化资源。
         '''</summary>
-        Friend Shared ReadOnly Property bullet2003() As Byte()
+        Friend Shared ReadOnly Property bullet6503() As Byte()
             Get
-                Dim obj As Object = ResourceManager.GetObject("bullet2003", resourceCulture)
+                Dim obj As Object = ResourceManager.GetObject("bullet6503", resourceCulture)
                 Return CType(obj,Byte())
             End Get
         End Property

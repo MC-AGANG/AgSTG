@@ -7,7 +7,7 @@ Public Class Textures
 
     Public Shared number(4)() As ImageBrush
 
-    Public Shared bullet(20, 15) As ImageBrush
+    Public Shared bullet(127, 15) As ImageBrush
 
     Public Shared bulletbreak(15, 7) As ImageBrush
     Public Shared bulletin(15) As ImageBrush
@@ -92,21 +92,18 @@ Public Class Textures
             n4(i) = New ImageBrush(B2I(MyResource.ResourceManager.GetObject("number_small00" + i.ToString("D2"))))
         Next
         number(4) = n4
-        For i = 0 To 10
+        For i = 0 To 11
             For j = 0 To 15
                 bullet(i, j) = New ImageBrush(B2I(MyResource.ResourceManager.GetObject("bullet" + i.ToString("D2") + j.ToString("D2"))))
             Next
         Next
-        For j = 0 To 15
-            bullet(19, j) = New ImageBrush(B2I(MyResource.ResourceManager.GetObject("bullet19" + j.ToString("D2"))))
-        Next
-        For i = 11 To 18
+        For i = 33 To 40
             For j = 0 To 7
                 bullet(i, j) = New ImageBrush(B2I(MyResource.ResourceManager.GetObject("bullet" + i.ToString("D2") + j.ToString("D2"))))
             Next
         Next
         For i = 0 To 3
-            bullet(20, i) = New ImageBrush(B2I(MyResource.ResourceManager.GetObject("bullet20" + i.ToString("D2"))))
+            bullet(65, i) = New ImageBrush(B2I(MyResource.ResourceManager.GetObject("bullet65" + i.ToString("D2"))))
         Next
         For i = 0 To 15
             For j = 0 To 7
