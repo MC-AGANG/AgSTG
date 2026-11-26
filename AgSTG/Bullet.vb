@@ -116,8 +116,6 @@ Public Class Bullet
         Me.Speed = Speed
         InitAppearance()
         IsEnabled = False
-
-
     End Sub
     Private Sub InitAppearance()
         Select Case BulletType
@@ -126,7 +124,7 @@ Public Class Bullet
             Case 1, 2, 3, 7
                 SetSize(16, 16, 6)
                 Exit Select
-            Case 4, 5, 6, 8, 9, 10
+            Case 4, 5, 6, 8, 9, 10, 14
                 SetSize(16, 16, 3)
                 Exit Select
             Case 33, 35, 37, 40
@@ -141,8 +139,14 @@ Public Class Bullet
             Case 11, 12, 13
                 SetSize(8, 8, 2)
                 Exit Select
+            Case 41
+                SetSize(64, 64, 16)
+                Exit Select
             Case 65
                 SetSize(64, 64, 20)
+                Exit Select
+            Case 66
+                SetSize(32, 32, 6)
                 Exit Select
         End Select
         If BulletType <= 32 Then
@@ -182,6 +186,10 @@ Public Class Bullet
             SetCenter()
             If BulletType = 36 OrElse BulletType = 39 Then
                 Me_Translate.Y = -8
+            ElseIf BulletType = 14 Then
+                Me_Translate.Y = -6
+            ElseIf BulletType = 66 Then
+                Me_Translate.Y = -12
             End If
         ElseIf FadeOutFrame > 0 Then
             If BulletType <= 32 Then
@@ -210,6 +218,10 @@ Public Class Bullet
             If FadeOutFrame >= 32 Then
                 Clear()
             End If
+        Else
+            If BulletType = 66 AndAlso Ticks Mod 30 = 0 Then
+                Background = Textures.bullet(66, BulletColor + ((Ticks \ 30) Mod 4) * 4)
+            End If
         End If
         If FadeOutFrame = 0 AndAlso BreakCountDown >= 0 Then
             If BreakCountDown = 0 Then
@@ -228,7 +240,6 @@ Public Class Bullet
         Else
             Me_Rotate.Angle = Direction
         End If
-
     End Sub
     Public Overridable Sub Judge()
         If IsEnabled Then
@@ -416,6 +427,7 @@ Public Enum BulletType As Byte
     点弹 = 11
     菌弹 = 12
     小米弹 = 13
+    滴弹 = 14
 
     '33~64：中型子弹(8色)
     星弹 = 33
@@ -426,9 +438,11 @@ Public Enum BulletType As Byte
     心弹 = 38
     箭头 = 39
     小光玉 = 40
+    光玉 = 41
 
     '65~96：大型子弹（4色）
     大玉 = 65
+    炎弹 = 66
 End Enum
 Public Enum BulletColor As Byte
     灰 = 0
