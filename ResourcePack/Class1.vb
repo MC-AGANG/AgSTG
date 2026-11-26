@@ -92,7 +92,7 @@ Public Class Textures
             n4(i) = New ImageBrush(B2I(MyResource.ResourceManager.GetObject("number_small00" + i.ToString("D2"))))
         Next
         number(4) = n4
-        For i = 0 To 11
+        For i = 0 To 14
             For j = 0 To 15
                 bullet(i, j) = New ImageBrush(B2I(MyResource.ResourceManager.GetObject("bullet" + i.ToString("D2") + j.ToString("D2"))))
             Next

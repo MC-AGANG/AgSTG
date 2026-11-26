@@ -8,10 +8,10 @@
              d:DesignHeight="64" d:DesignWidth="64">
     <UserControl.RenderTransform>
         <TransformGroup>
-            <TranslateTransform x:Name="Me_Translate"/>
+            <TranslateTransform x:Name="Me_Translate" x:FieldModifier="public"/>
             <RotateTransform x:Name="Me_Rotate" x:FieldModifier="public"/>
-            <TranslateTransform x:Name="Me_Translast2"/>
-            <ScaleTransform x:Name="Me_Scale"/>
+            <TranslateTransform x:Name="Me_Translast2" x:FieldModifier="public"/>
+            <ScaleTransform x:Name="Me_Scale" x:FieldModifier="public"/>
         </TransformGroup>
     </UserControl.RenderTransform>
     <Canvas Name="MainBoard">

@@ -136,10 +136,9 @@ Public Class Bullet
                 SetSize(32, 32, 8)
                 Exit Select
             Case 36, 39
-                SetSize(32, 32, 3)
-                Me_Translate.Y = 8
+                SetSize(32, 32, 2)
                 Exit Select
-            Case 11
+            Case 11, 12, 13
                 SetSize(8, 8, 2)
                 Exit Select
             Case 65
@@ -180,6 +179,10 @@ Public Class Bullet
             Opacity = 1
             Background = Textures.bullet(BulletType, BulletColor)
             IsEnabled = True
+            SetCenter()
+            If BulletType = 36 OrElse BulletType = 39 Then
+                Me_Translate.Y = -8
+            End If
         ElseIf FadeOutFrame > 0 Then
             If BulletType <= 32 Then
                 Background = Textures.bulletbreak(BulletColor, FadeOutFrame \ 4)
@@ -411,6 +414,8 @@ Public Enum BulletType As Byte
     黑心弹 = 9
     小星弹 = 10
     点弹 = 11
+    菌弹 = 12
+    小米弹 = 13
 
     '33~64：中型子弹(8色)
     星弹 = 33
