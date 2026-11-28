@@ -300,6 +300,10 @@ Public Class Enemy
             End If
         End Sub
     End Class
+    ''' <summary>
+    ''' 表示Boss<br/>
+    ''' 若要存在多个Boss，请使用WingBoss僚机
+    ''' </summary>
     Public Class Boss
         Inherits Enemy
         ''' <summary>
@@ -320,8 +324,24 @@ Public Class Enemy
         Public Init As Action
         Private HPBar As New HPBar
         Private MoveFrame As Integer
+        ''' <summary>
+        ''' 获取或设置boss常规贴图
+        ''' </summary>
         Public NormalTextures As New List(Of ImageBrush)
+        ''' <summary>
+        ''' 获取或设置boss移动贴图
+        ''' </summary>
         Public MoveTextures As New List(Of ImageBrush)
+        ''' <summary>
+        ''' 获取或设置Boss的僚机
+        ''' </summary>
+        Public Wings As New List(Of WingBoss)
+        ''' <summary>
+        ''' 创建新的boss
+        ''' </summary>
+        ''' <param name="BossID">boss识别编号</param>
+        ''' <param name="X">X坐标</param>
+        ''' <param name="Y">Y坐标</param>
         Public Sub New(BossID As Byte, X As Double, Y As Double)
             MyBase.New(EnemyType.Boss, BossID, X, Y, 99999, "", 99999)
             IsEnabled = False
@@ -465,6 +485,9 @@ Public Class Enemy
         ''' </summary>
         Public Sub SpellFinish(IsBreak As Boolean)
             IsEnabled = False
+            For Each w In Wings
+                w.IsEnabled = False
+            Next
             If SpellCards(CurrentSpell).Break() Then
                 If IsBreak Then
                     DropItems = SpellCards(CurrentSpell).Items
@@ -493,21 +516,215 @@ Public Class Enemy
                 SpellCards(CurrentSpell).IsEnabled = True
                 If SpellCards(CurrentSpell).HaveUsual Then
                     HP = SpellCards(CurrentSpell).UsualHP
+                    For Each w In Wings
+                        w.HP = SpellCards(CurrentSpell).UsualHP
+                    Next
                 End If
                 HPBar.Visibility = Visibility.Visible
                 If IsNothing(SpellCards(CurrentSpell).StagePercent) OrElse SpellCards(CurrentSpell).StagePercent.Length = 0 Then
                     HPBar.Preset(SpellCards(CurrentSpell).UsualHP, SpellCards(CurrentSpell).SpellHP)
+                    For Each w In Wings
+                        w.HPBar.Preset(SpellCards(CurrentSpell).UsualHP, SpellCards(CurrentSpell).SpellHP)
+                    Next
                 Else
                     HPBar.Preset(SpellCards(CurrentSpell).UsualHP, SpellCards(CurrentSpell).SpellHP, SpellCards(CurrentSpell).StagePercent)
+                    For Each w In Wings
+                        w.HPBar.Preset(SpellCards(CurrentSpell).UsualHP, SpellCards(CurrentSpell).SpellHP, SpellCards(CurrentSpell).StagePercent)
+                    Next
                 End If
 
                 IsEnabled = True
+                For Each w In Wings
+                    w.IsEnabled = True
+                Next
             Else
                 FadeOutFrame = 1
+                For Each w In Wings
+                    w.FadeOutFrame = 1
+                Next
                 Sounds.PlaySound(Sounds.enep01)
                 STG.BossAttack = False
                 STG.BackLayer_BlackHole.Radius = 0
             End If
+        End Sub
+        ''' <summary>
+        ''' 将Boss移动到X轴中央（X=192,Y=128）
+        ''' </summary>
+        ''' <param name="time">移动持续时间</param>
+        Public Sub MoveToCenter(time As Integer)
+            MoveTo(192, 128, time)
+        End Sub
+        ''' <summary>
+        ''' 将Boss移动到指定位置
+        ''' </summary>
+        ''' <param name="X">X坐标</param>
+        ''' <param name="Y">Y坐标</param>
+        ''' <param name="Time">移动持续时间</param>
+        Public Sub MoveTo(X As Double, Y As Double, Time As Integer)
+            MoveFrame = Time
+            Direction = Vector.AngleBetween(New Vector(0, -1), New Vector(X - Me.X, Y - Me.Y))
+            Speed = New Vector(X - Me.X, Y - Me.Y).Length / Time
+        End Sub
+    End Class
+    ''' <summary>
+    ''' 表示boss僚机
+    ''' </summary>
+    Public Class WingBoss
+        Inherits Enemy
+        ''' <summary>
+        ''' Boss初始化脚本程序
+        ''' 可以在关卡脚本中使用扩展方法来添加
+        ''' </summary>
+        Public Init As Action
+        Public HPBar As New HPBar
+        Private MoveFrame As Integer
+        ''' <summary>
+        ''' 获取或设置boss常规贴图
+        ''' </summary>
+        Public NormalTextures As New List(Of ImageBrush)
+        ''' <summary>
+        ''' 获取或设置boss移动贴图
+        ''' </summary>
+        Public MoveTextures As New List(Of ImageBrush)
+        Public Master As Boss
+        ''' <summary>
+        ''' 创建新的boss
+        ''' </summary>
+        ''' <param name="BossID">boss识别编号</param>
+        ''' <param name="X">X坐标</param>
+        ''' <param name="Y">Y坐标</param>
+        Public Sub New(BossID As Byte, X As Double, Y As Double, Master As Boss)
+            MyBase.New(EnemyType.Boss, BossID, X, Y, 99999, "", 99999)
+            IsEnabled = False
+            Opacity = 1
+            SetSize(128, 128, 24)
+            Layer1.Fill = Textures.magicsquare
+            Layer1.Width = 128
+            Layer1.Height = 128
+            Layer1_scale.ScaleX = 0
+            Layer1_scale.ScaleY = 0
+            Layer1.Opacity = 0.5
+            MainBoard.Children.Add(HPBar)
+            Me.Master = Master
+            Master.Wings.Add(Me)
+        End Sub
+        Private Sub Boss_Move()
+            Static max_moveframe = 0
+            If (MoveFrame > 0 AndAlso max_moveframe = 0) OrElse max_moveframe < MoveFrame Then
+                max_moveframe = MoveFrame
+            End If
+            If MoveFrame > 0 Then
+                X += Speed * Sin(Direction / 180 * PI)
+                Y -= Speed * Cos(Direction / 180 * PI)
+                MoveFrame -= 1
+                If MoveTextures.Count > 0 AndAlso Abs(Speed * Sin(Direction / 180 * PI)) > 0.1 Then
+                    If MoveFrame <= MoveTextures.Count * 8 Then
+                        Layer3.Fill = MoveTextures((MoveFrame - 1) \ 8)
+                    ElseIf max_moveframe - MoveFrame <= MoveTextures.Count * 8 Then
+                        Layer3.Fill = MoveTextures((max_moveframe - MoveFrame - 1) \ 8)
+                    End If
+                    If Speed * Sin(Direction / 180 * PI) >= 0 Then
+                        Layer3_scale.ScaleX = 1
+                    Else
+                        Layer3_scale.ScaleX = -1
+                    End If
+                End If
+            ElseIf MoveFrame = 0 Then
+                If max_moveframe <> 0 Then
+                    max_moveframe = 0
+                    Layer3_scale.ScaleX = 1
+                End If
+                If NormalTextures.Count > 0 Then
+                    Layer3.Fill = NormalTextures((Ticks \ 8) Mod NormalTextures.Count)
+                End If
+            End If
+            Layer3_translate.Y = 4 * Sin(Ticks / 90 * PI)
+        End Sub
+        ''' <summary>
+        ''' Boss单位子类建议重写并调用此方法<br/>
+        ''' 否则会导致部分功能无法自动运行
+        ''' </summary>
+        Public Overrides Sub Render()
+            If Ticks = 0 Then
+                Init()
+            End If
+            Boss_Move()
+            MagicSquare()
+            If Master.CurrentSpell > -1 Then
+                If Master.SpellCards(Master.CurrentSpell).IsEnabled Then
+                    HPBar.Update(Master.SpellCards(Master.CurrentSpell).AtSpell, HP)
+                End If
+            End If
+            If FadeOutFrame >= 1 Then
+                If FadeOutFrame = 60 Then
+                    Layer1.Fill = Nothing
+                    Layer2.Fill = Nothing
+                    Layer3.Fill = Nothing
+                    Background = Textures.deadcircle
+                ElseIf FadeOutFrame > 60 AndAlso FadeOutFrame <= 90 Then
+                    Me_Scale.ScaleX = (FadeOutFrame - 60) / 15
+                    Me_Scale.ScaleY = (FadeOutFrame - 60) / 15
+                    Opacity = (30 - (FadeOutFrame - 60)) / 30
+                Else
+                    Clear()
+                End If
+                FadeOutFrame += 1
+            Else
+                Act()
+                If HP <= 0 Then
+                    HP = 99999
+                    Master.SpellFinish(True)
+                End If
+            End If
+        End Sub
+        Private Sub MagicSquare()
+            If Master.CurrentSpell > -1 Then
+                If Master.SpellCards(Master.CurrentSpell).IsEnabled Then
+                    Layer1_rotate.Angle = (Ticks Mod 360) / 2
+                    If Master.SpellCards(Master.CurrentSpell).Ticks < 60 Then
+                        Layer1_scale.ScaleX = ((0.3 * Sin((Master.SpellCards(Master.CurrentSpell).Ticks / 3 - 60) / 20)) + 2) * (Master.SpellCards(Master.CurrentSpell).Ticks / 60)
+                        Layer1_scale.ScaleY = Master.SpellCards(Master.CurrentSpell).Ticks / 30
+                    Else
+                        Layer1_scale.ScaleX = (0.3 * Sin((Master.SpellCards(Master.CurrentSpell).Ticks / 3 - 60) / 20)) + 2
+                    End If
+                Else
+                    Layer1_scale.ScaleX = 0
+                    Layer1_scale.ScaleY = 0
+                End If
+            End If
+        End Sub
+        ''' <summary>
+        ''' 按默认程序移动<br/>
+        ''' 算法为：X轴80%概率向玩家所在的方向移动，Y轴随机<br/>
+        ''' 如果到达边缘附近，则必然往相反方向运动
+        ''' </summary>
+        ''' <param name="time">移动持续时间</param>
+        Public Sub DefaultMove(time As Integer)
+            MoveFrame = time
+            If X < 64 Then
+                Direction = 90 + Rnd() * 30 - 15
+            ElseIf X > 320 Then
+                Direction = 270 + Rnd() * 30 - 15
+            Else
+                Dim near As Boolean
+                If Rnd() < 0.8 Then
+                    near = True
+                End If
+                If STG.Player.X > X Then
+                    If near Then
+                        Direction = 90 + Rnd() * 30 - 15
+                    Else
+                        Direction = 270 + Rnd() * 30 - 15
+                    End If
+                Else
+                    If near Then
+                        Direction = 270 + Rnd() * 30 - 15
+                    Else
+                        Direction = 90 + Rnd() * 30 - 15
+                    End If
+                End If
+            End If
+            Speed = Rnd() * 64 / time
         End Sub
         ''' <summary>
         ''' 将Boss移动到X轴中央（X=192,Y=128）
@@ -541,4 +758,5 @@ Public Enum EnemyType As Byte
     幽灵 = 5
     乌鸦 = 6
     Boss = 100
+    Boss僚机=101
 End Enum

@@ -92,6 +92,9 @@ Public MustInherit Class SpellCard
             If Not HaveUsual Then
                 AtSpell = True
                 Owner.HP = SpellHP
+                For Each w In Owner.Wings
+                    w.HP = SpellHP
+                Next
             End If
         ElseIf Ticks = 1 Then
             STG.timerarea.Visibility = Visibility.Visible
@@ -175,6 +178,9 @@ Public MustInherit Class SpellCard
                 Ticks = 0
                 AtSpell = True
                 Owner.HP = SpellHP
+                For Each w In Owner.Wings
+                    w.HP = SpellHP
+                Next
                 Return False
             End If
         End If
