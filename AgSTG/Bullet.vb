@@ -362,9 +362,9 @@ Public Class Bullet
         End Sub
         Public Overrides Sub Judge()
             If IsEnabled AndAlso STG.Player.IsEnabled Then
-                If IsHitLaser(X, Y, LaserLength, Direction, LaserWidth - 1, STG.Player.X, STG.Player.Y) AndAlso STG.Player.Invin <= 0 Then
+                If IsHitLaser(X + LaserLength * 0.1 * Sin(Direction / 180 * PI), Y - LaserLength * 0.1 * Cos(Direction / 180 * PI), LaserLength * 0.8, Direction, LaserWidth * 0.5, STG.Player.X, STG.Player.Y) AndAlso STG.Player.Invin <= 0 Then
                     STG.Player.Miss()
-                ElseIf IsHitLaser(X, Y, LaserLength, Direction, LaserWidth * 3, STG.Player.X, STG.Player.Y) Then
+                ElseIf IsHitLaser(X, Y, LaserLength, Direction, LaserWidth + 32, STG.Player.X, STG.Player.Y) Then
                     If Ticks Mod 4 = 0 Then
                         STG.Player.Graze()
                     End If
