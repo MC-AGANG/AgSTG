@@ -61,6 +61,10 @@ Public Class Enemy
     Private ghostfires As List(Of GhostFire)
     Private rm_ghostfires As List(Of GhostFire)
     ''' <summary>
+    ''' 获取或设置亡语
+    ''' </summary>
+    Public DeathAction As Action = Nothing
+    ''' <summary>
     ''' 创建新的敌机单位
     ''' </summary>
     ''' <param name="EnemyType">种类（指外观）</param>
@@ -214,7 +218,13 @@ Public Class Enemy
         Else
             FadeOut()
         End If
-        If （Ticks > Life AndAlso IsEnabled） OrElse (HP <= 0 AndAlso IsEnabled) Then
+        If HP <= 0 AndAlso IsEnabled Then
+            If DeathAction IsNot Nothing Then
+                DeathAction()
+            End If
+            FadeOutFrame = 1
+            IsEnabled = False
+        ElseIf Ticks > Life AndAlso IsEnabled Then
             FadeOutFrame = 1
             IsEnabled = False
         End If
