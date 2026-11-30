@@ -12,6 +12,7 @@ Public Class Textures
     Public Shared bulletbreak(15, 7) As ImageBrush
     Public Shared bulletin(15) As ImageBrush
     Public Shared deadcircle As ImageBrush
+    Public Shared deathparticle(3) As ImageBrush
     Public Shared magicsquare As ImageBrush
     Public Shared graze(3) As ImageBrush
     Public Shared spellattack As ImageBrush
@@ -66,7 +67,10 @@ Public Class Textures
     Public Shared player_bullet(1, 3, 9) As ImageBrush
     Public Shared player_option(1) As ImageBrush
 
+
     Public Shared particle_cherry As ImageBrush
+    Public Shared particle_leaf As ImageBrush
+    Public Shared particle_maple As ImageBrush
     Public Shared particle_snow As ImageBrush
 
     Public Shared enemyspell As ImageBrush
@@ -117,6 +121,9 @@ Public Class Textures
             bulletin(i) = New ImageBrush(B2I(MyResource.ResourceManager.GetObject("bulletin10" + Color16to8(i).ToString("D1"))))
         Next
         deadcircle = New ImageBrush(B2I(MyResource.deadcircle))
+        For i = 0 To 3
+            deathparticle(i) = New ImageBrush(B2I(MyResource.ResourceManager.GetObject("deathparticle" + i.ToString("D1"))))
+        Next
         magicsquare = New ImageBrush(B2I(MyResource.magicsquare))
         For i = 0 To 3
             graze(i) = New ImageBrush(B2I(MyResource.ResourceManager.GetObject("graze" + i.ToString("D1"))))
@@ -240,6 +247,8 @@ Public Class Textures
             player_option(i) = New ImageBrush(B2I(MyResource.ResourceManager.GetObject("pl" + CStr(i) + "_option")))
         Next
         particle_cherry = New ImageBrush(B2I(MyResource.cherry))
+        particle_leaf = New ImageBrush(B2I(MyResource.leaf))
+        particle_maple = New ImageBrush(B2I(MyResource.maple))
         particle_snow = New ImageBrush(B2I(MyResource.snow))
 
         enemyspell = New ImageBrush(B2I(MyResource.enemyspell))

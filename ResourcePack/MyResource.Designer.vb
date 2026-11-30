@@ -4307,6 +4307,46 @@ Namespace My.Resources
         '''<summary>
         '''  查找 System.Byte[] 类型的本地化资源。
         '''</summary>
+        Friend Shared ReadOnly Property deathparticle0() As Byte()
+            Get
+                Dim obj As Object = ResourceManager.GetObject("deathparticle0", resourceCulture)
+                Return CType(obj,Byte())
+            End Get
+        End Property
+        
+        '''<summary>
+        '''  查找 System.Byte[] 类型的本地化资源。
+        '''</summary>
+        Friend Shared ReadOnly Property deathparticle1() As Byte()
+            Get
+                Dim obj As Object = ResourceManager.GetObject("deathparticle1", resourceCulture)
+                Return CType(obj,Byte())
+            End Get
+        End Property
+        
+        '''<summary>
+        '''  查找 System.Byte[] 类型的本地化资源。
+        '''</summary>
+        Friend Shared ReadOnly Property deathparticle2() As Byte()
+            Get
+                Dim obj As Object = ResourceManager.GetObject("deathparticle2", resourceCulture)
+                Return CType(obj,Byte())
+            End Get
+        End Property
+        
+        '''<summary>
+        '''  查找 System.Byte[] 类型的本地化资源。
+        '''</summary>
+        Friend Shared ReadOnly Property deathparticle3() As Byte()
+            Get
+                Dim obj As Object = ResourceManager.GetObject("deathparticle3", resourceCulture)
+                Return CType(obj,Byte())
+            End Get
+        End Property
+        
+        '''<summary>
+        '''  查找 System.Byte[] 类型的本地化资源。
+        '''</summary>
         Friend Shared ReadOnly Property e000000() As Byte()
             Get
                 Dim obj As Object = ResourceManager.GetObject("e000000", resourceCulture)

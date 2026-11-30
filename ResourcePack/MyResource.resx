@@ -3169,4 +3169,16 @@
   <data name="bullet4107" type="System.Resources.ResXFileRef, System.Windows.Forms">
     <value>Resources\bullet4107.png;System.Byte[], mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
+  <data name="deathparticle0" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>Resources\deathparticle0.png;System.Byte[], mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="deathparticle1" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>Resources\deathparticle1.png;System.Byte[], mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="deathparticle2" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>Resources\deathparticle2.png;System.Byte[], mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="deathparticle3" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>Resources\deathparticle3.png;System.Byte[], mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
 </root>

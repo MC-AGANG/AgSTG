@@ -60,6 +60,8 @@ Public Class Enemy
     Private FadeOutFrame As Byte = 0
     Private ghostfires As List(Of GhostFire)
     Private rm_ghostfires As List(Of GhostFire)
+    Private ItemCircle As New List(Of Ellipse)
+    Private DeathParticles As New List(Of DeathParticle)
     ''' <summary>
     ''' 获取或设置亡语
     ''' </summary>
@@ -236,9 +238,12 @@ Public Class Enemy
         End If
     End Sub
     Private Sub FadeOut()
-        If FadeOutFrame <= 16 Then
+        If FadeOutFrame <= 30 Then
             If FadeOutFrame = 1 Then
-                Background = Textures.deadcircle
+                For i = 0 To 5
+                    DeathParticles.Add(New DeathParticle(MainBoard))
+                Next
+                Background = Nothing
                 Layer1.Opacity = 0
                 Layer2.Opacity = 0
                 Layer3.Opacity = 0
@@ -247,9 +252,9 @@ Public Class Enemy
                     DropItem()
                 End If
             End If
-            Opacity = (16 - FadeOutFrame) / 16
-            Me_Scale.ScaleX = 1 + (FadeOutFrame / 8)
-            Me_Scale.ScaleY = 1 + (FadeOutFrame / 8)
+            Opacity = (30 - FadeOutFrame) / 30
+            RenderItemCircle()
+            RenderDeathParticle()
         Else
             Clear()
         End If
@@ -258,9 +263,33 @@ Public Class Enemy
     Public Sub DropItem()
         If Not IsNothing(DropItems) Then
             For Each c In DropItems
-                STG.Objects_Add.Add(New Item(Val(c), X + (Rnd() * HitboxSize * 4) - (Rnd() * HitboxSize * 2), Y + (Rnd() * HitboxSize * 4) - (Rnd() * HitboxSize * 2)))
+                Dim rx As Double = (Rnd() * HitboxSize * 4) - (Rnd() * HitboxSize * 2)
+                Dim ry As Double = (Rnd() * HitboxSize * 4) - (Rnd() * HitboxSize * 2)
+                Dim tx As Double = X + rx
+                Dim ty As Double = Y + ry
+                If EnemyType < 100 Then
+                    Dim elp As New Ellipse With {.Fill = Brushes.Transparent, .Stroke = Brushes.White, .StrokeThickness = 1, .Height = 4, .Width = 4}
+                    Canvas.SetLeft(elp, rx)
+                    Canvas.SetTop(elp, ry)
+                    MainBoard.Children.Add(elp)
+                    ItemCircle.Add(elp)
+                End If
+                STG.Objects_Add.Add(New Item(Val(c), tx, ty))
             Next
         End If
+    End Sub
+    Private Sub RenderItemCircle()
+        For Each elp In ItemCircle
+            elp.Height += 8 - FadeOutFrame / 4
+            elp.Width += 8 - FadeOutFrame / 4
+            Canvas.SetLeft(elp, Canvas.GetLeft(elp) - 4 + FadeOutFrame / 8)
+            Canvas.SetTop(elp, Canvas.GetTop(elp) - 4 + FadeOutFrame / 8)
+        Next
+    End Sub
+    Private Sub RenderDeathParticle()
+        For Each dp In DeathParticles
+            dp.Render()
+        Next
     End Sub
     Public Sub Judge()
         Static judgecd As Integer = 0
@@ -276,6 +305,35 @@ Public Class Enemy
 
         End If
     End Sub
+    Private Class DeathParticle
+        Public p As Particle
+        Private FX, FY As Double
+        Private Isboss As Boolean = False
+        Public Sub New(owner As Canvas, Optional IsBoss As Boolean = False)
+            If IsBoss Then
+                p = New Particle(owner.ActualWidth / 2, owner.ActualHeight / 2, 64, 64, owner) With {.Speed = 8, .Direction = Rnd() * 360, .Angular = Rnd() * 32 - 16, .Background = Textures.particle_leaf}
+                FX = Rnd() * 0.5
+                FY = Rnd() * 0.5
+                Me.Isboss = True
+            Else
+                p = New Particle(owner.ActualWidth / 2, owner.ActualHeight / 2, 32, 32, owner) With {.Speed = 6, .Direction = Rnd() * 360, .Angular = Rnd() * 10 - 5, .Background = Textures.particle_leaf}
+                FX = Rnd() * 2
+                FY = Rnd() * 2
+            End If
+
+        End Sub
+        Public Sub Render()
+            If Isboss Then
+                p.Speed -= 0.08
+            Else
+                p.Speed -= 0.2
+            End If
+
+            p.Me_Scale.ScaleX = (30 - p.Ticks * FX) / 30
+            p.Me_Scale.ScaleY = (30 - p.Ticks * FY) / 30
+            p.Render()
+        End Sub
+    End Class
     Private Class GhostFire
         Public X As Double
         Public Y As Double
@@ -409,8 +467,6 @@ Public Class Enemy
                 Init()
                 STG.BackLayer_BlackHole.Radius = 1
             End If
-            Boss_Move()
-            MagicSquare()
             If CurrentSpell > -1 Then
                 If SpellCards(CurrentSpell).IsEnabled Then
                     SpellCards(CurrentSpell).Render()
@@ -419,20 +475,24 @@ Public Class Enemy
                 End If
             End If
             If FadeOutFrame >= 1 Then
-                If FadeOutFrame = 60 Then
+                If FadeOutFrame = 1 Then
                     Layer1.Fill = Nothing
                     Layer2.Fill = Nothing
                     Layer3.Fill = Nothing
-                    Background = Textures.deadcircle
-                ElseIf FadeOutFrame > 60 AndAlso FadeOutFrame <= 90 Then
-                    Me_Scale.ScaleX = (FadeOutFrame - 60) / 15
-                    Me_Scale.ScaleY = (FadeOutFrame - 60) / 15
-                    Opacity = (30 - (FadeOutFrame - 60)) / 30
+                    Background = Nothing
+                    For i = 0 To 31
+                        DeathParticles.Add(New DeathParticle(MainBoard, True))
+                    Next
+                ElseIf FadeOutFrame <= 100 Then
+                    RenderDeathParticle()
+                    Opacity = (100 - FadeOutFrame) / 100
                 Else
                     Clear()
                 End If
                 FadeOutFrame += 1
             Else
+                Boss_Move()
+                MagicSquare()
                 Act()
                 If HP <= 0 Then
                     HP = 99999
@@ -768,5 +828,5 @@ Public Enum EnemyType As Byte
     幽灵 = 5
     乌鸦 = 6
     Boss = 100
-    Boss僚机=101
+    Boss僚机 = 101
 End Enum
