@@ -252,7 +252,7 @@ Public Class Bullet
                     STG.Player.Miss()
                 End If
             End If
-            If GetDistance(STG.Player) < 32 + HitboxSize AndAlso Not Grazed Then
+            If GetDistance(STG.Player) < 48 + HitboxSize AndAlso Not Grazed Then
                 STG.Player.Graze()
                 Grazed = True
             End If

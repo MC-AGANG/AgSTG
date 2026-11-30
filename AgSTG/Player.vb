@@ -76,12 +76,6 @@ Public MustInherit Class Player
         Dim gp As New GrazeParticle
         GrazeParticles.Add(gp)
         MainBoard.Children.Add(gp.Rec)
-        gp.Rec.Height = 8
-        gp.Rec.Width = 8
-        gp.Rec.Fill = Textures.graze(Int(Rnd() * 4))
-        Canvas.SetLeft(gp.Rec, 28)
-        Canvas.SetTop(gp.Rec, 28)
-        gp.Rec.Opacity = 0.5
         STG.Graze += 1
         If STG.Graze Mod 10 = 0 Then
             STG.PointValue += 10
@@ -90,10 +84,7 @@ Public MustInherit Class Player
     End Sub
     Private Sub GrazeMove()
         For Each gp In GrazeParticles
-            gp.Ticks += 1
-            Canvas.SetLeft(gp.Rec, 28 + gp.Ticks * 4 * Sin(gp.Direction / 180 * PI))
-            Canvas.SetTop(gp.Rec, 28 + gp.Ticks * 4 * Cos(gp.Direction / 180 * PI))
-            gp.Rec.Opacity = (16 - gp.Ticks) / 32
+            gp.Render()
             If gp.Ticks > 16 Then
                 rm_GrazeParticles.Add(gp)
             End If
@@ -294,8 +285,23 @@ Public MustInherit Class Player
         Public Rec As Rectangle
         Public Sub New()
             Direction = Rnd() * 360
-            Rec = New Rectangle
+            Rec = New Rectangle With {.Height = 8, .Width = 8}
+            X = 28
+            Y = 28
+            Canvas.SetLeft(Rec, X)
+            Canvas.SetTop(Rec, Y)
+        End Sub
 
+        Public Sub Render()
+            If Ticks Mod 4 = 0 Then
+                Rec.Fill = Textures.graze(Int(Rnd() * 4))
+            End If
+            Rec.Opacity = (16 - Ticks) / 16
+            X += Sin(Direction / 180 * PI) * 3
+            Y += Cos(Direction / 180 * PI) * 3
+            Ticks += 1
+            Canvas.SetLeft(Rec, X)
+            Canvas.SetTop(Rec, Y)
         End Sub
     End Class
     ''' <summary>
