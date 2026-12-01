@@ -348,7 +348,7 @@ Public MustInherit Class Player
             End If
         End Sub
         Public Sub Spell()
-            If STG.Spell > 0 AndAlso SpellFrame = 0 AndAlso FadeOutFrame <= 10 AndAlso Invin <= 10 Then
+            If STG.Spell > 0 AndAlso SpellFrame = 0 AndAlso FadeOutFrame <= 10 AndAlso Ticks > 30 Then
                 For Each obj In STG.Objects
                     If obj.ObjectType = ObjectType.Item Then
                         CType(obj, Item).ForceCollect = True
@@ -413,7 +413,7 @@ Public MustInherit Class Player
             End If
         End Sub
         Public Sub Spell()
-            If STG.Spell > 0 AndAlso SpellFrame = 0 AndAlso FadeOutFrame <= 10 AndAlso Invin <= 10 Then
+            If STG.Spell > 0 AndAlso SpellFrame = 0 AndAlso FadeOutFrame <= 10 AndAlso Ticks > 30 Then
                 For Each obj In STG.Objects
                     If obj.ObjectType = ObjectType.Item Then
                         CType(obj, Item).ForceCollect = True
