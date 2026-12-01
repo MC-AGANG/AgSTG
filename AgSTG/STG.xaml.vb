@@ -119,7 +119,9 @@ Public Class STG
     Private Shared _CurrentStage As Stage = Nothing
     Private Shared NoBulletTick As Integer = 0
     Public Shared ScoreRecord As ScoreFile
-
+    Public Shared MissFrame As Integer = 0
+    Private Shared RC_inv As Rectangle
+    Private Shared EG_inv(5) As EllipseGeometry
     Private Sub UserControl_Loaded(sender As Object, e As RoutedEventArgs)
         Height = 448
         Width = 384
@@ -138,6 +140,13 @@ Public Class STG
         MusicArea = LB_Music
         NameArea = BN
         Blur = Me_Blur
+        RC_inv = RC_Invert
+        EG_inv(0) = EG_Invert0
+        EG_inv(1) = EG_Invert1
+        EG_inv(2) = EG_Invert2
+        EG_inv(3) = EG_Invert3
+        EG_inv(4) = EG_Invert4
+        EG_inv(5) = EG_Invert5
     End Sub
     Public Sub Render()
         If Stages.Count > 0 Then
@@ -182,6 +191,9 @@ Public Class STG
             End If
         End If
         NameArea.Render()
+        If MissFrame > 0 Then
+            RenderMissFrame()
+        End If
     End Sub
     Public Shared Sub ClearBullet()
         Dim temp As Bullet
@@ -411,5 +423,39 @@ Public Class STG
     End Sub
     Public Shared Sub Player_GameOver()
         RaiseEvent GameOver()
+    End Sub
+    Private Shared Sub RenderMissFrame()
+        Static PX, PY As Double
+        If MissFrame = 1 Then
+            PX = Player.X
+            PY = Player.Y
+            RC_inv.Visibility = Visibility.Visible
+            For i = 0 To 5
+                EG_inv(i).RadiusX = 0
+                EG_inv(i).RadiusY = 0
+            Next
+        End If
+        If MissFrame = 80 Then
+            RC_inv.Visibility = Visibility.Hidden
+        End If
+        Dim r As Double = 1.1 ^ MissFrame
+        EG_inv(0).Center = New Point(PX, PY)
+        EG_inv(0).RadiusX = 2 * r
+        EG_inv(0).RadiusY = 2 * r
+        EG_inv(1).Center = New Point(PX + r * 0.8 + 10, PY)
+        EG_inv(2).Center = New Point(PX - r * 0.8 - 10, PY)
+        EG_inv(3).Center = New Point(PX, PY - r * 0.8 - 10)
+        EG_inv(4).Center = New Point(PX, PY + r * 0.8 + 10)
+        For i = 1 To 4
+            EG_inv(i).RadiusX = 1.5 * r
+            EG_inv(i).RadiusY = 1.5 * r
+        Next
+        If MissFrame > 20 Then
+            Dim r2 As Double = 1.1 ^ (MissFrame - 20)
+            EG_inv(5).Center = New Point(PX, PY)
+            EG_inv(5).RadiusX = 2 * r2
+            EG_inv(5).RadiusY = 2 * r2
+        End If
+        MissFrame += 1
     End Sub
 End Class

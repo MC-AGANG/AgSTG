@@ -18,14 +18,34 @@
         <BlurEffect x:Name="Me_Blur" Radius="0"/>
     </UserControl.Effect>
     <Grid>
-        <Grid Name="BL">
-            <Grid.Effect>
-                <ps:BlackHoleEffect Dist="0.5" Aspectratio="1.1667" x:Name="BL_BH" Radius="0"/>
-            </Grid.Effect>
-        </Grid>
-        <Canvas Name="mb">
+        <Grid Name="GD_GameArea" ClipToBounds="True">
+            <Grid Name="BL">
+                <Grid.Effect>
+                    <ps:BlackHoleEffect Dist="0.5" Aspectratio="1.1667" x:Name="BL_BH" Radius="0"/>
+                </Grid.Effect>
+            </Grid>
+            <Canvas Name="mb">
 
-        </Canvas>
+            </Canvas>
+        </Grid>
+        <Rectangle Name="RC_Invert" Visibility="Hidden" ClipToBounds="True">
+            <Rectangle.Fill>
+                <VisualBrush Visual="{Binding ElementName=GD_GameArea}"/>
+            </Rectangle.Fill>
+            <Rectangle.Effect>
+                <ps:InvertEffect/>
+            </Rectangle.Effect>
+            <Rectangle.Clip>
+                <GeometryGroup>
+                    <EllipseGeometry x:Name="EG_Invert0" Center="192,224" RadiusX="0" RadiusY="0"/>
+                    <EllipseGeometry x:Name="EG_Invert1" Center="192,224" RadiusX="0" RadiusY="0"/>
+                    <EllipseGeometry x:Name="EG_Invert2" Center="192,224" RadiusX="0" RadiusY="0"/>
+                    <EllipseGeometry x:Name="EG_Invert3" Center="192,224" RadiusX="0" RadiusY="0"/>
+                    <EllipseGeometry x:Name="EG_Invert4" Center="192,224" RadiusX="0" RadiusY="0"/>
+                    <EllipseGeometry x:Name="EG_Invert5" Center="192,224" RadiusX="0" RadiusY="0"/>
+                </GeometryGroup>
+            </Rectangle.Clip>
+        </Rectangle>
         <local:NumberLabel Height="16" Width="60" VerticalAlignment="Top" Margin="0,8,0,0" x:Name="NL_Time" Visibility="Hidden"></local:NumberLabel>
         <local:DialogArea x:Name="DA" Visibility="Hidden"/>
         <local:CardLabel x:Name="SA"/>

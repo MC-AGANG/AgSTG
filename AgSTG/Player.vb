@@ -61,13 +61,9 @@ Public MustInherit Class Player
     Public Sub Miss()
         Sounds.PlaySound(Sounds.pldead00)
         FadeOutFrame = 1
-        Background = Textures.deadcircle
         IsEnabled = False
-        Layer1.Visibility = Visibility.Hidden
-        Layer2.Visibility = Visibility.Hidden
-        Layer3.Visibility = Visibility.Hidden
         STG.bonusfail = True
-        Invin = 30
+        Invin = 120
     End Sub
     ''' <summary>
     ''' 触发擦弹
@@ -96,11 +92,17 @@ Public MustInherit Class Player
         rm_GrazeParticles.Clear()
     End Sub
     Public Sub Fadeout()
-        If FadeOutFrame > 0 Then
-            Me_Scale.ScaleX = 1 + FadeOutFrame / 15
-            Me_Scale.ScaleY = 1 + FadeOutFrame / 15
-            Opacity = (30 - FadeOutFrame) / 30
-            FadeOutFrame += 1
+        FadeOutFrame += 1
+        If FadeOutFrame = 11 Then
+            Background = Textures.deadcircle
+            Layer1.Visibility = Visibility.Hidden
+            Layer2.Visibility = Visibility.Hidden
+            Layer3.Visibility = Visibility.Hidden
+            STG.MissFrame = 1
+        ElseIf FadeOutFrame >= 11 AndAlso FadeOutFrame <= 30 Then
+            Me_Scale.ScaleX = FadeOutFrame / 10
+            Me_Scale.ScaleY = FadeOutFrame / 10
+            Opacity = (30 - FadeOutFrame) / 20
             If FadeOutFrame = 30 Then
                 Layer1.Visibility = Visibility.Visible
                 Layer2.Visibility = Visibility.Visible
@@ -124,7 +126,6 @@ Public MustInherit Class Player
                 Else
                     STG.Power = 100
                 End If
-
                 For i = -45 To 45 Step 15
                     STG.Objects_Add.Add(New Item(ItemType.Power, STG.Player.X + 96 * Sin(i / 180 * PI), STG.Player.Y + 32 - 96 * Cos(i / 180 * PI)))
                 Next
@@ -347,7 +348,7 @@ Public MustInherit Class Player
             End If
         End Sub
         Public Sub Spell()
-            If STG.Spell > 0 AndAlso SpellFrame = 0 AndAlso FadeOutFrame <= 5 Then
+            If STG.Spell > 0 AndAlso SpellFrame = 0 AndAlso FadeOutFrame <= 10 AndAlso Invin <= 10 Then
                 For Each obj In STG.Objects
                     If obj.ObjectType = ObjectType.Item Then
                         CType(obj, Item).ForceCollect = True
@@ -362,12 +363,6 @@ Public MustInherit Class Player
                     STG.Objects_Add.Add(New PlayerBullet.Pl0B(X, Y, i))
                 Next
                 If FadeOutFrame > 0 Then
-                    Layer1.Visibility = Visibility.Visible
-                    Layer2.Visibility = Visibility.Visible
-                    Layer3.Visibility = Visibility.Visible
-                    Background = Nothing
-                    Me_Scale.ScaleX = 1
-                    Me_Scale.ScaleY = 1
                     FadeOutFrame = 0
                 End If
                 STG.bonusfail = True
@@ -418,7 +413,7 @@ Public MustInherit Class Player
             End If
         End Sub
         Public Sub Spell()
-            If STG.Spell > 0 AndAlso SpellFrame = 0 AndAlso FadeOutFrame <= 5 Then
+            If STG.Spell > 0 AndAlso SpellFrame = 0 AndAlso FadeOutFrame <= 10 AndAlso Invin <= 10 Then
                 For Each obj In STG.Objects
                     If obj.ObjectType = ObjectType.Item Then
                         CType(obj, Item).ForceCollect = True
@@ -431,12 +426,6 @@ Public MustInherit Class Player
                 Sounds.PlaySound(Sounds.nep00)
                 Sounds.PlaySound(Sounds.slash)
                 If FadeOutFrame > 0 Then
-                    Layer1.Visibility = Visibility.Visible
-                    Layer2.Visibility = Visibility.Visible
-                    Layer3.Visibility = Visibility.Visible
-                    Background = Nothing
-                    Me_Scale.ScaleX = 1
-                    Me_Scale.ScaleY = 1
                     FadeOutFrame = 0
                 End If
                 STG.bonusfail = True
