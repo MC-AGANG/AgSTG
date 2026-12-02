@@ -6,15 +6,18 @@ Public Class TitlePage
     Public WithEvents Page As New Page
     Private Group As New GroupBox(430, 232, 160, 120)
     Private WithEvents BT_Start As New Button(0, 0, 160, 24)
-    Private WithEvents BT_Replay As New Button(0, 24, 160, 24)
-    Private WithEvents BT_PlayerData As New Button(0, 48, 160, 24)
-    Private WithEvents BT_Option As New Button(0, 72, 160, 24)
-    Private WithEvents BT_Quit As New Button(0, 96, 160, 24)
+    Private WithEvents BT_Extra As New Button(0, 24, 160, 24)
+    Private WithEvents BT_Replay As New Button(0, 48, 160, 24)
+    Private WithEvents BT_PlayerData As New Button(0, 72, 160, 24)
+    Private WithEvents BT_Option As New Button(0, 96, 160, 24)
+    Private WithEvents BT_Quit As New Button(0, 120, 160, 24)
     Public MW As MainWindow
     Public Sub Initialize()
         Page.Background = Textures.title_bk
         BT_Start.ForeLayer.Fill = Textures.bt_start(0)
         BT_Start.BackLayer.Fill = Textures.bt_start(1)
+        BT_Extra.ForeLayer.Fill = Textures.bt_extra(0)
+        BT_Extra.BackLayer.Fill = Textures.bt_extra(1)
         BT_Replay.ForeLayer.Fill = Textures.bt_replay(0)
         BT_Replay.BackLayer.Fill = Textures.bt_replay(1)
         BT_PlayerData.ForeLayer.Fill = Textures.bt_playerdata(0)
@@ -25,6 +28,7 @@ Public Class TitlePage
         BT_Quit.BackLayer.Fill = Textures.bt_quit(1)
         Page.Controls.Add(Group)
         Group.Buttons.Add(BT_Start)
+        Group.Buttons.Add(BT_Extra)
         Group.Buttons.Add(BT_Replay)
         Group.Buttons.Add(BT_PlayerData)
         Group.Buttons.Add(BT_Option)
@@ -44,6 +48,15 @@ Public Class TitlePage
         MW.SP.Page.Visibility = Visibility.Visible
         MW.SP.Reset()
     End Sub
+
+    Private Sub BT_Extra_Clicked() Handles BT_Extra.Clicked
+        Page.Activated = False
+        MW.EP.Page.Activated = True
+        Page.Visibility = Visibility.Hidden
+        MW.EP.Page.Visibility = Visibility.Visible
+        MW.EP.Reset()
+    End Sub
+
     Private Sub BT_Replay_Clicked() Handles BT_Replay.Clicked
         Dim ofd As New Microsoft.Win32.OpenFileDialog With {.Filter = "回放文件 (*.rep)|*.rep", .InitialDirectory = Environment.CurrentDirectory + "\replay"}
         If ofd.ShowDialog() Then

@@ -15,6 +15,7 @@ Class MainWindow
     Public FP As FailPage
     Public OP As OptionPage
     Public DP As DataPage
+    Public EP As ExtraPage
 
     Private SW_FPS As New Stopwatch
     Private Sub Window_SizeChanged(sender As Object, e As SizeChangedEventArgs)
@@ -110,6 +111,12 @@ Class MainWindow
         GameArea.Children.Add(SP.Page)
         SP.Page.Timer = Timer1
         SP.Page.Visibility = Visibility.Hidden
+        '附加
+        EP = New ExtraPage
+        EP.MW = Me
+        GameArea.Children.Add(EP.Page)
+        EP.Page.Timer = Timer1
+        EP.Page.Visibility = Visibility.Hidden
         '设置
         OP = New OptionPage
         OP.MW = Me

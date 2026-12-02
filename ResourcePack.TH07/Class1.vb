@@ -13,6 +13,7 @@ Public Class Textures
     Public Shared bt_retry(1) As ImageBrush
     Public Shared bt_title(1) As ImageBrush
     Public Shared bt_start(1) As ImageBrush
+    Public Shared bt_extra(1) As ImageBrush
     Public Shared bt_replay(1) As ImageBrush
     Public Shared bt_quit(1) As ImageBrush
     Public Shared bt_save(1) As ImageBrush
@@ -140,6 +141,8 @@ Public Class Textures
         bt_title(1) = New ImageBrush(B2I(MyResource.bt_title_b))
         bt_start(0) = New ImageBrush(B2I(MyResource.bt_start))
         bt_start(1) = New ImageBrush(B2I(MyResource.bt_start_b))
+        bt_extra(0) = New ImageBrush(B2I(MyResource.bt_extra))
+        bt_extra(1) = New ImageBrush(B2I(MyResource.bt_extra_b))
         bt_replay(0) = New ImageBrush(B2I(MyResource.bt_replay))
         bt_replay(1) = New ImageBrush(B2I(MyResource.bt_replay_b))
         bt_quit(0) = New ImageBrush(B2I(MyResource.bt_quit))

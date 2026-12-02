@@ -507,6 +507,26 @@ Namespace My.Resources
         '''<summary>
         '''  查找 System.Byte[] 类型的本地化资源。
         '''</summary>
+        Friend Shared ReadOnly Property bt_extra() As Byte()
+            Get
+                Dim obj As Object = ResourceManager.GetObject("bt_extra", resourceCulture)
+                Return CType(obj,Byte())
+            End Get
+        End Property
+        
+        '''<summary>
+        '''  查找 System.Byte[] 类型的本地化资源。
+        '''</summary>
+        Friend Shared ReadOnly Property bt_extra_b() As Byte()
+            Get
+                Dim obj As Object = ResourceManager.GetObject("bt_extra_b", resourceCulture)
+                Return CType(obj,Byte())
+            End Get
+        End Property
+        
+        '''<summary>
+        '''  查找 System.Byte[] 类型的本地化资源。
+        '''</summary>
         Friend Shared ReadOnly Property bt_option() As Byte()
             Get
                 Dim obj As Object = ResourceManager.GetObject("bt_option", resourceCulture)
