@@ -4,13 +4,15 @@
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:TH07"
+        xmlns:input="clr-namespace:System.Windows.Input;assembly=PresentationCore"
         mc:Ignorable="d"
         Title="AgSTG v3" Height="480" Width="640" WindowStartupLocation="CenterScreen"
         KeyDown="Window_KeyDown"
         KeyUp="Window_KeyUp"
         SizeChanged="Window_SizeChanged"
         Loaded="Window_Loaded"
-        Closing="Window_Closing">
+        Closing="Window_Closing"
+        input:InputMethod.IsInputMethodEnabled="False">
     <Grid Name="FillArea">
         <Rectangle Fill="Black"/>
         <Grid Name="GameArea" HorizontalAlignment="Center" VerticalAlignment="Center" Height="480" Width="640" RenderOptions.BitmapScalingMode="NearestNeighbor">
