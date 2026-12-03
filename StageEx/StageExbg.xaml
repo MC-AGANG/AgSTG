@@ -1,0 +1,1635 @@
+﻿<UserControl x:Class="StageExbg"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:local="clr-namespace:StageEx"
+             mc:Ignorable="d" 
+             d:DesignHeight="448" d:DesignWidth="384"
+             Loaded="UserControl_Loaded">
+    <Grid>
+        
+        <Viewport3D>
+            <Viewport3D.Camera>
+                <PerspectiveCamera
+            Position="-2,2.3,0"
+            LookDirection="3,-1.5,0"
+            FieldOfView="32"
+            UpDirection="0,1,0"
+            x:Name="camera">
+                    <PerspectiveCamera.Transform>
+                        <RotateTransform3D>
+                            <RotateTransform3D.Rotation>
+                                <AxisAngleRotation3D x:Name="camera_rotate" Axis="1,0,0" Angle="0"/>
+                            </RotateTransform3D.Rotation>
+                        </RotateTransform3D>
+                    </PerspectiveCamera.Transform>
+                </PerspectiveCamera>
+            </Viewport3D.Camera>
+            <ModelVisual3D>
+                <ModelVisual3D.Content>
+                    <Model3DGroup>
+                        <AmbientLight Color="#FFFFFF" x:Name="Light"/>
+                        <GeometryModel3D>
+                            <GeometryModel3D.Geometry>
+                                <MeshGeometry3D 
+                            Positions="
+                            0,0,-4 0,0,4 8,0,-4 8,0,4
+                            "
+                            TextureCoordinates="
+                            0,1 1,1 0,0 1,0
+                            "
+                            TriangleIndices="
+                            0 3 2 0 1 3
+                            "/>
+                            </GeometryModel3D.Geometry>
+                            <GeometryModel3D.Material>
+                                <DiffuseMaterial x:Name="t1" Brush="Magenta"/>
+                            </GeometryModel3D.Material>
+                        </GeometryModel3D>
+                        <GeometryModel3D>
+                            <GeometryModel3D.Geometry>
+                                <MeshGeometry3D 
+                            Positions="
+                            8,0,-4 8,0,4 16,0,-4 16,0,4
+                            "
+                            TextureCoordinates="
+                            0,1 1,1 0,0 1,0
+                            "
+                            TriangleIndices="
+                            0 3 2 0 1 3
+                            "/>
+                            </GeometryModel3D.Geometry>
+                            <GeometryModel3D.Material>
+                                <DiffuseMaterial x:Name="t2" Brush="Magenta"/>
+                            </GeometryModel3D.Material>
+                        </GeometryModel3D>
+                        <GeometryModel3D>
+                            <GeometryModel3D.Geometry>
+                                <MeshGeometry3D 
+                            Positions="
+                            16,0,-4 16,0,4 24,0,-4 24,0,4
+                            "
+                            TextureCoordinates="
+                            0,1 1,1 0,0 1,0
+                            "
+                            TriangleIndices="
+                            0 3 2 0 1 3
+                            "/>
+                            </GeometryModel3D.Geometry>
+                            <GeometryModel3D.Material>
+                                <DiffuseMaterial x:Name="t3" Brush="Magenta"/>
+                            </GeometryModel3D.Material>
+                        </GeometryModel3D>
+
+                        <GeometryModel3D>
+                            <GeometryModel3D.Geometry>
+                                <MeshGeometry3D
+                            Positions="
+                            23.85,-0.2,-1.54 23.85,-0.2,-0.54 23.85,0.8,-0.54 23.85,0.8,-1.54"
+                            TextureCoordinates="
+                            0,1 1,1 1,0 0,0
+                            "
+                            TriangleIndices="
+                            0 2 3 0 1 2
+                            "/>
+                            </GeometryModel3D.Geometry>
+                            <GeometryModel3D.Material>
+                                <DiffuseMaterial x:Name="t91" Brush="Lime"/>
+                            </GeometryModel3D.Material>
+                        </GeometryModel3D>
+                        <GeometryModel3D>
+                            <GeometryModel3D.Geometry>
+                                <MeshGeometry3D
+                            Positions="
+                            23.50,-0.2,2.22 23.50,-0.2,3.22 23.50,0.8,3.22 23.50,0.8,2.22"
+                            TextureCoordinates="
+                            0,1 1,1 1,0 0,0
+                            "
+                            TriangleIndices="
+                            0 2 3 0 1 2
+                            "/>
+                            </GeometryModel3D.Geometry>
+                            <GeometryModel3D.Material>
+                                <DiffuseMaterial x:Name="t92" Brush="Lime"/>
+                            </GeometryModel3D.Material>
+                        </GeometryModel3D>
+                        <GeometryModel3D>
+                            <GeometryModel3D.Geometry>
+                                <MeshGeometry3D
+                            Positions="
+                            23.49,-0.2,-0.55 23.49,-0.2,0.45 23.49,0.8,0.45 23.49,0.8,-0.55"
+                            TextureCoordinates="
+                            0,1 1,1 1,0 0,0
+                            "
+                            TriangleIndices="
+                            0 2 3 0 1 2
+                            "/>
+                            </GeometryModel3D.Geometry>
+                            <GeometryModel3D.Material>
+                                <DiffuseMaterial x:Name="t93" Brush="Lime"/>
+                            </GeometryModel3D.Material>
+                        </GeometryModel3D>
+                        <GeometryModel3D>
+                            <GeometryModel3D.Geometry>
+                                <MeshGeometry3D
+                            Positions="
+                            23.14,-0.2,1.53 23.14,-0.2,2.53 23.14,0.8,2.53 23.14,0.8,1.53"
+                            TextureCoordinates="
+                            0,1 1,1 1,0 0,0
+                            "
+                            TriangleIndices="
+                            0 2 3 0 1 2
+                            "/>
+                            </GeometryModel3D.Geometry>
+                            <GeometryModel3D.Material>
+                                <DiffuseMaterial x:Name="t94" Brush="Lime"/>
+                            </GeometryModel3D.Material>
+                        </GeometryModel3D>
+                        <GeometryModel3D>
+                            <GeometryModel3D.Geometry>
+                                <MeshGeometry3D
+                            Positions="
+                            22.97,-0.2,2.83 22.97,-0.2,3.83 22.97,0.8,3.83 22.97,0.8,2.83"
+                            TextureCoordinates="
+                            0,1 1,1 1,0 0,0
+                            "
+                            TriangleIndices="
+                            0 2 3 0 1 2
+                            "/>
+                            </GeometryModel3D.Geometry>
+                            <GeometryModel3D.Material>
+                                <DiffuseMaterial x:Name="t95" Brush="Lime"/>
+                            </GeometryModel3D.Material>
+                        </GeometryModel3D>
+                        <GeometryModel3D>
+                            <GeometryModel3D.Geometry>
+                                <MeshGeometry3D
+                            Positions="
+                            22.71,-0.2,-2.10 22.71,-0.2,-1.10 22.71,0.8,-1.10 22.71,0.8,-2.10"
+                            TextureCoordinates="
+                            0,1 1,1 1,0 0,0
+                            "
+                            TriangleIndices="
+                            0 2 3 0 1 2
+                            "/>
+                            </GeometryModel3D.Geometry>
+                            <GeometryModel3D.Material>
+                                <DiffuseMaterial x:Name="t96" Brush="Lime"/>
+                            </GeometryModel3D.Material>
+                        </GeometryModel3D>
+                        <GeometryModel3D>
+                            <GeometryModel3D.Geometry>
+                                <MeshGeometry3D
+                            Positions="
+                            22.25,-0.2,-0.27 22.25,-0.2,0.73 22.25,0.8,0.73 22.25,0.8,-0.27"
+                            TextureCoordinates="
+                            0,1 1,1 1,0 0,0
+                            "
+                            TriangleIndices="
+                            0 2 3 0 1 2
+                            "/>
+                            </GeometryModel3D.Geometry>
+                            <GeometryModel3D.Material>
+                                <DiffuseMaterial x:Name="t97" Brush="Lime"/>
+                            </GeometryModel3D.Material>
+                        </GeometryModel3D>
+                        <GeometryModel3D>
+                            <GeometryModel3D.Geometry>
+                                <MeshGeometry3D
+                            Positions="
+                            22.09,-0.2,-3.49 22.09,-0.2,-2.49 22.09,0.8,-2.49 22.09,0.8,-3.49"
+                            TextureCoordinates="
+                            0,1 1,1 1,0 0,0
+                            "
+                            TriangleIndices="
+                            0 2 3 0 1 2
+                            "/>
+                            </GeometryModel3D.Geometry>
+                            <GeometryModel3D.Material>
+                                <DiffuseMaterial x:Name="t98" Brush="Lime"/>
+                            </GeometryModel3D.Material>
+                        </GeometryModel3D>
+                        <GeometryModel3D>
+                            <GeometryModel3D.Geometry>
+                                <MeshGeometry3D
+                            Positions="
+                            21.98,-0.2,1.95 21.98,-0.2,2.95 21.98,0.8,2.95 21.98,0.8,1.95"
+                            TextureCoordinates="
+                            0,1 1,1 1,0 0,0
+                            "
+                            TriangleIndices="
+                            0 2 3 0 1 2
+                            "/>
+                            </GeometryModel3D.Geometry>
+                            <GeometryModel3D.Material>
+                                <DiffuseMaterial x:Name="t99" Brush="Lime"/>
+                            </GeometryModel3D.Material>
+                        </GeometryModel3D>
+                        <GeometryModel3D>
+                            <GeometryModel3D.Geometry>
+                                <MeshGeometry3D
+                            Positions="
+                            21.66,-0.2,-3.45 21.66,-0.2,-2.45 21.66,0.8,-2.45 21.66,0.8,-3.45"
+                            TextureCoordinates="
+                            0,1 1,1 1,0 0,0
+                            "
+                            TriangleIndices="
+                            0 2 3 0 1 2
+                            "/>
+                            </GeometryModel3D.Geometry>
+                            <GeometryModel3D.Material>
+                                <DiffuseMaterial x:Name="t100" Brush="Lime"/>
+                            </GeometryModel3D.Material>
+                        </GeometryModel3D>
+                        <GeometryModel3D>
+                            <GeometryModel3D.Geometry>
+                                <MeshGeometry3D
+                            Positions="
+                            21.38,-0.2,-0.93 21.38,-0.2,0.07 21.38,0.8,0.07 21.38,0.8,-0.93"
+                            TextureCoordinates="
+                            0,1 1,1 1,0 0,0
+                            "
+                            TriangleIndices="
+                            0 2 3 0 1 2
+                            "/>
+                            </GeometryModel3D.Geometry>
+                            <GeometryModel3D.Material>
+                                <DiffuseMaterial x:Name="t101" Brush="Lime"/>
+                            </GeometryModel3D.Material>
+                        </GeometryModel3D>
+                        <GeometryModel3D>
+                            <GeometryModel3D.Geometry>
+                                <MeshGeometry3D
+                            Positions="
+                            21.17,-0.2,-2.70 21.17,-0.2,-1.70 21.17,0.8,-1.70 21.17,0.8,-2.70"
+                            TextureCoordinates="
+                            0,1 1,1 1,0 0,0
+                            "
+                            TriangleIndices="
+                            0 2 3 0 1 2
+                            "/>
+                            </GeometryModel3D.Geometry>
+                            <GeometryModel3D.Material>
+                                <DiffuseMaterial x:Name="t102" Brush="Lime"/>
+                            </GeometryModel3D.Material>
+                        </GeometryModel3D>
+                        <GeometryModel3D>
+                            <GeometryModel3D.Geometry>
+                                <MeshGeometry3D
+                            Positions="
+                            20.91,-0.2,-2.40 20.91,-0.2,-1.40 20.91,0.8,-1.40 20.91,0.8,-2.40"
+                            TextureCoordinates="
+                            0,1 1,1 1,0 0,0
+                            "
+                            TriangleIndices="
+                            0 2 3 0 1 2
+                            "/>
+                            </GeometryModel3D.Geometry>
+                            <GeometryModel3D.Material>
+                                <DiffuseMaterial x:Name="t103" Brush="Lime"/>
+                            </GeometryModel3D.Material>
+                        </GeometryModel3D>
+                        <GeometryModel3D>
+                            <GeometryModel3D.Geometry>
+                                <MeshGeometry3D
+                            Positions="
+                            20.54,-0.2,-1.74 20.54,-0.2,-0.74 20.54,0.8,-0.74 20.54,0.8,-1.74"
+                            TextureCoordinates="
+                            0,1 1,1 1,0 0,0
+                            "
+                            TriangleIndices="
+                            0 2 3 0 1 2
+                            "/>
+                            </GeometryModel3D.Geometry>
+                            <GeometryModel3D.Material>
+                                <DiffuseMaterial x:Name="t104" Brush="Lime"/>
+                            </GeometryModel3D.Material>
+                        </GeometryModel3D>
+                        <GeometryModel3D>
+                            <GeometryModel3D.Geometry>
+                                <MeshGeometry3D
+                            Positions="
+                            20.50,-0.2,-1.93 20.50,-0.2,-0.93 20.50,0.8,-0.93 20.50,0.8,-1.93"
+                            TextureCoordinates="
+                            0,1 1,1 1,0 0,0
+                            "
+                            TriangleIndices="
+                            0 2 3 0 1 2
+                            "/>
+                            </GeometryModel3D.Geometry>
+                            <GeometryModel3D.Material>
+                                <DiffuseMaterial x:Name="t105" Brush="Lime"/>
+                            </GeometryModel3D.Material>
+                        </GeometryModel3D>
+                        <GeometryModel3D>
+                            <GeometryModel3D.Geometry>
+                                <MeshGeometry3D
+                            Positions="
+                            20.22,-0.2,1.28 20.22,-0.2,2.28 20.22,0.8,2.28 20.22,0.8,1.28"
+                            TextureCoordinates="
+                            0,1 1,1 1,0 0,0
+                            "
+                            TriangleIndices="
+                            0 2 3 0 1 2
+                            "/>
+                            </GeometryModel3D.Geometry>
+                            <GeometryModel3D.Material>
+                                <DiffuseMaterial x:Name="t106" Brush="Lime"/>
+                            </GeometryModel3D.Material>
+                        </GeometryModel3D>
+                        <GeometryModel3D>
+                            <GeometryModel3D.Geometry>
+                                <MeshGeometry3D
+                            Positions="
+                            19.86,-0.2,-1.81 19.86,-0.2,-0.81 19.86,0.8,-0.81 19.86,0.8,-1.81"
+                            TextureCoordinates="
+                            0,1 1,1 1,0 0,0
+                            "
+                            TriangleIndices="
+                            0 2 3 0 1 2
+                            "/>
+                            </GeometryModel3D.Geometry>
+                            <GeometryModel3D.Material>
+                                <DiffuseMaterial x:Name="t107" Brush="Lime"/>
+                            </GeometryModel3D.Material>
+                        </GeometryModel3D>
+                        <GeometryModel3D>
+                            <GeometryModel3D.Geometry>
+                                <MeshGeometry3D
+                            Positions="
+                            19.70,-0.2,-1.30 19.70,-0.2,-0.30 19.70,0.8,-0.30 19.70,0.8,-1.30"
+                            TextureCoordinates="
+                            0,1 1,1 1,0 0,0
+                            "
+                            TriangleIndices="
+                            0 2 3 0 1 2
+                            "/>
+                            </GeometryModel3D.Geometry>
+                            <GeometryModel3D.Material>
+                                <DiffuseMaterial x:Name="t108" Brush="Lime"/>
+                            </GeometryModel3D.Material>
+                        </GeometryModel3D>
+                        <GeometryModel3D>
+                            <GeometryModel3D.Geometry>
+                                <MeshGeometry3D
+                            Positions="
+                            19.37,-0.2,-2.05 19.37,-0.2,-1.05 19.37,0.8,-1.05 19.37,0.8,-2.05"
+                            TextureCoordinates="
+                            0,1 1,1 1,0 0,0
+                            "
+                            TriangleIndices="
+                            0 2 3 0 1 2
+                            "/>
+                            </GeometryModel3D.Geometry>
+                            <GeometryModel3D.Material>
+                                <DiffuseMaterial x:Name="t109" Brush="Lime"/>
+                            </GeometryModel3D.Material>
+                        </GeometryModel3D>
+                        <GeometryModel3D>
+                            <GeometryModel3D.Geometry>
+                                <MeshGeometry3D
+                            Positions="
+                            19.24,-0.2,-4.55 19.24,-0.2,-3.55 19.24,0.8,-3.55 19.24,0.8,-4.55"
+                            TextureCoordinates="
+                            0,1 1,1 1,0 0,0
+                            "
+                            TriangleIndices="
+                            0 2 3 0 1 2
+                            "/>
+                            </GeometryModel3D.Geometry>
+                            <GeometryModel3D.Material>
+                                <DiffuseMaterial x:Name="t110" Brush="Lime"/>
+                            </GeometryModel3D.Material>
+                        </GeometryModel3D>
+                        <GeometryModel3D>
+                            <GeometryModel3D.Geometry>
+                                <MeshGeometry3D
+                            Positions="
+                            18.95,-0.2,-1.24 18.95,-0.2,-0.24 18.95,0.8,-0.24 18.95,0.8,-1.24"
+                            TextureCoordinates="
+                            0,1 1,1 1,0 0,0
+                            "
+                            TriangleIndices="
+                            0 2 3 0 1 2
+                            "/>
+                            </GeometryModel3D.Geometry>
+                            <GeometryModel3D.Material>
+                                <DiffuseMaterial x:Name="t111" Brush="Lime"/>
+                            </GeometryModel3D.Material>
+                        </GeometryModel3D>
+                        <GeometryModel3D>
+                            <GeometryModel3D.Geometry>
+                                <MeshGeometry3D
+                            Positions="
+                            18.72,-0.2,1.19 18.72,-0.2,2.19 18.72,0.8,2.19 18.72,0.8,1.19"
+                            TextureCoordinates="
+                            0,1 1,1 1,0 0,0
+                            "
+                            TriangleIndices="
+                            0 2 3 0 1 2
+                            "/>
+                            </GeometryModel3D.Geometry>
+                            <GeometryModel3D.Material>
+                                <DiffuseMaterial x:Name="t112" Brush="Lime"/>
+                            </GeometryModel3D.Material>
+                        </GeometryModel3D>
+                        <GeometryModel3D>
+                            <GeometryModel3D.Geometry>
+                                <MeshGeometry3D
+                            Positions="
+                            18.32,-0.2,-3.43 18.32,-0.2,-2.43 18.32,0.8,-2.43 18.32,0.8,-3.43"
+                            TextureCoordinates="
+                            0,1 1,1 1,0 0,0
+                            "
+                            TriangleIndices="
+                            0 2 3 0 1 2
+                            "/>
+                            </GeometryModel3D.Geometry>
+                            <GeometryModel3D.Material>
+                                <DiffuseMaterial x:Name="t113" Brush="Lime"/>
+                            </GeometryModel3D.Material>
+                        </GeometryModel3D>
+                        <GeometryModel3D>
+                            <GeometryModel3D.Geometry>
+                                <MeshGeometry3D
+                            Positions="
+                            18.05,-0.2,0.44 18.05,-0.2,1.44 18.05,0.8,1.44 18.05,0.8,0.44"
+                            TextureCoordinates="
+                            0,1 1,1 1,0 0,0
+                            "
+                            TriangleIndices="
+                            0 2 3 0 1 2
+                            "/>
+                            </GeometryModel3D.Geometry>
+                            <GeometryModel3D.Material>
+                                <DiffuseMaterial x:Name="t114" Brush="Lime"/>
+                            </GeometryModel3D.Material>
+                        </GeometryModel3D>
+                        <GeometryModel3D>
+                            <GeometryModel3D.Geometry>
+                                <MeshGeometry3D
+                            Positions="
+                            17.85,-0.2,0.97 17.85,-0.2,1.97 17.85,0.8,1.97 17.85,0.8,0.97"
+                            TextureCoordinates="
+                            0,1 1,1 1,0 0,0
+                            "
+                            TriangleIndices="
+                            0 2 3 0 1 2
+                            "/>
+                            </GeometryModel3D.Geometry>
+                            <GeometryModel3D.Material>
+                                <DiffuseMaterial x:Name="t115" Brush="Lime"/>
+                            </GeometryModel3D.Material>
+                        </GeometryModel3D>
+                        <GeometryModel3D>
+                            <GeometryModel3D.Geometry>
+                                <MeshGeometry3D
+                            Positions="
+                            17.58,-0.2,-3.32 17.58,-0.2,-2.32 17.58,0.8,-2.32 17.58,0.8,-3.32"
+                            TextureCoordinates="
+                            0,1 1,1 1,0 0,0
+                            "
+                            TriangleIndices="
+                            0 2 3 0 1 2
+                            "/>
+                            </GeometryModel3D.Geometry>
+                            <GeometryModel3D.Material>
+                                <DiffuseMaterial x:Name="t116" Brush="Lime"/>
+                            </GeometryModel3D.Material>
+                        </GeometryModel3D>
+                        <GeometryModel3D>
+                            <GeometryModel3D.Geometry>
+                                <MeshGeometry3D
+                            Positions="
+                            17.33,-0.2,0.38 17.33,-0.2,1.38 17.33,0.8,1.38 17.33,0.8,0.38"
+                            TextureCoordinates="
+                            0,1 1,1 1,0 0,0
+                            "
+                            TriangleIndices="
+                            0 2 3 0 1 2
+                            "/>
+                            </GeometryModel3D.Geometry>
+                            <GeometryModel3D.Material>
+                                <DiffuseMaterial x:Name="t117" Brush="Lime"/>
+                            </GeometryModel3D.Material>
+                        </GeometryModel3D>
+                        <GeometryModel3D>
+                            <GeometryModel3D.Geometry>
+                                <MeshGeometry3D
+                            Positions="
+                            17.17,-0.2,2.51 17.17,-0.2,3.51 17.17,0.8,3.51 17.17,0.8,2.51"
+                            TextureCoordinates="
+                            0,1 1,1 1,0 0,0
+                            "
+                            TriangleIndices="
+                            0 2 3 0 1 2
+                            "/>
+                            </GeometryModel3D.Geometry>
+                            <GeometryModel3D.Material>
+                                <DiffuseMaterial x:Name="t118" Brush="Lime"/>
+                            </GeometryModel3D.Material>
+                        </GeometryModel3D>
+                        <GeometryModel3D>
+                            <GeometryModel3D.Geometry>
+                                <MeshGeometry3D
+                            Positions="
+                            16.98,-0.2,1.11 16.98,-0.2,2.11 16.98,0.8,2.11 16.98,0.8,1.11"
+                            TextureCoordinates="
+                            0,1 1,1 1,0 0,0
+                            "
+                            TriangleIndices="
+                            0 2 3 0 1 2
+                            "/>
+                            </GeometryModel3D.Geometry>
+                            <GeometryModel3D.Material>
+                                <DiffuseMaterial x:Name="t119" Brush="Lime"/>
+                            </GeometryModel3D.Material>
+                        </GeometryModel3D>
+                        <GeometryModel3D>
+                            <GeometryModel3D.Geometry>
+                                <MeshGeometry3D
+                            Positions="
+                            16.74,-0.2,-0.27 16.74,-0.2,0.73 16.74,0.8,0.73 16.74,0.8,-0.27"
+                            TextureCoordinates="
+                            0,1 1,1 1,0 0,0
+                            "
+                            TriangleIndices="
+                            0 2 3 0 1 2
+                            "/>
+                            </GeometryModel3D.Geometry>
+                            <GeometryModel3D.Material>
+                                <DiffuseMaterial x:Name="t120" Brush="Lime"/>
+                            </GeometryModel3D.Material>
+                        </GeometryModel3D>
+                        <GeometryModel3D>
+                            <GeometryModel3D.Geometry>
+                                <MeshGeometry3D
+                            Positions="
+                            16.39,-0.2,-3.50 16.39,-0.2,-2.50 16.39,0.8,-2.50 16.39,0.8,-3.50"
+                            TextureCoordinates="
+                            0,1 1,1 1,0 0,0
+                            "
+                            TriangleIndices="
+                            0 2 3 0 1 2
+                            "/>
+                            </GeometryModel3D.Geometry>
+                            <GeometryModel3D.Material>
+                                <DiffuseMaterial x:Name="t121" Brush="Lime"/>
+                            </GeometryModel3D.Material>
+                        </GeometryModel3D>
+                        <GeometryModel3D>
+                            <GeometryModel3D.Geometry>
+                                <MeshGeometry3D
+                            Positions="
+                            16.19,-0.2,-2.47 16.19,-0.2,-1.47 16.19,0.8,-1.47 16.19,0.8,-2.47"
+                            TextureCoordinates="
+                            0,1 1,1 1,0 0,0
+                            "
+                            TriangleIndices="
+                            0 2 3 0 1 2
+                            "/>
+                            </GeometryModel3D.Geometry>
+                            <GeometryModel3D.Material>
+                                <DiffuseMaterial x:Name="t122" Brush="Lime"/>
+                            </GeometryModel3D.Material>
+                        </GeometryModel3D>
+                        <GeometryModel3D>
+                            <GeometryModel3D.Geometry>
+                                <MeshGeometry3D
+                            Positions="
+                            15.85,-0.2,-1.54 15.85,-0.2,-0.54 15.85,0.8,-0.54 15.85,0.8,-1.54"
+                            TextureCoordinates="
+                            0,1 1,1 1,0 0,0
+                            "
+                            TriangleIndices="
+                            0 2 3 0 1 2
+                            "/>
+                            </GeometryModel3D.Geometry>
+                            <GeometryModel3D.Material>
+                                <DiffuseMaterial x:Name="t51" Brush="Lime"/>
+                            </GeometryModel3D.Material>
+                        </GeometryModel3D>
+                        <GeometryModel3D>
+                            <GeometryModel3D.Geometry>
+                                <MeshGeometry3D
+                            Positions="
+                            15.50,-0.2,2.22 15.50,-0.2,3.22 15.50,0.8,3.22 15.50,0.8,2.22"
+                            TextureCoordinates="
+                            0,1 1,1 1,0 0,0
+                            "
+                            TriangleIndices="
+                            0 2 3 0 1 2
+                            "/>
+                            </GeometryModel3D.Geometry>
+                            <GeometryModel3D.Material>
+                                <DiffuseMaterial x:Name="t52" Brush="Lime"/>
+                            </GeometryModel3D.Material>
+                        </GeometryModel3D>
+                        <GeometryModel3D>
+                            <GeometryModel3D.Geometry>
+                                <MeshGeometry3D
+                            Positions="
+                            15.49,-0.2,-0.55 15.49,-0.2,0.45 15.49,0.8,0.45 15.49,0.8,-0.55"
+                            TextureCoordinates="
+                            0,1 1,1 1,0 0,0
+                            "
+                            TriangleIndices="
+                            0 2 3 0 1 2
+                            "/>
+                            </GeometryModel3D.Geometry>
+                            <GeometryModel3D.Material>
+                                <DiffuseMaterial x:Name="t53" Brush="Lime"/>
+                            </GeometryModel3D.Material>
+                        </GeometryModel3D>
+                        <GeometryModel3D>
+                            <GeometryModel3D.Geometry>
+                                <MeshGeometry3D
+                            Positions="
+                            15.14,-0.2,1.53 15.14,-0.2,2.53 15.14,0.8,2.53 15.14,0.8,1.53"
+                            TextureCoordinates="
+                            0,1 1,1 1,0 0,0
+                            "
+                            TriangleIndices="
+                            0 2 3 0 1 2
+                            "/>
+                            </GeometryModel3D.Geometry>
+                            <GeometryModel3D.Material>
+                                <DiffuseMaterial x:Name="t54" Brush="Lime"/>
+                            </GeometryModel3D.Material>
+                        </GeometryModel3D>
+                        <GeometryModel3D>
+                            <GeometryModel3D.Geometry>
+                                <MeshGeometry3D
+                            Positions="
+                            14.97,-0.2,2.83 14.97,-0.2,3.83 14.97,0.8,3.83 14.97,0.8,2.83"
+                            TextureCoordinates="
+                            0,1 1,1 1,0 0,0
+                            "
+                            TriangleIndices="
+                            0 2 3 0 1 2
+                            "/>
+                            </GeometryModel3D.Geometry>
+                            <GeometryModel3D.Material>
+                                <DiffuseMaterial x:Name="t55" Brush="Lime"/>
+                            </GeometryModel3D.Material>
+                        </GeometryModel3D>
+                        <GeometryModel3D>
+                            <GeometryModel3D.Geometry>
+                                <MeshGeometry3D
+                            Positions="
+                            14.71,-0.2,-2.10 14.71,-0.2,-1.10 14.71,0.8,-1.10 14.71,0.8,-2.10"
+                            TextureCoordinates="
+                            0,1 1,1 1,0 0,0
+                            "
+                            TriangleIndices="
+                            0 2 3 0 1 2
+                            "/>
+                            </GeometryModel3D.Geometry>
+                            <GeometryModel3D.Material>
+                                <DiffuseMaterial x:Name="t56" Brush="Lime"/>
+                            </GeometryModel3D.Material>
+                        </GeometryModel3D>
+                        <GeometryModel3D>
+                            <GeometryModel3D.Geometry>
+                                <MeshGeometry3D
+                            Positions="
+                            14.25,-0.2,-0.27 14.25,-0.2,0.73 14.25,0.8,0.73 14.25,0.8,-0.27"
+                            TextureCoordinates="
+                            0,1 1,1 1,0 0,0
+                            "
+                            TriangleIndices="
+                            0 2 3 0 1 2
+                            "/>
+                            </GeometryModel3D.Geometry>
+                            <GeometryModel3D.Material>
+                                <DiffuseMaterial x:Name="t57" Brush="Lime"/>
+                            </GeometryModel3D.Material>
+                        </GeometryModel3D>
+                        <GeometryModel3D>
+                            <GeometryModel3D.Geometry>
+                                <MeshGeometry3D
+                            Positions="
+                            14.09,-0.2,-3.49 14.09,-0.2,-2.49 14.09,0.8,-2.49 14.09,0.8,-3.49"
+                            TextureCoordinates="
+                            0,1 1,1 1,0 0,0
+                            "
+                            TriangleIndices="
+                            0 2 3 0 1 2
+                            "/>
+                            </GeometryModel3D.Geometry>
+                            <GeometryModel3D.Material>
+                                <DiffuseMaterial x:Name="t58" Brush="Lime"/>
+                            </GeometryModel3D.Material>
+                        </GeometryModel3D>
+                        <GeometryModel3D>
+                            <GeometryModel3D.Geometry>
+                                <MeshGeometry3D
+                            Positions="
+                            13.98,-0.2,1.95 13.98,-0.2,2.95 13.98,0.8,2.95 13.98,0.8,1.95"
+                            TextureCoordinates="
+                            0,1 1,1 1,0 0,0
+                            "
+                            TriangleIndices="
+                            0 2 3 0 1 2
+                            "/>
+                            </GeometryModel3D.Geometry>
+                            <GeometryModel3D.Material>
+                                <DiffuseMaterial x:Name="t59" Brush="Lime"/>
+                            </GeometryModel3D.Material>
+                        </GeometryModel3D>
+                        <GeometryModel3D>
+                            <GeometryModel3D.Geometry>
+                                <MeshGeometry3D
+                            Positions="
+                            13.66,-0.2,-3.45 13.66,-0.2,-2.45 13.66,0.8,-2.45 13.66,0.8,-3.45"
+                            TextureCoordinates="
+                            0,1 1,1 1,0 0,0
+                            "
+                            TriangleIndices="
+                            0 2 3 0 1 2
+                            "/>
+                            </GeometryModel3D.Geometry>
+                            <GeometryModel3D.Material>
+                                <DiffuseMaterial x:Name="t60" Brush="Lime"/>
+                            </GeometryModel3D.Material>
+                        </GeometryModel3D>
+                        <GeometryModel3D>
+                            <GeometryModel3D.Geometry>
+                                <MeshGeometry3D
+                            Positions="
+                            13.38,-0.2,-0.93 13.38,-0.2,0.07 13.38,0.8,0.07 13.38,0.8,-0.93"
+                            TextureCoordinates="
+                            0,1 1,1 1,0 0,0
+                            "
+                            TriangleIndices="
+                            0 2 3 0 1 2
+                            "/>
+                            </GeometryModel3D.Geometry>
+                            <GeometryModel3D.Material>
+                                <DiffuseMaterial x:Name="t61" Brush="Lime"/>
+                            </GeometryModel3D.Material>
+                        </GeometryModel3D>
+                        <GeometryModel3D>
+                            <GeometryModel3D.Geometry>
+                                <MeshGeometry3D
+                            Positions="
+                            13.17,-0.2,-2.70 13.17,-0.2,-1.70 13.17,0.8,-1.70 13.17,0.8,-2.70"
+                            TextureCoordinates="
+                            0,1 1,1 1,0 0,0
+                            "
+                            TriangleIndices="
+                            0 2 3 0 1 2
+                            "/>
+                            </GeometryModel3D.Geometry>
+                            <GeometryModel3D.Material>
+                                <DiffuseMaterial x:Name="t62" Brush="Lime"/>
+                            </GeometryModel3D.Material>
+                        </GeometryModel3D>
+                        <GeometryModel3D>
+                            <GeometryModel3D.Geometry>
+                                <MeshGeometry3D
+                            Positions="
+                            12.91,-0.2,-2.40 12.91,-0.2,-1.40 12.91,0.8,-1.40 12.91,0.8,-2.40"
+                            TextureCoordinates="
+                            0,1 1,1 1,0 0,0
+                            "
+                            TriangleIndices="
+                            0 2 3 0 1 2
+                            "/>
+                            </GeometryModel3D.Geometry>
+                            <GeometryModel3D.Material>
+                                <DiffuseMaterial x:Name="t63" Brush="Lime"/>
+                            </GeometryModel3D.Material>
+                        </GeometryModel3D>
+                        <GeometryModel3D>
+                            <GeometryModel3D.Geometry>
+                                <MeshGeometry3D
+                            Positions="
+                            12.54,-0.2,-1.74 12.54,-0.2,-0.74 12.54,0.8,-0.74 12.54,0.8,-1.74"
+                            TextureCoordinates="
+                            0,1 1,1 1,0 0,0
+                            "
+                            TriangleIndices="
+                            0 2 3 0 1 2
+                            "/>
+                            </GeometryModel3D.Geometry>
+                            <GeometryModel3D.Material>
+                                <DiffuseMaterial x:Name="t64" Brush="Lime"/>
+                            </GeometryModel3D.Material>
+                        </GeometryModel3D>
+                        <GeometryModel3D>
+                            <GeometryModel3D.Geometry>
+                                <MeshGeometry3D
+                            Positions="
+                            12.50,-0.2,-1.93 12.50,-0.2,-0.93 12.50,0.8,-0.93 12.50,0.8,-1.93"
+                            TextureCoordinates="
+                            0,1 1,1 1,0 0,0
+                            "
+                            TriangleIndices="
+                            0 2 3 0 1 2
+                            "/>
+                            </GeometryModel3D.Geometry>
+                            <GeometryModel3D.Material>
+                                <DiffuseMaterial x:Name="t65" Brush="Lime"/>
+                            </GeometryModel3D.Material>
+                        </GeometryModel3D>
+                        <GeometryModel3D>
+                            <GeometryModel3D.Geometry>
+                                <MeshGeometry3D
+                            Positions="
+                            12.22,-0.2,1.28 12.22,-0.2,2.28 12.22,0.8,2.28 12.22,0.8,1.28"
+                            TextureCoordinates="
+                            0,1 1,1 1,0 0,0
+                            "
+                            TriangleIndices="
+                            0 2 3 0 1 2
+                            "/>
+                            </GeometryModel3D.Geometry>
+                            <GeometryModel3D.Material>
+                                <DiffuseMaterial x:Name="t66" Brush="Lime"/>
+                            </GeometryModel3D.Material>
+                        </GeometryModel3D>
+                        <GeometryModel3D>
+                            <GeometryModel3D.Geometry>
+                                <MeshGeometry3D
+                            Positions="
+                            11.86,-0.2,-1.81 11.86,-0.2,-0.81 11.86,0.8,-0.81 11.86,0.8,-1.81"
+                            TextureCoordinates="
+                            0,1 1,1 1,0 0,0
+                            "
+                            TriangleIndices="
+                            0 2 3 0 1 2
+                            "/>
+                            </GeometryModel3D.Geometry>
+                            <GeometryModel3D.Material>
+                                <DiffuseMaterial x:Name="t67" Brush="Lime"/>
+                            </GeometryModel3D.Material>
+                        </GeometryModel3D>
+                        <GeometryModel3D>
+                            <GeometryModel3D.Geometry>
+                                <MeshGeometry3D
+                            Positions="
+                            11.70,-0.2,-1.30 11.70,-0.2,-0.30 11.70,0.8,-0.30 11.70,0.8,-1.30"
+                            TextureCoordinates="
+                            0,1 1,1 1,0 0,0
+                            "
+                            TriangleIndices="
+                            0 2 3 0 1 2
+                            "/>
+                            </GeometryModel3D.Geometry>
+                            <GeometryModel3D.Material>
+                                <DiffuseMaterial x:Name="t68" Brush="Lime"/>
+                            </GeometryModel3D.Material>
+                        </GeometryModel3D>
+                        <GeometryModel3D>
+                            <GeometryModel3D.Geometry>
+                                <MeshGeometry3D
+                            Positions="
+                            11.37,-0.2,-2.05 11.37,-0.2,-1.05 11.37,0.8,-1.05 11.37,0.8,-2.05"
+                            TextureCoordinates="
+                            0,1 1,1 1,0 0,0
+                            "
+                            TriangleIndices="
+                            0 2 3 0 1 2
+                            "/>
+                            </GeometryModel3D.Geometry>
+                            <GeometryModel3D.Material>
+                                <DiffuseMaterial x:Name="t69" Brush="Lime"/>
+                            </GeometryModel3D.Material>
+                        </GeometryModel3D>
+                        <GeometryModel3D>
+                            <GeometryModel3D.Geometry>
+                                <MeshGeometry3D
+                            Positions="
+                            11.24,-0.2,-4.55 11.24,-0.2,-3.55 11.24,0.8,-3.55 11.24,0.8,-4.55"
+                            TextureCoordinates="
+                            0,1 1,1 1,0 0,0
+                            "
+                            TriangleIndices="
+                            0 2 3 0 1 2
+                            "/>
+                            </GeometryModel3D.Geometry>
+                            <GeometryModel3D.Material>
+                                <DiffuseMaterial x:Name="t70" Brush="Lime"/>
+                            </GeometryModel3D.Material>
+                        </GeometryModel3D>
+                        <GeometryModel3D>
+                            <GeometryModel3D.Geometry>
+                                <MeshGeometry3D
+                            Positions="
+                            10.95,-0.2,-1.24 10.95,-0.2,-0.24 10.95,0.8,-0.24 10.95,0.8,-1.24"
+                            TextureCoordinates="
+                            0,1 1,1 1,0 0,0
+                            "
+                            TriangleIndices="
+                            0 2 3 0 1 2
+                            "/>
+                            </GeometryModel3D.Geometry>
+                            <GeometryModel3D.Material>
+                                <DiffuseMaterial x:Name="t71" Brush="Lime"/>
+                            </GeometryModel3D.Material>
+                        </GeometryModel3D>
+                        <GeometryModel3D>
+                            <GeometryModel3D.Geometry>
+                                <MeshGeometry3D
+                            Positions="
+                            10.72,-0.2,1.19 10.72,-0.2,2.19 10.72,0.8,2.19 10.72,0.8,1.19"
+                            TextureCoordinates="
+                            0,1 1,1 1,0 0,0
+                            "
+                            TriangleIndices="
+                            0 2 3 0 1 2
+                            "/>
+                            </GeometryModel3D.Geometry>
+                            <GeometryModel3D.Material>
+                                <DiffuseMaterial x:Name="t72" Brush="Lime"/>
+                            </GeometryModel3D.Material>
+                        </GeometryModel3D>
+                        <GeometryModel3D>
+                            <GeometryModel3D.Geometry>
+                                <MeshGeometry3D
+                            Positions="
+                            10.32,-0.2,-3.43 10.32,-0.2,-2.43 10.32,0.8,-2.43 10.32,0.8,-3.43"
+                            TextureCoordinates="
+                            0,1 1,1 1,0 0,0
+                            "
+                            TriangleIndices="
+                            0 2 3 0 1 2
+                            "/>
+                            </GeometryModel3D.Geometry>
+                            <GeometryModel3D.Material>
+                                <DiffuseMaterial x:Name="t73" Brush="Lime"/>
+                            </GeometryModel3D.Material>
+                        </GeometryModel3D>
+                        <GeometryModel3D>
+                            <GeometryModel3D.Geometry>
+                                <MeshGeometry3D
+                            Positions="
+                            10.05,-0.2,0.44 10.05,-0.2,1.44 10.05,0.8,1.44 10.05,0.8,0.44"
+                            TextureCoordinates="
+                            0,1 1,1 1,0 0,0
+                            "
+                            TriangleIndices="
+                            0 2 3 0 1 2
+                            "/>
+                            </GeometryModel3D.Geometry>
+                            <GeometryModel3D.Material>
+                                <DiffuseMaterial x:Name="t74" Brush="Lime"/>
+                            </GeometryModel3D.Material>
+                        </GeometryModel3D>
+                        <GeometryModel3D>
+                            <GeometryModel3D.Geometry>
+                                <MeshGeometry3D
+                            Positions="
+                            9.85,-0.2,0.97 9.85,-0.2,1.97 9.85,0.8,1.97 9.85,0.8,0.97"
+                            TextureCoordinates="
+                            0,1 1,1 1,0 0,0
+                            "
+                            TriangleIndices="
+                            0 2 3 0 1 2
+                            "/>
+                            </GeometryModel3D.Geometry>
+                            <GeometryModel3D.Material>
+                                <DiffuseMaterial x:Name="t75" Brush="Lime"/>
+                            </GeometryModel3D.Material>
+                        </GeometryModel3D>
+                        <GeometryModel3D>
+                            <GeometryModel3D.Geometry>
+                                <MeshGeometry3D
+                            Positions="
+                            9.58,-0.2,-3.32 9.58,-0.2,-2.32 9.58,0.8,-2.32 9.58,0.8,-3.32"
+                            TextureCoordinates="
+                            0,1 1,1 1,0 0,0
+                            "
+                            TriangleIndices="
+                            0 2 3 0 1 2
+                            "/>
+                            </GeometryModel3D.Geometry>
+                            <GeometryModel3D.Material>
+                                <DiffuseMaterial x:Name="t76" Brush="Lime"/>
+                            </GeometryModel3D.Material>
+                        </GeometryModel3D>
+                        <GeometryModel3D>
+                            <GeometryModel3D.Geometry>
+                                <MeshGeometry3D
+                            Positions="
+                            9.33,-0.2,0.38 9.33,-0.2,1.38 9.33,0.8,1.38 9.33,0.8,0.38"
+                            TextureCoordinates="
+                            0,1 1,1 1,0 0,0
+                            "
+                            TriangleIndices="
+                            0 2 3 0 1 2
+                            "/>
+                            </GeometryModel3D.Geometry>
+                            <GeometryModel3D.Material>
+                                <DiffuseMaterial x:Name="t77" Brush="Lime"/>
+                            </GeometryModel3D.Material>
+                        </GeometryModel3D>
+                        <GeometryModel3D>
+                            <GeometryModel3D.Geometry>
+                                <MeshGeometry3D
+                            Positions="
+                            9.17,-0.2,2.51 9.17,-0.2,3.51 9.17,0.8,3.51 9.17,0.8,2.51"
+                            TextureCoordinates="
+                            0,1 1,1 1,0 0,0
+                            "
+                            TriangleIndices="
+                            0 2 3 0 1 2
+                            "/>
+                            </GeometryModel3D.Geometry>
+                            <GeometryModel3D.Material>
+                                <DiffuseMaterial x:Name="t78" Brush="Lime"/>
+                            </GeometryModel3D.Material>
+                        </GeometryModel3D>
+                        <GeometryModel3D>
+                            <GeometryModel3D.Geometry>
+                                <MeshGeometry3D
+                            Positions="
+                            8.98,-0.2,1.11 8.98,-0.2,2.11 8.98,0.8,2.11 8.98,0.8,1.11"
+                            TextureCoordinates="
+                            0,1 1,1 1,0 0,0
+                            "
+                            TriangleIndices="
+                            0 2 3 0 1 2
+                            "/>
+                            </GeometryModel3D.Geometry>
+                            <GeometryModel3D.Material>
+                                <DiffuseMaterial x:Name="t79" Brush="Lime"/>
+                            </GeometryModel3D.Material>
+                        </GeometryModel3D>
+                        <GeometryModel3D>
+                            <GeometryModel3D.Geometry>
+                                <MeshGeometry3D
+                            Positions="
+                            8.74,-0.2,-0.27 8.74,-0.2,0.73 8.74,0.8,0.73 8.74,0.8,-0.27"
+                            TextureCoordinates="
+                            0,1 1,1 1,0 0,0
+                            "
+                            TriangleIndices="
+                            0 2 3 0 1 2
+                            "/>
+                            </GeometryModel3D.Geometry>
+                            <GeometryModel3D.Material>
+                                <DiffuseMaterial x:Name="t80" Brush="Lime"/>
+                            </GeometryModel3D.Material>
+                        </GeometryModel3D>
+                        <GeometryModel3D>
+                            <GeometryModel3D.Geometry>
+                                <MeshGeometry3D
+                            Positions="
+                            8.39,-0.2,-3.50 8.39,-0.2,-2.50 8.39,0.8,-2.50 8.39,0.8,-3.50"
+                            TextureCoordinates="
+                            0,1 1,1 1,0 0,0
+                            "
+                            TriangleIndices="
+                            0 2 3 0 1 2
+                            "/>
+                            </GeometryModel3D.Geometry>
+                            <GeometryModel3D.Material>
+                                <DiffuseMaterial x:Name="t81" Brush="Lime"/>
+                            </GeometryModel3D.Material>
+                        </GeometryModel3D>
+                        <GeometryModel3D>
+                            <GeometryModel3D.Geometry>
+                                <MeshGeometry3D
+                            Positions="
+                            8.19,-0.2,-2.47 8.19,-0.2,-1.47 8.19,0.8,-1.47 8.19,0.8,-2.47"
+                            TextureCoordinates="
+                            0,1 1,1 1,0 0,0
+                            "
+                            TriangleIndices="
+                            0 2 3 0 1 2
+                            "/>
+                            </GeometryModel3D.Geometry>
+                            <GeometryModel3D.Material>
+                                <DiffuseMaterial x:Name="t82" Brush="Lime"/>
+                            </GeometryModel3D.Material>
+                        </GeometryModel3D>
+                        <GeometryModel3D>
+                            <GeometryModel3D.Geometry>
+                                <MeshGeometry3D
+                            Positions="
+                            7.85,-0.2,-1.54 7.85,-0.2,-0.54 7.85,0.8,-0.54 7.85,0.8,-1.54"
+                            TextureCoordinates="
+                            0,1 1,1 1,0 0,0
+                            "
+                            TriangleIndices="
+                            0 2 3 0 1 2
+                            "/>
+                            </GeometryModel3D.Geometry>
+                            <GeometryModel3D.Material>
+                                <DiffuseMaterial x:Name="t11" Brush="Lime"/>
+                            </GeometryModel3D.Material>
+                        </GeometryModel3D>
+                        <GeometryModel3D>
+                            <GeometryModel3D.Geometry>
+                                <MeshGeometry3D
+                            Positions="
+                            7.50,-0.2,2.22 7.50,-0.2,3.22 7.50,0.8,3.22 7.50,0.8,2.22"
+                            TextureCoordinates="
+                            0,1 1,1 1,0 0,0
+                            "
+                            TriangleIndices="
+                            0 2 3 0 1 2
+                            "/>
+                            </GeometryModel3D.Geometry>
+                            <GeometryModel3D.Material>
+                                <DiffuseMaterial x:Name="t12" Brush="Lime"/>
+                            </GeometryModel3D.Material>
+                        </GeometryModel3D>
+                        <GeometryModel3D>
+                            <GeometryModel3D.Geometry>
+                                <MeshGeometry3D
+                            Positions="
+                            7.49,-0.2,-0.55 7.49,-0.2,0.45 7.49,0.8,0.45 7.49,0.8,-0.55"
+                            TextureCoordinates="
+                            0,1 1,1 1,0 0,0
+                            "
+                            TriangleIndices="
+                            0 2 3 0 1 2
+                            "/>
+                            </GeometryModel3D.Geometry>
+                            <GeometryModel3D.Material>
+                                <DiffuseMaterial x:Name="t13" Brush="Lime"/>
+                            </GeometryModel3D.Material>
+                        </GeometryModel3D>
+                        <GeometryModel3D>
+                            <GeometryModel3D.Geometry>
+                                <MeshGeometry3D
+                            Positions="
+                            7.14,-0.2,1.53 7.14,-0.2,2.53 7.14,0.8,2.53 7.14,0.8,1.53"
+                            TextureCoordinates="
+                            0,1 1,1 1,0 0,0
+                            "
+                            TriangleIndices="
+                            0 2 3 0 1 2
+                            "/>
+                            </GeometryModel3D.Geometry>
+                            <GeometryModel3D.Material>
+                                <DiffuseMaterial x:Name="t14" Brush="Lime"/>
+                            </GeometryModel3D.Material>
+                        </GeometryModel3D>
+                        <GeometryModel3D>
+                            <GeometryModel3D.Geometry>
+                                <MeshGeometry3D
+                            Positions="
+                            6.97,-0.2,2.83 6.97,-0.2,3.83 6.97,0.8,3.83 6.97,0.8,2.83"
+                            TextureCoordinates="
+                            0,1 1,1 1,0 0,0
+                            "
+                            TriangleIndices="
+                            0 2 3 0 1 2
+                            "/>
+                            </GeometryModel3D.Geometry>
+                            <GeometryModel3D.Material>
+                                <DiffuseMaterial x:Name="t15" Brush="Lime"/>
+                            </GeometryModel3D.Material>
+                        </GeometryModel3D>
+                        <GeometryModel3D>
+                            <GeometryModel3D.Geometry>
+                                <MeshGeometry3D
+                            Positions="
+                            6.71,-0.2,-2.10 6.71,-0.2,-1.10 6.71,0.8,-1.10 6.71,0.8,-2.10"
+                            TextureCoordinates="
+                            0,1 1,1 1,0 0,0
+                            "
+                            TriangleIndices="
+                            0 2 3 0 1 2
+                            "/>
+                            </GeometryModel3D.Geometry>
+                            <GeometryModel3D.Material>
+                                <DiffuseMaterial x:Name="t16" Brush="Lime"/>
+                            </GeometryModel3D.Material>
+                        </GeometryModel3D>
+                        <GeometryModel3D>
+                            <GeometryModel3D.Geometry>
+                                <MeshGeometry3D
+                            Positions="
+                            6.25,-0.2,-0.27 6.25,-0.2,0.73 6.25,0.8,0.73 6.25,0.8,-0.27"
+                            TextureCoordinates="
+                            0,1 1,1 1,0 0,0
+                            "
+                            TriangleIndices="
+                            0 2 3 0 1 2
+                            "/>
+                            </GeometryModel3D.Geometry>
+                            <GeometryModel3D.Material>
+                                <DiffuseMaterial x:Name="t17" Brush="Lime"/>
+                            </GeometryModel3D.Material>
+                        </GeometryModel3D>
+                        <GeometryModel3D>
+                            <GeometryModel3D.Geometry>
+                                <MeshGeometry3D
+                            Positions="
+                            6.09,-0.2,-3.49 6.09,-0.2,-2.49 6.09,0.8,-2.49 6.09,0.8,-3.49"
+                            TextureCoordinates="
+                            0,1 1,1 1,0 0,0
+                            "
+                            TriangleIndices="
+                            0 2 3 0 1 2
+                            "/>
+                            </GeometryModel3D.Geometry>
+                            <GeometryModel3D.Material>
+                                <DiffuseMaterial x:Name="t18" Brush="Lime"/>
+                            </GeometryModel3D.Material>
+                        </GeometryModel3D>
+                        <GeometryModel3D>
+                            <GeometryModel3D.Geometry>
+                                <MeshGeometry3D
+                            Positions="
+                            5.98,-0.2,1.95 5.98,-0.2,2.95 5.98,0.8,2.95 5.98,0.8,1.95"
+                            TextureCoordinates="
+                            0,1 1,1 1,0 0,0
+                            "
+                            TriangleIndices="
+                            0 2 3 0 1 2
+                            "/>
+                            </GeometryModel3D.Geometry>
+                            <GeometryModel3D.Material>
+                                <DiffuseMaterial x:Name="t19" Brush="Lime"/>
+                            </GeometryModel3D.Material>
+                        </GeometryModel3D>
+                        <GeometryModel3D>
+                            <GeometryModel3D.Geometry>
+                                <MeshGeometry3D
+                            Positions="
+                            5.66,-0.2,-3.45 5.66,-0.2,-2.45 5.66,0.8,-2.45 5.66,0.8,-3.45"
+                            TextureCoordinates="
+                            0,1 1,1 1,0 0,0
+                            "
+                            TriangleIndices="
+                            0 2 3 0 1 2
+                            "/>
+                            </GeometryModel3D.Geometry>
+                            <GeometryModel3D.Material>
+                                <DiffuseMaterial x:Name="t20" Brush="Lime"/>
+                            </GeometryModel3D.Material>
+                        </GeometryModel3D>
+                        <GeometryModel3D>
+                            <GeometryModel3D.Geometry>
+                                <MeshGeometry3D
+                            Positions="
+                            5.38,-0.2,-0.93 5.38,-0.2,0.07 5.38,0.8,0.07 5.38,0.8,-0.93"
+                            TextureCoordinates="
+                            0,1 1,1 1,0 0,0
+                            "
+                            TriangleIndices="
+                            0 2 3 0 1 2
+                            "/>
+                            </GeometryModel3D.Geometry>
+                            <GeometryModel3D.Material>
+                                <DiffuseMaterial x:Name="t21" Brush="Lime"/>
+                            </GeometryModel3D.Material>
+                        </GeometryModel3D>
+                        <GeometryModel3D>
+                            <GeometryModel3D.Geometry>
+                                <MeshGeometry3D
+                            Positions="
+                            5.17,-0.2,-2.70 5.17,-0.2,-1.70 5.17,0.8,-1.70 5.17,0.8,-2.70"
+                            TextureCoordinates="
+                            0,1 1,1 1,0 0,0
+                            "
+                            TriangleIndices="
+                            0 2 3 0 1 2
+                            "/>
+                            </GeometryModel3D.Geometry>
+                            <GeometryModel3D.Material>
+                                <DiffuseMaterial x:Name="t22" Brush="Lime"/>
+                            </GeometryModel3D.Material>
+                        </GeometryModel3D>
+                        <GeometryModel3D>
+                            <GeometryModel3D.Geometry>
+                                <MeshGeometry3D
+                            Positions="
+                            4.91,-0.2,-2.40 4.91,-0.2,-1.40 4.91,0.8,-1.40 4.91,0.8,-2.40"
+                            TextureCoordinates="
+                            0,1 1,1 1,0 0,0
+                            "
+                            TriangleIndices="
+                            0 2 3 0 1 2
+                            "/>
+                            </GeometryModel3D.Geometry>
+                            <GeometryModel3D.Material>
+                                <DiffuseMaterial x:Name="t23" Brush="Lime"/>
+                            </GeometryModel3D.Material>
+                        </GeometryModel3D>
+                        <GeometryModel3D>
+                            <GeometryModel3D.Geometry>
+                                <MeshGeometry3D
+                            Positions="
+                            4.54,-0.2,-1.74 4.54,-0.2,-0.74 4.54,0.8,-0.74 4.54,0.8,-1.74"
+                            TextureCoordinates="
+                            0,1 1,1 1,0 0,0
+                            "
+                            TriangleIndices="
+                            0 2 3 0 1 2
+                            "/>
+                            </GeometryModel3D.Geometry>
+                            <GeometryModel3D.Material>
+                                <DiffuseMaterial x:Name="t24" Brush="Lime"/>
+                            </GeometryModel3D.Material>
+                        </GeometryModel3D>
+                        <GeometryModel3D>
+                            <GeometryModel3D.Geometry>
+                                <MeshGeometry3D
+                            Positions="
+                            4.50,-0.2,-1.93 4.50,-0.2,-0.93 4.50,0.8,-0.93 4.50,0.8,-1.93"
+                            TextureCoordinates="
+                            0,1 1,1 1,0 0,0
+                            "
+                            TriangleIndices="
+                            0 2 3 0 1 2
+                            "/>
+                            </GeometryModel3D.Geometry>
+                            <GeometryModel3D.Material>
+                                <DiffuseMaterial x:Name="t25" Brush="Lime"/>
+                            </GeometryModel3D.Material>
+                        </GeometryModel3D>
+                        <GeometryModel3D>
+                            <GeometryModel3D.Geometry>
+                                <MeshGeometry3D
+                            Positions="
+                            4.22,-0.2,1.28 4.22,-0.2,2.28 4.22,0.8,2.28 4.22,0.8,1.28"
+                            TextureCoordinates="
+                            0,1 1,1 1,0 0,0
+                            "
+                            TriangleIndices="
+                            0 2 3 0 1 2
+                            "/>
+                            </GeometryModel3D.Geometry>
+                            <GeometryModel3D.Material>
+                                <DiffuseMaterial x:Name="t26" Brush="Lime"/>
+                            </GeometryModel3D.Material>
+                        </GeometryModel3D>
+                        <GeometryModel3D>
+                            <GeometryModel3D.Geometry>
+                                <MeshGeometry3D
+                            Positions="
+                            3.86,-0.2,-1.81 3.86,-0.2,-0.81 3.86,0.8,-0.81 3.86,0.8,-1.81"
+                            TextureCoordinates="
+                            0,1 1,1 1,0 0,0
+                            "
+                            TriangleIndices="
+                            0 2 3 0 1 2
+                            "/>
+                            </GeometryModel3D.Geometry>
+                            <GeometryModel3D.Material>
+                                <DiffuseMaterial x:Name="t27" Brush="Lime"/>
+                            </GeometryModel3D.Material>
+                        </GeometryModel3D>
+                        <GeometryModel3D>
+                            <GeometryModel3D.Geometry>
+                                <MeshGeometry3D
+                            Positions="
+                            3.70,-0.2,-1.30 3.70,-0.2,-0.30 3.70,0.8,-0.30 3.70,0.8,-1.30"
+                            TextureCoordinates="
+                            0,1 1,1 1,0 0,0
+                            "
+                            TriangleIndices="
+                            0 2 3 0 1 2
+                            "/>
+                            </GeometryModel3D.Geometry>
+                            <GeometryModel3D.Material>
+                                <DiffuseMaterial x:Name="t28" Brush="Lime"/>
+                            </GeometryModel3D.Material>
+                        </GeometryModel3D>
+                        <GeometryModel3D>
+                            <GeometryModel3D.Geometry>
+                                <MeshGeometry3D
+                            Positions="
+                            3.37,-0.2,-2.05 3.37,-0.2,-1.05 3.37,0.8,-1.05 3.37,0.8,-2.05"
+                            TextureCoordinates="
+                            0,1 1,1 1,0 0,0
+                            "
+                            TriangleIndices="
+                            0 2 3 0 1 2
+                            "/>
+                            </GeometryModel3D.Geometry>
+                            <GeometryModel3D.Material>
+                                <DiffuseMaterial x:Name="t29" Brush="Lime"/>
+                            </GeometryModel3D.Material>
+                        </GeometryModel3D>
+                        <GeometryModel3D>
+                            <GeometryModel3D.Geometry>
+                                <MeshGeometry3D
+                            Positions="
+                            3.24,-0.2,-4.55 3.24,-0.2,-3.55 3.24,0.8,-3.55 3.24,0.8,-4.55"
+                            TextureCoordinates="
+                            0,1 1,1 1,0 0,0
+                            "
+                            TriangleIndices="
+                            0 2 3 0 1 2
+                            "/>
+                            </GeometryModel3D.Geometry>
+                            <GeometryModel3D.Material>
+                                <DiffuseMaterial x:Name="t30" Brush="Lime"/>
+                            </GeometryModel3D.Material>
+                        </GeometryModel3D>
+                        <GeometryModel3D>
+                            <GeometryModel3D.Geometry>
+                                <MeshGeometry3D
+                            Positions="
+                            2.95,-0.2,-1.24 2.95,-0.2,-0.24 2.95,0.8,-0.24 2.95,0.8,-1.24"
+                            TextureCoordinates="
+                            0,1 1,1 1,0 0,0
+                            "
+                            TriangleIndices="
+                            0 2 3 0 1 2
+                            "/>
+                            </GeometryModel3D.Geometry>
+                            <GeometryModel3D.Material>
+                                <DiffuseMaterial x:Name="t31" Brush="Lime"/>
+                            </GeometryModel3D.Material>
+                        </GeometryModel3D>
+                        <GeometryModel3D>
+                            <GeometryModel3D.Geometry>
+                                <MeshGeometry3D
+                            Positions="
+                            2.72,-0.2,1.19 2.72,-0.2,2.19 2.72,0.8,2.19 2.72,0.8,1.19"
+                            TextureCoordinates="
+                            0,1 1,1 1,0 0,0
+                            "
+                            TriangleIndices="
+                            0 2 3 0 1 2
+                            "/>
+                            </GeometryModel3D.Geometry>
+                            <GeometryModel3D.Material>
+                                <DiffuseMaterial x:Name="t32" Brush="Lime"/>
+                            </GeometryModel3D.Material>
+                        </GeometryModel3D>
+                        <GeometryModel3D>
+                            <GeometryModel3D.Geometry>
+                                <MeshGeometry3D
+                            Positions="
+                            2.32,-0.2,-3.43 2.32,-0.2,-2.43 2.32,0.8,-2.43 2.32,0.8,-3.43"
+                            TextureCoordinates="
+                            0,1 1,1 1,0 0,0
+                            "
+                            TriangleIndices="
+                            0 2 3 0 1 2
+                            "/>
+                            </GeometryModel3D.Geometry>
+                            <GeometryModel3D.Material>
+                                <DiffuseMaterial x:Name="t33" Brush="Lime"/>
+                            </GeometryModel3D.Material>
+                        </GeometryModel3D>
+                        <GeometryModel3D>
+                            <GeometryModel3D.Geometry>
+                                <MeshGeometry3D
+                            Positions="
+                            2.05,-0.2,0.44 2.05,-0.2,1.44 2.05,0.8,1.44 2.05,0.8,0.44"
+                            TextureCoordinates="
+                            0,1 1,1 1,0 0,0
+                            "
+                            TriangleIndices="
+                            0 2 3 0 1 2
+                            "/>
+                            </GeometryModel3D.Geometry>
+                            <GeometryModel3D.Material>
+                                <DiffuseMaterial x:Name="t34" Brush="Lime"/>
+                            </GeometryModel3D.Material>
+                        </GeometryModel3D>
+                        <GeometryModel3D>
+                            <GeometryModel3D.Geometry>
+                                <MeshGeometry3D
+                            Positions="
+                            1.85,-0.2,0.97 1.85,-0.2,1.97 1.85,0.8,1.97 1.85,0.8,0.97"
+                            TextureCoordinates="
+                            0,1 1,1 1,0 0,0
+                            "
+                            TriangleIndices="
+                            0 2 3 0 1 2
+                            "/>
+                            </GeometryModel3D.Geometry>
+                            <GeometryModel3D.Material>
+                                <DiffuseMaterial x:Name="t35" Brush="Lime"/>
+                            </GeometryModel3D.Material>
+                        </GeometryModel3D>
+                        <GeometryModel3D>
+                            <GeometryModel3D.Geometry>
+                                <MeshGeometry3D
+                            Positions="
+                            1.58,-0.2,-3.32 1.58,-0.2,-2.32 1.58,0.8,-2.32 1.58,0.8,-3.32"
+                            TextureCoordinates="
+                            0,1 1,1 1,0 0,0
+                            "
+                            TriangleIndices="
+                            0 2 3 0 1 2
+                            "/>
+                            </GeometryModel3D.Geometry>
+                            <GeometryModel3D.Material>
+                                <DiffuseMaterial x:Name="t36" Brush="Lime"/>
+                            </GeometryModel3D.Material>
+                        </GeometryModel3D>
+                        <GeometryModel3D>
+                            <GeometryModel3D.Geometry>
+                                <MeshGeometry3D
+                            Positions="
+                            1.33,-0.2,0.38 1.33,-0.2,1.38 1.33,0.8,1.38 1.33,0.8,0.38"
+                            TextureCoordinates="
+                            0,1 1,1 1,0 0,0
+                            "
+                            TriangleIndices="
+                            0 2 3 0 1 2
+                            "/>
+                            </GeometryModel3D.Geometry>
+                            <GeometryModel3D.Material>
+                                <DiffuseMaterial x:Name="t37" Brush="Lime"/>
+                            </GeometryModel3D.Material>
+                        </GeometryModel3D>
+                        <GeometryModel3D>
+                            <GeometryModel3D.Geometry>
+                                <MeshGeometry3D
+                            Positions="
+                            1.17,-0.2,2.51 1.17,-0.2,3.51 1.17,0.8,3.51 1.17,0.8,2.51"
+                            TextureCoordinates="
+                            0,1 1,1 1,0 0,0
+                            "
+                            TriangleIndices="
+                            0 2 3 0 1 2
+                            "/>
+                            </GeometryModel3D.Geometry>
+                            <GeometryModel3D.Material>
+                                <DiffuseMaterial x:Name="t38" Brush="Lime"/>
+                            </GeometryModel3D.Material>
+                        </GeometryModel3D>
+                        <GeometryModel3D>
+                            <GeometryModel3D.Geometry>
+                                <MeshGeometry3D
+                            Positions="
+                            0.98,-0.2,1.11 0.98,-0.2,2.11 0.98,0.8,2.11 0.98,0.8,1.11"
+                            TextureCoordinates="
+                            0,1 1,1 1,0 0,0
+                            "
+                            TriangleIndices="
+                            0 2 3 0 1 2
+                            "/>
+                            </GeometryModel3D.Geometry>
+                            <GeometryModel3D.Material>
+                                <DiffuseMaterial x:Name="t39" Brush="Lime"/>
+                            </GeometryModel3D.Material>
+                        </GeometryModel3D>
+                        <GeometryModel3D>
+                            <GeometryModel3D.Geometry>
+                                <MeshGeometry3D
+                            Positions="
+                            0.74,-0.2,-0.27 0.74,-0.2,0.73 0.74,0.8,0.73 0.74,0.8,-0.27"
+                            TextureCoordinates="
+                            0,1 1,1 1,0 0,0
+                            "
+                            TriangleIndices="
+                            0 2 3 0 1 2
+                            "/>
+                            </GeometryModel3D.Geometry>
+                            <GeometryModel3D.Material>
+                                <DiffuseMaterial x:Name="t40" Brush="Lime"/>
+                            </GeometryModel3D.Material>
+                        </GeometryModel3D>
+                        <GeometryModel3D>
+                            <GeometryModel3D.Geometry>
+                                <MeshGeometry3D
+                            Positions="
+                            0.39,-0.2,-3.50 0.39,-0.2,-2.50 0.39,0.8,-2.50 0.39,0.8,-3.50"
+                            TextureCoordinates="
+                            0,1 1,1 1,0 0,0
+                            "
+                            TriangleIndices="
+                            0 2 3 0 1 2
+                            "/>
+                            </GeometryModel3D.Geometry>
+                            <GeometryModel3D.Material>
+                                <DiffuseMaterial x:Name="t41" Brush="Lime"/>
+                            </GeometryModel3D.Material>
+                        </GeometryModel3D>
+                        <GeometryModel3D>
+                            <GeometryModel3D.Geometry>
+                                <MeshGeometry3D
+                            Positions="
+                            0.19,-0.2,-2.47 0.19,-0.2,-1.47 0.19,0.8,-1.47 0.19,0.8,-2.47"
+                            TextureCoordinates="
+                            0,1 1,1 1,0 0,0
+                            "
+                            TriangleIndices="
+                            0 2 3 0 1 2
+                            "/>
+                            </GeometryModel3D.Geometry>
+                            <GeometryModel3D.Material>
+                                <DiffuseMaterial x:Name="t42" Brush="Lime"/>
+                            </GeometryModel3D.Material>
+                        </GeometryModel3D>
+                    </Model3DGroup>
+                </ModelVisual3D.Content>
+            </ModelVisual3D>
+        </Viewport3D>
+
+        <Rectangle Name="FW">
+            <Rectangle.Fill>
+                <LinearGradientBrush EndPoint="0.5,1" StartPoint="0.5,0">
+                    <GradientStop Color="DarkGray" Offset="0"/>
+                    <GradientStop Color="#00000000" Offset="0.5"/>
+                </LinearGradientBrush>
+            </Rectangle.Fill>
+        </Rectangle>
+    </Grid>
+</UserControl>

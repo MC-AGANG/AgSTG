@@ -625,4 +625,139 @@
   <data name="bt_extra_b" type="System.Resources.ResXFileRef, System.Windows.Forms">
     <value>Resources\bt_extra_b.png;System.Byte[], mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
+  <data name="st07a" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>Resources\st07a.png;System.Byte[], mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="st07b" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>Resources\st07b.png;System.Byte[], mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="th07_14" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>Resources\th07_14.mp3;System.Byte[], mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="boss0900" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>Resources\boss0900.png;System.Byte[], mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="boss0901" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>Resources\boss0901.png;System.Byte[], mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="boss0902" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>Resources\boss0902.png;System.Byte[], mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="boss0903" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>Resources\boss0903.png;System.Byte[], mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="boss0904" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>Resources\boss0904.png;System.Byte[], mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="boss0905" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>Resources\boss0905.png;System.Byte[], mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="boss0906" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>Resources\boss0906.png;System.Byte[], mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="boss0907" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>Resources\boss0907.png;System.Byte[], mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="boss0908" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>Resources\boss0908.png;System.Byte[], mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="boss0909" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>Resources\boss0909.png;System.Byte[], mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="boss0910" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>Resources\boss0910.png;System.Byte[], mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="boss0911" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>Resources\boss0911.png;System.Byte[], mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="boss0912" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>Resources\boss0912.png;System.Byte[], mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="boss0913" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>Resources\boss0913.png;System.Byte[], mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="boss0914" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>Resources\boss0914.png;System.Byte[], mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="boss1000" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>Resources\boss1000.png;System.Byte[], mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="boss1001" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>Resources\boss1001.png;System.Byte[], mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="boss1002" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>Resources\boss1002.png;System.Byte[], mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="boss1003" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>Resources\boss1003.png;System.Byte[], mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="boss1004" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>Resources\boss1004.png;System.Byte[], mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="boss1005" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>Resources\boss1005.png;System.Byte[], mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="boss1006" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>Resources\boss1006.png;System.Byte[], mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="boss1007" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>Resources\boss1007.png;System.Byte[], mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="boss1008" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>Resources\boss1008.png;System.Byte[], mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="boss1009" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>Resources\boss1009.png;System.Byte[], mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="boss1010" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>Resources\boss1010.png;System.Byte[], mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="boss1011" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>Resources\boss1011.png;System.Byte[], mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="boss1012" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>Resources\boss1012.png;System.Byte[], mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="boss1013" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>Resources\boss1013.png;System.Byte[], mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="boss1014" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>Resources\boss1014.png;System.Byte[], mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="boss1015" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>Resources\boss1015.png;System.Byte[], mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="illustration0600" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>Resources\illustration0600.png;System.Byte[], mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="illustration0601" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>Resources\illustration0601.png;System.Byte[], mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="illustration0602" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>Resources\illustration0602.png;System.Byte[], mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="illustration0603" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>Resources\illustration0603.png;System.Byte[], mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="illustration0604" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>Resources\illustration0604.png;System.Byte[], mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="illustration0605" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>Resources\illustration0605.png;System.Byte[], mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="illustration0606" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>Resources\illustration0606.png;System.Byte[], mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="illustration0607" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>Resources\illustration0607.png;System.Byte[], mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="dialog0701a" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>Resources\dialog0701a.csv;System.Byte[], mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="dialog0701b" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>Resources\dialog0701b.csv;System.Byte[], mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="illustration0608" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>Resources\illustration0608.png;System.Byte[], mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
 </root>

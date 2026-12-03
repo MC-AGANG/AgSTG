@@ -43,6 +43,7 @@
     <ProjectReference Include="..\Stage4\Stage4.vbproj" />
     <ProjectReference Include="..\Stage5\Stage5.vbproj" />
     <ProjectReference Include="..\Stage6\Stage6.vbproj" />
+    <ProjectReference Include="..\StageEx\StageEx.vbproj" />
   </ItemGroup>
 
   <ItemGroup>
