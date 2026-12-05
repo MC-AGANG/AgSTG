@@ -21,7 +21,7 @@
         <Grid Name="GD_GameArea" ClipToBounds="True">
             <Grid Name="BL">
                 <Grid.Effect>
-                    <ps:BlackHoleEffect Dist="0.5" Aspectratio="1.1667" x:Name="BL_BH" Radius="0"/>
+                    <ps:BlackHoleEffect Dist="1" Aspectratio="1.1667" x:Name="BL_BH" Radius="0"/>
                 </Grid.Effect>
             </Grid>
             <Canvas Name="mb">

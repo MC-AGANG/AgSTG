@@ -1,7 +1,12 @@
-﻿Imports ResourcePack.TH07
+﻿Imports System.Runtime.CompilerServices
+Imports AgSTG
+Imports ResourcePack.TH07
 Public Class StageExbg
     Public Ticks As Long = 0
+    Public Stage As Integer = 0
+    Public Particles3D(31) As Particle3D
     Private Sub UserControl_Loaded(sender As Object, e As RoutedEventArgs)
+#Region "道中贴图"
         t1.Brush = Textures.st07a
         t2.Brush = Textures.st07a
         t3.Brush = Textures.st07a
@@ -102,20 +107,109 @@ Public Class StageExbg
         t120.Brush = Textures.st07b
         t121.Brush = Textures.st07b
         t122.Brush = Textures.st07b
+#End Region
+
+        RC_Stage.Fill = Textures.st07c
+        RC_M1.Fill = Textures.st07m(1, 0)
+        RC_M2.Fill = Textures.st07m(2, 0)
+        RC_M3.Fill = Textures.st07m(3, 0)
+        RC_M4.Fill = Textures.st07m(4, 0)
+        RC_SpellFront.Fill = Textures.st07s(10)
+
+        For i = 0 To 31
+            Particles3D(i) = New Particle3D(Rnd() * 6 - 3, -2 + Rnd() * 8, Rnd() * 8 - 4, 0.16, 0.16, New Media3D.Vector3D(0.008 * Rnd() - 0.004, 0.01 + Rnd() * 0.01, 0.012 * Rnd() - 0.006), Particle3DLayer, Brushes.White) With {
+                .Angular = Rnd() * 4,
+                .Act = New Action(AddressOf .PEX1)
+            }
+            Particles3D(i).Rotation.Axis = New Media3D.Vector3D(Rnd(), Rnd(), Rnd())
+        Next
     End Sub
     Public Sub Render()
-        If Ticks = 0 Then
+        If Ticks = 0 AndAlso Stage = 0 Then
             ResourcePack.Sounds.StopSound(ResourcePack.Sounds.CurrentMusic)
             ResourcePack.Sounds.PlayMusic(Sounds.mu14)
             ResourcePack.Sounds.CurrentMusic = Sounds.mu14
         End If
         Ticks += 1
         RenderBackground()
+        RenderParticle()
+    End Sub
+    Public Sub RenderParticle()
+        If Ticks > 2 Then
+            For i = 0 To 31
+                Particles3D(i).Render()
+            Next
+        End If
+
     End Sub
     Public Sub RenderBackground()
-        camera.Position = New Media3D.Point3D(camera.Position.X + 0.025, camera.Position.Y, camera.Position.Z)
-        If camera.Position.X > 6 Then
-            camera.Position = New Media3D.Point3D(camera.Position.X - 8, camera.Position.Y, camera.Position.Z)
+        Select Case Stage
+            Case 0
+                If Ticks <= 11300 Then
+                    camera.Position = New Media3D.Point3D(camera.Position.X + 0.025, camera.Position.Y, camera.Position.Z)
+                    If camera.Position.X > 6 Then
+                        camera.Position = New Media3D.Point3D(camera.Position.X - 8, camera.Position.Y, camera.Position.Z)
+                    End If
+                ElseIf Ticks <= 11400 Then
+                    RC_Black.Opacity += 0.01
+                    camera.Position = New Media3D.Point3D(camera.Position.X + 0.025, camera.Position.Y, camera.Position.Z)
+                    If camera.Position.X > 6 Then
+                        camera.Position = New Media3D.Point3D(camera.Position.X - 8, camera.Position.Y, camera.Position.Z)
+                    End If
+                    If Ticks = 11400 Then
+                        CV_Stage.Visibility = Visibility.Visible
+                        FW.Visibility = Visibility.Hidden
+                    End If
+                ElseIf Ticks <= 11500 Then
+                    RC_Black.Opacity -= 0.01
+                End If
+            Case 1
+                If Ticks < 100 Then
+                    RC_M1.Opacity += 0.01
+                    RC_M2.Opacity += 0.01
+                    RC_M3.Opacity += 0.01
+                    RC_M4.Opacity += 0.01
+                End If
+            Case 2
+                If Ticks < 100 Then
+                    RC_White.Opacity += 0.01
+                ElseIf Ticks = 100 Then
+                    RC_Stage.Fill = Textures.st07d
+                    RC_M1.Width = 60
+                    RC_M2.Width = 62
+                    RC_M3.Width = 63
+                    RC_M4.Width = 87
+                ElseIf Ticks <= 200 Then
+                    RC_White.Opacity -= 0.01
+                    If Ticks Mod 15 = 0 Then
+                        RC_M1.Fill = Textures.st07m(1, ((Ticks \ 15) Mod 4) + 1)
+                        RC_M2.Fill = Textures.st07m(2, ((Ticks \ 15) Mod 8) + 1)
+                        RC_M3.Fill = Textures.st07m(3, ((Ticks \ 15) Mod 8) + 1)
+                        RC_M4.Fill = Textures.st07m(4, ((Ticks \ 15) Mod 4) + 1)
+                    End If
+                Else
+                    If Ticks Mod 15 = 0 Then
+                        RC_M1.Fill = Textures.st07m(1, ((Ticks \ 15) Mod 4) + 1)
+                        RC_M2.Fill = Textures.st07m(2, ((Ticks \ 15) Mod 8) + 1)
+                        RC_M3.Fill = Textures.st07m(3, ((Ticks \ 15) Mod 8) + 1)
+                        RC_M4.Fill = Textures.st07m(4, ((Ticks \ 15) Mod 4) + 1)
+                    End If
+                End If
+        End Select
+        If CV_Spell.Visibility = Visibility.Visible Then
+            RC_SpellFront_Rotate.Angle += 1
         End If
     End Sub
 End Class
+Module St6Eff
+    <Extension>
+    Public Sub PEX1(e As Particle3D)
+        With e
+            If .Y >= 8 Then
+                .X = Rnd() * 6 - 3
+                .Y = -2
+                .Z = Rnd() * 8 - 4
+            End If
+        End With
+    End Sub
+End Module

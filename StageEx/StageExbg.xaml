@@ -8,7 +8,7 @@
              d:DesignHeight="448" d:DesignWidth="384"
              Loaded="UserControl_Loaded">
     <Grid>
-        
+
         <Viewport3D>
             <Viewport3D.Camera>
                 <PerspectiveCamera
@@ -1622,7 +1622,35 @@
                 </ModelVisual3D.Content>
             </ModelVisual3D>
         </Viewport3D>
+        <Canvas Name="CV_Stage" Visibility="Hidden">
+            <Rectangle Name="RC_Stage" Width="384" Height="448"/>
+            <Rectangle Name="RC_M1" Opacity="0" Width="80" Height="80" Canvas.Left="80" Canvas.Top="240"/>
+            <Rectangle Name="RC_M3" Opacity="0" Width="80" Height="80" Canvas.Left="170" Canvas.Top="240"/>
+            <Rectangle Name="RC_M2" Opacity="0" Width="80" Height="80" Canvas.Left="130" Canvas.Top="240"/>
+            <Rectangle Name="RC_M4" Opacity="0" Width="80" Height="80" Canvas.Left="230" Canvas.Top="240"/>
+        </Canvas>
+        <Viewport3D Opacity="0.65">
+            <Viewport3D.Effect>
+                <BlurEffect Radius="3"/>
+            </Viewport3D.Effect>
+            <Viewport3D.Camera>
+                <PerspectiveCamera
+            Position="-8,4,0"
+            LookDirection="8,-1,0"
+            FieldOfView="60"
+            UpDirection="0,1,0"
+            x:Name="camera_particle">
+                </PerspectiveCamera>
+            </Viewport3D.Camera>
+            <ModelVisual3D>
+                <ModelVisual3D.Content>
+                    <Model3DGroup x:Name="Particle3DLayer">
+                        <AmbientLight Color="#FFEEAA" x:Name="Light_particle"/>
 
+                    </Model3DGroup>
+                </ModelVisual3D.Content>
+            </ModelVisual3D>
+        </Viewport3D>
         <Rectangle Name="FW">
             <Rectangle.Fill>
                 <LinearGradientBrush EndPoint="0.5,1" StartPoint="0.5,0">
@@ -1631,5 +1659,15 @@
                 </LinearGradientBrush>
             </Rectangle.Fill>
         </Rectangle>
+        <Rectangle Name="RC_Black" Fill="Black" Opacity="0"/>
+        <Rectangle Name="RC_White" Fill="White" Opacity="0"/>
+        <Canvas Name="CV_Spell" Visibility="Hidden" x:FieldModifier="public" ClipToBounds="True">
+            <Rectangle Name="RC_SpellBack" x:FieldModifier="public" Height="448" Width="384"/>
+            <Rectangle Name="RC_SpellFront" Height="600" Width="600" Canvas.Left="-108" Canvas.Top="-76" Opacity="0.5">
+                <Rectangle.RenderTransform>
+                    <RotateTransform x:Name="RC_SpellFront_Rotate" CenterX="300" CenterY="300"/>
+                </Rectangle.RenderTransform>
+            </Rectangle>
+        </Canvas>
     </Grid>
 </UserControl>

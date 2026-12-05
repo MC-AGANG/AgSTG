@@ -4347,6 +4347,26 @@ Namespace My.Resources
         '''<summary>
         '''  查找 System.Byte[] 类型的本地化资源。
         '''</summary>
+        Friend Shared ReadOnly Property dialog0702a() As Byte()
+            Get
+                Dim obj As Object = ResourceManager.GetObject("dialog0702a", resourceCulture)
+                Return CType(obj,Byte())
+            End Get
+        End Property
+        
+        '''<summary>
+        '''  查找 System.Byte[] 类型的本地化资源。
+        '''</summary>
+        Friend Shared ReadOnly Property dialog0702b() As Byte()
+            Get
+                Dim obj As Object = ResourceManager.GetObject("dialog0702b", resourceCulture)
+                Return CType(obj,Byte())
+            End Get
+        End Property
+        
+        '''<summary>
+        '''  查找 System.Byte[] 类型的本地化资源。
+        '''</summary>
         Friend Shared ReadOnly Property e000000() As Byte()
             Get
                 Dim obj As Object = ResourceManager.GetObject("e000000", resourceCulture)

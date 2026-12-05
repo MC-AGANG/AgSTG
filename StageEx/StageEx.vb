@@ -1,10 +1,12 @@
 ﻿Imports System.Math
 Imports System.Runtime.CompilerServices
+Imports System.Threading.Channels
 Imports AgSTG
+Imports ManagedBass
 Imports ResourcePack.TH07
 Public Class StageEx
     Inherits Stage
-    Private BG As StageExbg
+    Public Shared BG As StageExbg
     Public Shared EndFrame As Integer = 0
     Public Shared finished As Boolean = False
     Private EnemySpawn As Action
@@ -54,6 +56,10 @@ Public Class StageEx
 
     Private Sub EnemySpawnEx()
         Select Case Ticks
+            Case 120
+                STG.Add(New Item("8", 192, 224))
+                Ticks = 11200
+                BG.Ticks = 11200
             Case 400
                 For i = 0 To 3
                     STG.Add(New Enemy(EnemyType.小妖精, 0, i * 16, 192 - i * 16, 5, "0000", 400, 2, 90) With {.Act = AddressOf .EXW1})
@@ -151,8 +157,15 @@ Public Class StageEx
                 If Ticks Mod 15 = 0 AndAlso Not STG.BossAttack Then
                     STG.Add(New Enemy(EnemyType.阴阳玉, 1, 432, 100, 5, "0011", 300, 3, 270) With {.Act = AddressOf .EXW3})
                 End If
+            Case 11500
+                Dim b As New Enemy.Boss(15, 192, -128) With {.Init = AddressOf .EXB15I, .Act = AddressOf .EXB15A}
+                STG.Add(b)
+                STG.Add(New Enemy.WingBoss(16, 192, -128, b) With {.Init = AddressOf .EXB16I, .Act = AddressOf .EXB16A})
+                STG.Add(New Enemy.WingBoss(11, 192, 0, b) With {.Init = AddressOf .EXB11I, .Act = AddressOf .EXB11A})
+                STG.Add(New Enemy.WingBoss(12, 192, -128, b) With {.Init = AddressOf .EXB12I, .Act = AddressOf .EXB12A})
+                STG.Add(New Enemy.WingBoss(13, 192, -128, b) With {.Init = AddressOf .EXB13I, .Act = AddressOf .EXB13A})
+                STG.Add(New Enemy.WingBoss(14, 192, -128, b) With {.Init = AddressOf .EXB14I, .Act = AddressOf .EXB14A})
         End Select
-
     End Sub
 
 End Class
@@ -203,6 +216,7 @@ Public Class B9S0
                 Owner.Wings(0).IsEnabled = True
                 Owner.MoveTo(160, 128, 30)
                 Owner.Wings(0).MoveTo(224, 128, 30)
+
             ElseIf Ticks > 30 Then
                 If Ticks Mod 3 = 0 Then
                     With Owner
@@ -272,6 +286,530 @@ Public Class B9S1
     Public Overrides Function Break() As Boolean
         If AtSpell Then
 
+        End If
+        Return MyBase.Break()
+    End Function
+End Class
+
+Public Class B15S0
+    Inherits SpellCard
+    Public Sub New(owner As Enemy.Boss)
+        MyBase.New(owner)
+        Type = SpellType.Life
+        UsualHP = 3200
+        UsualTime = 2400
+        SpellHP = 3200
+        SpellTime = 2400
+        Score = 8000000
+        HaveUsual = True
+        Items = "000000000011111111114"
+        SpellName = "妖妖梦"
+        Illustration = Textures.illustrations(7)(12)
+    End Sub
+    Public Overrides Sub Render()
+        MyBase.Render()
+        If Not AtSpell Then
+            If Ticks > 60 Then
+                With Owner.Wings(0)
+
+                End With
+                With Owner
+
+                End With
+            End If
+        Else
+            If Ticks = 0 Then
+                Owner.IsEnabled = True
+                Owner.Wings(0).IsEnabled = True
+                Owner.MoveTo(160, 128, 30)
+                Owner.Wings(0).MoveTo(224, 128, 30)
+                ResourcePack.Sounds.StopSound(ResourcePack.Sounds.CurrentMusic)
+                ResourcePack.Sounds.PlayMusic(Sounds.mu16)
+                Bass.ChannelSetPosition(Sounds.mu16, Bass.ChannelGetPosition(Sounds.mu15))
+                ResourcePack.Sounds.CurrentMusic = Sounds.mu16
+                StageEx.BG.CV_Spell.Visibility = Visibility.Visible
+                StageEx.BG.RC_SpellBack.Fill = Textures.st07s(0)
+            ElseIf Ticks > 30 Then
+
+            End If
+        End If
+    End Sub
+    Public Overrides Function Break() As Boolean
+        If AtSpell Then
+            ResourcePack.Sounds.StopSound(ResourcePack.Sounds.CurrentMusic)
+            ResourcePack.Sounds.PlayMusic(Sounds.mu15)
+            Bass.ChannelSetPosition(Sounds.mu15, Bass.ChannelGetPosition(Sounds.mu16))
+            StageEx.BG.CV_Spell.Visibility = Visibility.Hidden
+        End If
+        Return MyBase.Break()
+    End Function
+End Class
+Public Class B15S1
+    Inherits SpellCard
+    Public Sub New(owner As Enemy.Boss)
+        MyBase.New(owner)
+        Type = SpellType.Life
+        UsualHP = 3200
+        UsualTime = 2400
+        SpellHP = 3200
+        SpellTime = 2400
+        Score = 8000000
+        HaveUsual = True
+        Items = "000000000011111111114"
+        SpellName = "永夜抄"
+        Illustration = Textures.illustrations(7)(12)
+    End Sub
+    Public Overrides Sub Render()
+        MyBase.Render()
+        If Not AtSpell Then
+            If Ticks > 60 Then
+                With Owner.Wings(0)
+
+                End With
+                With Owner
+
+                End With
+            End If
+        Else
+            If Ticks = 0 Then
+                Owner.IsEnabled = True
+                Owner.Wings(0).IsEnabled = True
+                Owner.MoveTo(160, 128, 30)
+                Owner.Wings(0).MoveTo(224, 128, 30)
+                ResourcePack.Sounds.StopSound(ResourcePack.Sounds.CurrentMusic)
+                ResourcePack.Sounds.PlayMusic(Sounds.mu17)
+                Bass.ChannelSetPosition(Sounds.mu17, Bass.ChannelGetPosition(Sounds.mu15))
+                ResourcePack.Sounds.CurrentMusic = Sounds.mu17
+                StageEx.BG.CV_Spell.Visibility = Visibility.Visible
+                StageEx.BG.RC_SpellBack.Fill = Textures.st07s(1)
+            ElseIf Ticks > 30 Then
+
+            End If
+        End If
+    End Sub
+    Public Overrides Function Break() As Boolean
+        If AtSpell Then
+            ResourcePack.Sounds.StopSound(ResourcePack.Sounds.CurrentMusic)
+            ResourcePack.Sounds.PlayMusic(Sounds.mu15)
+            Bass.ChannelSetPosition(Sounds.mu15, Bass.ChannelGetPosition(Sounds.mu17))
+            StageEx.BG.CV_Spell.Visibility = Visibility.Hidden
+        End If
+        Return MyBase.Break()
+    End Function
+End Class
+Public Class B15S2
+    Inherits SpellCard
+    Public Sub New(owner As Enemy.Boss)
+        MyBase.New(owner)
+        Type = SpellType.Life
+        UsualHP = 3200
+        UsualTime = 2400
+        SpellHP = 3200
+        SpellTime = 2400
+        Score = 8000000
+        HaveUsual = True
+        Items = "000000000011111111114"
+        SpellName = "花映冢"
+        Illustration = Textures.illustrations(7)(12)
+    End Sub
+    Public Overrides Sub Render()
+        MyBase.Render()
+        If Not AtSpell Then
+            If Ticks > 60 Then
+                With Owner.Wings(0)
+
+                End With
+                With Owner
+
+                End With
+            End If
+        Else
+            If Ticks = 0 Then
+                Owner.IsEnabled = True
+                Owner.Wings(0).IsEnabled = True
+                Owner.MoveTo(160, 128, 30)
+                Owner.Wings(0).MoveTo(224, 128, 30)
+                ResourcePack.Sounds.StopSound(ResourcePack.Sounds.CurrentMusic)
+                ResourcePack.Sounds.PlayMusic(Sounds.mu18)
+                Bass.ChannelSetPosition(Sounds.mu18, Bass.ChannelGetPosition(Sounds.mu15))
+                ResourcePack.Sounds.CurrentMusic = Sounds.mu18
+                StageEx.BG.CV_Spell.Visibility = Visibility.Visible
+                StageEx.BG.RC_SpellBack.Fill = Textures.st07s(2)
+            ElseIf Ticks > 30 Then
+
+            End If
+        End If
+    End Sub
+    Public Overrides Function Break() As Boolean
+        If AtSpell Then
+            ResourcePack.Sounds.StopSound(ResourcePack.Sounds.CurrentMusic)
+            ResourcePack.Sounds.PlayMusic(Sounds.mu15)
+            Bass.ChannelSetPosition(Sounds.mu15, Bass.ChannelGetPosition(Sounds.mu18))
+            StageEx.BG.CV_Spell.Visibility = Visibility.Hidden
+        End If
+        Return MyBase.Break()
+    End Function
+End Class
+Public Class B15S3
+    Inherits SpellCard
+    Public Sub New(owner As Enemy.Boss)
+        MyBase.New(owner)
+        Type = SpellType.Life
+        UsualHP = 3200
+        UsualTime = 2400
+        SpellHP = 3200
+        SpellTime = 2400
+        Score = 8000000
+        HaveUsual = True
+        Items = "000000000011111111114"
+        SpellName = "风神录"
+        Illustration = Textures.illustrations(7)(12)
+    End Sub
+    Public Overrides Sub Render()
+        MyBase.Render()
+        If Not AtSpell Then
+            If Ticks > 60 Then
+                With Owner.Wings(0)
+
+                End With
+                With Owner
+
+                End With
+            End If
+        Else
+            If Ticks = 0 Then
+                Owner.IsEnabled = True
+                Owner.Wings(0).IsEnabled = True
+                Owner.MoveTo(160, 128, 30)
+                Owner.Wings(0).MoveTo(224, 128, 30)
+                ResourcePack.Sounds.StopSound(ResourcePack.Sounds.CurrentMusic)
+                ResourcePack.Sounds.PlayMusic(Sounds.mu19)
+                Bass.ChannelSetPosition(Sounds.mu19, Bass.ChannelGetPosition(Sounds.mu15))
+                ResourcePack.Sounds.CurrentMusic = Sounds.mu19
+                StageEx.BG.CV_Spell.Visibility = Visibility.Visible
+                StageEx.BG.RC_SpellBack.Fill = Textures.st07s(3)
+            ElseIf Ticks > 30 Then
+
+            End If
+        End If
+    End Sub
+    Public Overrides Function Break() As Boolean
+        If AtSpell Then
+            ResourcePack.Sounds.StopSound(ResourcePack.Sounds.CurrentMusic)
+            ResourcePack.Sounds.PlayMusic(Sounds.mu15)
+            Bass.ChannelSetPosition(Sounds.mu15, Bass.ChannelGetPosition(Sounds.mu19))
+            StageEx.BG.CV_Spell.Visibility = Visibility.Hidden
+        End If
+        Return MyBase.Break()
+    End Function
+End Class
+Public Class B15S4
+    Inherits SpellCard
+    Public Sub New(owner As Enemy.Boss)
+        MyBase.New(owner)
+        Type = SpellType.Life
+        UsualHP = 3200
+        UsualTime = 2400
+        SpellHP = 3200
+        SpellTime = 2400
+        Score = 8000000
+        HaveUsual = True
+        Items = "000000000011111111114"
+        SpellName = "星莲船"
+        Illustration = Textures.illustrations(7)(12)
+    End Sub
+    Public Overrides Sub Render()
+        MyBase.Render()
+        If Not AtSpell Then
+            If Ticks > 60 Then
+                With Owner.Wings(0)
+
+                End With
+                With Owner
+
+                End With
+            End If
+        Else
+            If Ticks = 0 Then
+                Owner.IsEnabled = True
+                Owner.Wings(0).IsEnabled = True
+                Owner.MoveTo(160, 128, 30)
+                Owner.Wings(0).MoveTo(224, 128, 30)
+                ResourcePack.Sounds.StopSound(ResourcePack.Sounds.CurrentMusic)
+                ResourcePack.Sounds.PlayMusic(Sounds.mu20)
+                Bass.ChannelSetPosition(Sounds.mu20, Bass.ChannelGetPosition(Sounds.mu15))
+                ResourcePack.Sounds.CurrentMusic = Sounds.mu20
+                StageEx.BG.CV_Spell.Visibility = Visibility.Visible
+                StageEx.BG.RC_SpellBack.Fill = Textures.st07s(4)
+            ElseIf Ticks > 30 Then
+
+            End If
+        End If
+    End Sub
+    Public Overrides Function Break() As Boolean
+        If AtSpell Then
+            ResourcePack.Sounds.StopSound(ResourcePack.Sounds.CurrentMusic)
+            ResourcePack.Sounds.PlayMusic(Sounds.mu15)
+            Bass.ChannelSetPosition(Sounds.mu15, Bass.ChannelGetPosition(Sounds.mu20))
+            StageEx.BG.CV_Spell.Visibility = Visibility.Hidden
+        End If
+        Return MyBase.Break()
+    End Function
+End Class
+Public Class B15S5
+    Inherits SpellCard
+    Public Sub New(owner As Enemy.Boss)
+        MyBase.New(owner)
+        Type = SpellType.Life
+        UsualHP = 3200
+        UsualTime = 2400
+        SpellHP = 3200
+        SpellTime = 2400
+        Score = 8000000
+        HaveUsual = True
+        Items = "000000000011111111114"
+        SpellName = "神灵庙"
+        Illustration = Textures.illustrations(7)(12)
+    End Sub
+    Public Overrides Sub Render()
+        MyBase.Render()
+        If Not AtSpell Then
+            If Ticks > 60 Then
+                With Owner.Wings(0)
+
+                End With
+                With Owner
+
+                End With
+            End If
+        Else
+            If Ticks = 0 Then
+                Owner.IsEnabled = True
+                Owner.Wings(0).IsEnabled = True
+                Owner.MoveTo(160, 128, 30)
+                Owner.Wings(0).MoveTo(224, 128, 30)
+                ResourcePack.Sounds.StopSound(ResourcePack.Sounds.CurrentMusic)
+                ResourcePack.Sounds.PlayMusic(Sounds.mu21)
+                Bass.ChannelSetPosition(Sounds.mu21, Bass.ChannelGetPosition(Sounds.mu15))
+                ResourcePack.Sounds.CurrentMusic = Sounds.mu21
+                StageEx.BG.CV_Spell.Visibility = Visibility.Visible
+                StageEx.BG.RC_SpellBack.Fill = Textures.st07s(5)
+            ElseIf Ticks > 30 Then
+
+            End If
+        End If
+    End Sub
+    Public Overrides Function Break() As Boolean
+        If AtSpell Then
+            ResourcePack.Sounds.StopSound(ResourcePack.Sounds.CurrentMusic)
+            ResourcePack.Sounds.PlayMusic(Sounds.mu15)
+            Bass.ChannelSetPosition(Sounds.mu15, Bass.ChannelGetPosition(Sounds.mu21))
+            StageEx.BG.CV_Spell.Visibility = Visibility.Hidden
+        End If
+        Return MyBase.Break()
+    End Function
+End Class
+Public Class B15S6
+    Inherits SpellCard
+    Public Sub New(owner As Enemy.Boss)
+        MyBase.New(owner)
+        Type = SpellType.Life
+        UsualHP = 3200
+        UsualTime = 2400
+        SpellHP = 3200
+        SpellTime = 2400
+        Score = 8000000
+        HaveUsual = True
+        Items = "000000000011111111114"
+        SpellName = "绀珠传"
+        Illustration = Textures.illustrations(7)(12)
+    End Sub
+    Public Overrides Sub Render()
+        MyBase.Render()
+        If Not AtSpell Then
+            If Ticks > 60 Then
+                With Owner.Wings(0)
+
+                End With
+                With Owner
+
+                End With
+            End If
+        Else
+            If Ticks = 0 Then
+                Owner.IsEnabled = True
+                Owner.Wings(0).IsEnabled = True
+                Owner.MoveTo(160, 128, 30)
+                Owner.Wings(0).MoveTo(224, 128, 30)
+                ResourcePack.Sounds.StopSound(ResourcePack.Sounds.CurrentMusic)
+                ResourcePack.Sounds.PlayMusic(Sounds.mu22)
+                Bass.ChannelSetPosition(Sounds.mu22, Bass.ChannelGetPosition(Sounds.mu15))
+                ResourcePack.Sounds.CurrentMusic = Sounds.mu22
+                StageEx.BG.CV_Spell.Visibility = Visibility.Visible
+                StageEx.BG.RC_SpellBack.Fill = Textures.st07s(6)
+            ElseIf Ticks > 30 Then
+
+            End If
+        End If
+    End Sub
+    Public Overrides Function Break() As Boolean
+        If AtSpell Then
+            ResourcePack.Sounds.StopSound(ResourcePack.Sounds.CurrentMusic)
+            ResourcePack.Sounds.PlayMusic(Sounds.mu15)
+            Bass.ChannelSetPosition(Sounds.mu15, Bass.ChannelGetPosition(Sounds.mu22))
+            StageEx.BG.CV_Spell.Visibility = Visibility.Hidden
+        End If
+        Return MyBase.Break()
+    End Function
+End Class
+Public Class B15S7
+    Inherits SpellCard
+    Public Sub New(owner As Enemy.Boss)
+        MyBase.New(owner)
+        Type = SpellType.Life
+        UsualHP = 3200
+        UsualTime = 2400
+        SpellHP = 3200
+        SpellTime = 2400
+        Score = 8000000
+        HaveUsual = True
+        Items = "000000000011111111114"
+        SpellName = "旧作"
+        Illustration = Textures.illustrations(7)(12)
+    End Sub
+    Public Overrides Sub Render()
+        MyBase.Render()
+        If Not AtSpell Then
+            If Ticks > 60 Then
+                With Owner.Wings(0)
+
+                End With
+                With Owner
+
+                End With
+            End If
+        Else
+            If Ticks = 0 Then
+                Owner.IsEnabled = True
+                Owner.Wings(0).IsEnabled = True
+                Owner.MoveTo(160, 128, 30)
+                Owner.Wings(0).MoveTo(224, 128, 30)
+                ResourcePack.Sounds.StopSound(ResourcePack.Sounds.CurrentMusic)
+                ResourcePack.Sounds.PlayMusic(Sounds.mu23)
+                Bass.ChannelSetPosition(Sounds.mu23, Bass.ChannelGetPosition(Sounds.mu15))
+                ResourcePack.Sounds.CurrentMusic = Sounds.mu23
+                StageEx.BG.CV_Spell.Visibility = Visibility.Visible
+                StageEx.BG.RC_SpellBack.Fill = Textures.st07s(7)
+            ElseIf Ticks > 30 Then
+
+            End If
+        End If
+    End Sub
+    Public Overrides Function Break() As Boolean
+        If AtSpell Then
+            ResourcePack.Sounds.StopSound(ResourcePack.Sounds.CurrentMusic)
+            ResourcePack.Sounds.PlayMusic(Sounds.mu15)
+            Bass.ChannelSetPosition(Sounds.mu15, Bass.ChannelGetPosition(Sounds.mu23))
+            StageEx.BG.CV_Spell.Visibility = Visibility.Hidden
+        End If
+        Return MyBase.Break()
+    End Function
+End Class
+Public Class B15S8
+    Inherits SpellCard
+    Public Sub New(owner As Enemy.Boss)
+        MyBase.New(owner)
+        Type = SpellType.Life
+        UsualHP = 3200
+        UsualTime = 2400
+        SpellHP = 3200
+        SpellTime = 2400
+        Score = 8000000
+        HaveUsual = True
+        Items = "000000000011111111114"
+        SpellName = "天空璋"
+        Illustration = Textures.illustrations(7)(12)
+    End Sub
+    Public Overrides Sub Render()
+        MyBase.Render()
+        If Not AtSpell Then
+            If Ticks > 60 Then
+                With Owner.Wings(0)
+
+                End With
+                With Owner
+
+                End With
+            End If
+        Else
+            If Ticks = 0 Then
+                Owner.IsEnabled = True
+                Owner.Wings(0).IsEnabled = True
+                Owner.MoveTo(160, 128, 30)
+                Owner.Wings(0).MoveTo(224, 128, 30)
+                ResourcePack.Sounds.StopSound(ResourcePack.Sounds.CurrentMusic)
+                ResourcePack.Sounds.PlayMusic(Sounds.mu24)
+                Bass.ChannelSetPosition(Sounds.mu24, Bass.ChannelGetPosition(Sounds.mu15))
+                ResourcePack.Sounds.CurrentMusic = Sounds.mu24
+                StageEx.BG.CV_Spell.Visibility = Visibility.Visible
+                StageEx.BG.RC_SpellBack.Fill = Textures.st07s(8)
+            ElseIf Ticks > 30 Then
+
+            End If
+        End If
+    End Sub
+    Public Overrides Function Break() As Boolean
+        If AtSpell Then
+            ResourcePack.Sounds.StopSound(ResourcePack.Sounds.CurrentMusic)
+            ResourcePack.Sounds.PlayMusic(Sounds.mu15)
+            Bass.ChannelSetPosition(Sounds.mu15, Bass.ChannelGetPosition(Sounds.mu24))
+            StageEx.BG.CV_Spell.Visibility = Visibility.Hidden
+        End If
+        Return MyBase.Break()
+    End Function
+End Class
+Public Class B15S9
+    Inherits SpellCard
+    Public Sub New(owner As Enemy.Boss)
+        MyBase.New(owner)
+        Type = SpellType.Life
+        UsualHP = 3200
+        UsualTime = 2400
+        SpellHP = 3200
+        SpellTime = 2400
+        Score = 8000000
+        HaveUsual = True
+        Items = "000000000011111111114"
+        SpellName = "凭依华"
+        Illustration = Textures.illustrations(7)(12)
+    End Sub
+    Public Overrides Sub Render()
+        MyBase.Render()
+        If Not AtSpell Then
+            If Ticks > 60 Then
+                With Owner.Wings(0)
+
+                End With
+                With Owner
+
+                End With
+            End If
+        Else
+            If Ticks = 0 Then
+                Owner.IsEnabled = True
+                Owner.Wings(0).IsEnabled = True
+                Owner.MoveTo(160, 128, 30)
+                Owner.Wings(0).MoveTo(224, 128, 30)
+                StageEx.BG.CV_Spell.Visibility = Visibility.Visible
+                StageEx.BG.RC_SpellBack.Fill = Textures.st07s(9)
+            ElseIf Ticks > 30 Then
+
+            End If
+        End If
+    End Sub
+    Public Overrides Function Break() As Boolean
+        If AtSpell Then
+            StageEx.BG.CV_Spell.Visibility = Visibility.Hidden
         End If
         Return MyBase.Break()
     End Function
@@ -525,5 +1063,224 @@ Module StExEnm
                 Next
             End If
         End With
+    End Sub
+    <Extension>
+    Public Sub EXB11I(e As Enemy.WingBoss)
+        With e
+            For i = 0 To 3
+                .NormalTextures.Add(Textures.boss(11, i))
+            Next
+            .Layer3.Width = 80
+            .Layer3.Height = 96
+            .Layer3_scale.CenterX = 40
+            Canvas.SetLeft(.Layer3, 24)
+            Canvas.SetTop(.Layer3, 16)
+            .Layer3.Fill = Textures.boss(1, 0)
+            STG.ClearBullet()
+        End With
+    End Sub
+    <Extension>
+    Public Sub EXB11A(e As Enemy.WingBoss)
+        With e
+            If .Ticks = 0 Then
+                .MoveToCenter(30)
+            End If
+        End With
+    End Sub
+    <Extension>
+    Public Sub EXB12I(e As Enemy.WingBoss)
+        With e
+            For i = 0 To 0
+                .NormalTextures.Add(Textures.boss(12, i))
+            Next
+            .Layer3.Width = 48
+            .Layer3.Height = 72
+            .Layer3_scale.CenterX = 24
+            Canvas.SetLeft(.Layer3, 40)
+            Canvas.SetTop(.Layer3, 28)
+            .Layer3.Fill = Textures.boss(12, 0)
+            STG.ClearBullet()
+        End With
+    End Sub
+    <Extension>
+    Public Sub EXB12A(e As Enemy.WingBoss)
+        With e
+
+        End With
+    End Sub
+    <Extension>
+    Public Sub EXB13I(e As Enemy.WingBoss)
+        With e
+            For i = 0 To 0
+                .NormalTextures.Add(Textures.boss(13, i))
+            Next
+            .Layer3.Width = 48
+            .Layer3.Height = 72
+            .Layer3_scale.CenterX = 24
+            Canvas.SetLeft(.Layer3, 40)
+            Canvas.SetTop(.Layer3, 28)
+            .Layer3.Fill = Textures.boss(13, 0)
+            STG.ClearBullet()
+        End With
+    End Sub
+    <Extension>
+    Public Sub EXB13A(e As Enemy.WingBoss)
+        With e
+
+        End With
+    End Sub
+    <Extension>
+    Public Sub EXB14I(e As Enemy.WingBoss)
+        With e
+            For i = 0 To 0
+                .NormalTextures.Add(Textures.boss(14, i))
+            Next
+            .Layer3.Width = 48
+            .Layer3.Height = 72
+            .Layer3_scale.CenterX = 24
+            Canvas.SetLeft(.Layer3, 40)
+            Canvas.SetTop(.Layer3, 28)
+            .Layer3.Fill = Textures.boss(14, 0)
+            STG.ClearBullet()
+        End With
+    End Sub
+    <Extension>
+    Public Sub EXB14A(e As Enemy.WingBoss)
+        With e
+
+        End With
+    End Sub
+    <Extension>
+    Public Sub EXB15I(e As Enemy.Boss)
+        With e
+            For i = 0 To 7
+                .NormalTextures.Add(Textures.boss(15, i))
+            Next
+            For i = 8 To 11
+                .MoveTextures.Add(Textures.boss(15, i))
+            Next
+            .SpellCards.Add(New B15S0(e))
+            .SpellCards.Add(New B15S1(e))
+            .SpellCards.Add(New B15S2(e))
+            .SpellCards.Add(New B15S3(e))
+            .SpellCards.Add(New B15S4(e))
+            .SpellCards.Add(New B15S5(e))
+            .SpellCards.Add(New B15S6(e))
+            .SpellCards.Add(New B15S7(e))
+            .SpellCards.Add(New B15S8(e))
+            .SpellCards.Add(New B15S9(e))
+            .Layer3.Width = 80
+            .Layer3.Height = 112
+            .Layer3_scale.CenterX = 40
+            Canvas.SetLeft(.Layer3, 24)
+            Canvas.SetTop(.Layer3, 8)
+            .Layer3.Fill = Textures.boss(15, 0)
+            STG.ClearBullet()
+            STG.BackLayer_BlackHole.Position = New Point(0.5, -0.5)
+        End With
+    End Sub
+    <Extension>
+    Public Sub EXB15A(e As Enemy.Boss)
+        With e
+            Static started As Boolean = False
+            If .Ticks = 0 Then
+                started = False
+                Dim s() As String
+                If STG.Player.PlayerType = PlayerType.灵梦 Then
+                    Texts.dialog0702a.ReadLine()
+                    s = Texts.dialog0702a.ReadLine().Split(",")
+                    STG.DialogArea.LoadPlayer(Textures.illustrations(s(0)))
+                    STG.DialogArea.LoadEnemy(Textures.illustrations(s(1)))
+                    STG.DialogArea.LoadDialog(Texts.dialog0702a)
+                    STG.DialogArea.Show()
+                Else
+                    Texts.dialog0702b.ReadLine()
+                    s = Texts.dialog0702b.ReadLine().Split(",")
+                    STG.DialogArea.LoadPlayer(Textures.illustrations(s(0)))
+                    STG.DialogArea.LoadEnemy(Textures.illustrations(s(1)))
+                    STG.DialogArea.LoadDialog(Texts.dialog0702b)
+                    STG.DialogArea.Show()
+                End If
+                AddHandler STG.DialogArea.Changed, AddressOf ExDialog_Changed
+            End If
+            If STG.DialogArea.Finished AndAlso Not started Then
+                started = True
+                .IsEnabled = True
+                STG.NameArea.Initialize("Yorigami Sisters", 10)
+                .NextSpell()
+                RemoveHandler STG.DialogArea.Changed, AddressOf ExDialog_Changed
+            End If
+        End With
+    End Sub
+    <Extension>
+    Public Sub EXB16I(e As Enemy.WingBoss)
+        With e
+            For i = 0 To 8
+                .NormalTextures.Add(Textures.boss(16, i))
+            Next
+            For i = 9 To 13
+                .MoveTextures.Add(Textures.boss(16, i))
+            Next
+            .Layer3.Height = 96
+            .Layer3.Width = 96
+            .Layer3_scale.CenterX = 48
+            Canvas.SetLeft(.Layer3, 16)
+            Canvas.SetTop(.Layer3, 16)
+            .Layer3.Fill = Textures.boss(16, 0)
+            STG.ClearBullet()
+        End With
+    End Sub
+    <Extension>
+    Public Sub EXB16A(e As Enemy.WingBoss)
+        With e
+
+        End With
+    End Sub
+    Public Sub ExDialog_Changed(position As Integer, speaker As Speakers)
+        If position = 2 Then
+            For Each target In STG.SearchEnemy
+                If target.EnemyType = EnemyType.Boss僚机 Then
+                    If target.Color = 12 Then
+                        CType(target, Enemy.WingBoss).MoveTo(128, 192, 60)
+                    ElseIf target.Color = 13 Then
+                        CType(target, Enemy.WingBoss).MoveTo(192, 192, 60)
+                    ElseIf target.Color = 14 Then
+                        CType(target, Enemy.WingBoss).MoveTo(256, 192, 60)
+                    End If
+                End If
+            Next
+        ElseIf position = 6 Then
+            For Each target In STG.SearchEnemy
+                If target.EnemyType = EnemyType.Boss僚机 Then
+                    If target.Color = 11 OrElse target.Color = 12 OrElse target.Color = 13 OrElse target.Color = 14 Then
+                        CType(target, Enemy.WingBoss).MoveTo(192, -128, 60)
+                    End If
+                End If
+            Next
+        ElseIf position = 7 Then
+            For Each target In STG.SearchEnemy
+                If target.EnemyType = EnemyType.Boss僚机 Then
+                    If target.Color = 11 OrElse target.Color = 12 OrElse target.Color = 13 OrElse target.Color = 14 Then
+                        target.Clear()
+                    End If
+                End If
+                StageEx.BG.Stage = 1
+                StageEx.BG.Ticks = 0
+            Next
+            For Each target In STG.SearchEnemy
+                If target.EnemyType = EnemyType.Boss Then
+                    CType(target, Enemy.Boss).MoveTo(128, 128, 60)
+                ElseIf target.EnemyType = EnemyType.Boss僚机 AndAlso target.Color = 16 Then
+                    CType(target, Enemy.WingBoss).MoveTo(256, 128, 60)
+                End If
+            Next
+        ElseIf position = 20 Then
+            ResourcePack.Sounds.StopSound(ResourcePack.Sounds.CurrentMusic)
+            ResourcePack.Sounds.PlayMusic(Sounds.mu15)
+            Stage.Showmusic("今宵是飘逸的利己主义者")
+            ResourcePack.Sounds.CurrentMusic = Sounds.mu15
+            StageEx.BG.Stage = 2
+            StageEx.BG.Ticks = 0
+        End If
     End Sub
 End Module

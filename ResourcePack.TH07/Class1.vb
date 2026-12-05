@@ -6,7 +6,7 @@ Imports ManagedBass
 Imports ResourcePack.TH07.My.Resources
 Public Class Textures
     Public Shared game_background As ImageBrush
-    Public Shared boss(14, 16) As ImageBrush
+    Public Shared boss(16, 16) As ImageBrush
     Public Shared illustrations(16)() As ImageBrush
     Public Shared stagetitle(8) As ImageBrush
     Public Shared bt_continue(1) As ImageBrush
@@ -61,7 +61,10 @@ Public Class Textures
     Public Shared st06c As ImageBrush
     Public Shared st07a As ImageBrush
     Public Shared st07b As ImageBrush
-
+    Public Shared st07c As ImageBrush
+    Public Shared st07d As ImageBrush
+    Public Shared st07m(4, 8) As ImageBrush
+    Public Shared st07s(10) As ImageBrush
     Public Shared words(3) As ImageBrush
     Public Shared circle_blue As ImageBrush
     Public Shared circle_red As ImageBrush
@@ -94,6 +97,18 @@ Public Class Textures
         For i = 0 To 15
             boss(10, i) = New ImageBrush(B2I(MyResource.ResourceManager.GetObject("boss10" + i.ToString("D2"))))
         Next
+        For i = 0 To 3
+            boss(11, i) = New ImageBrush(B2I(MyResource.ResourceManager.GetObject("boss11" + i.ToString("D2"))))
+        Next
+        boss(12, 0) = New ImageBrush(B2I(MyResource.ResourceManager.GetObject("boss1200")))
+        boss(13, 0) = New ImageBrush(B2I(MyResource.ResourceManager.GetObject("boss1300")))
+        boss(14, 0) = New ImageBrush(B2I(MyResource.ResourceManager.GetObject("boss1400")))
+        For i = 0 To 11
+            boss(15, i) = New ImageBrush(B2I(MyResource.ResourceManager.GetObject("boss15" + i.ToString("D2"))))
+        Next
+        For i = 0 To 13
+            boss(16, i) = New ImageBrush(B2I(MyResource.ResourceManager.GetObject("boss16" + i.ToString("D2"))))
+        Next
 
         select_background = New ImageBrush(B2I(MyResource.select00))
         title_character = New ImageBrush(B2I(MyResource.title_character))
@@ -119,6 +134,7 @@ Public Class Textures
         Dim it4(3) As ImageBrush
         Dim it5(1) As ImageBrush
         Dim it6(8) As ImageBrush
+        Dim it7(15) As ImageBrush
         Dim it11(5) As ImageBrush
         Dim it12(5) As ImageBrush
         it0(0) = New ImageBrush(B2I(MyResource.ResourceManager.GetObject("illustration0000")))
@@ -133,6 +149,9 @@ Public Class Textures
         For i = 0 To 8
             it6(i) = New ImageBrush(B2I(MyResource.ResourceManager.GetObject("illustration060" + CStr(i))))
         Next
+        For i = 0 To 15
+            it7(i) = New ImageBrush(B2I(MyResource.ResourceManager.GetObject("illustration07" + i.ToString("D2"))))
+        Next
         For i = 0 To 5
             it11(i) = New ImageBrush(B2I(MyResource.ResourceManager.GetObject("illustration110" + CStr(i))))
             it12(i) = New ImageBrush(B2I(MyResource.ResourceManager.GetObject("illustration120" + CStr(i))))
@@ -143,6 +162,7 @@ Public Class Textures
         illustrations(4) = it4
         illustrations(5) = it5
         illustrations(6) = it6
+        illustrations(7) = it7
         illustrations(11) = it11
         illustrations(12) = it12
 
@@ -190,6 +210,19 @@ Public Class Textures
         st06c = New ImageBrush(B2I(MyResource.st06c))
         st07a = New ImageBrush(B2I(MyResource.st07a))
         st07b = New ImageBrush(B2I(MyResource.st07b))
+        st07c = New ImageBrush(B2I(MyResource.st07c))
+        st07d = New ImageBrush(B2I(MyResource.st07d))
+        For i = 0 To 4
+            st07m(1, i) = New ImageBrush(B2I(MyResource.ResourceManager.GetObject("st07m10" + CStr(i))))
+            st07m(4, i) = New ImageBrush(B2I(MyResource.ResourceManager.GetObject("st07m40" + CStr(i))))
+        Next
+        For i = 0 To 8
+            st07m(2, i) = New ImageBrush(B2I(MyResource.ResourceManager.GetObject("st07m20" + CStr(i))))
+            st07m(3, i) = New ImageBrush(B2I(MyResource.ResourceManager.GetObject("st07m30" + CStr(i))))
+        Next
+        For i = 0 To 10
+            st07s(i) = New ImageBrush(B2I(MyResource.ResourceManager.GetObject("st07s" + i.ToString("D2"))))
+        Next
         For i = 0 To 3
             words(i) = New ImageBrush(B2I(MyResource.ResourceManager.GetObject("words" + CStr(i))))
         Next
@@ -227,6 +260,16 @@ Public Class Sounds
     Public Shared mu12 As Integer
     Public Shared mu13 As Integer
     Public Shared mu14 As Integer
+    Public Shared mu15 As Integer
+    Public Shared mu16 As Integer
+    Public Shared mu17 As Integer
+    Public Shared mu18 As Integer
+    Public Shared mu19 As Integer
+    Public Shared mu20 As Integer
+    Public Shared mu21 As Integer
+    Public Shared mu22 As Integer
+    Public Shared mu23 As Integer
+    Public Shared mu24 As Integer
 
     Public Shared lp01 As Double = 2.05
     Public Shared lp02 As Double = 20.085
@@ -242,6 +285,16 @@ Public Class Sounds
     Public Shared lp12 As Double = 0.459
     Public Shared lp13 As Double = 12.61
     Public Shared lp14 As Double = 0.635
+    Public Shared lp15 As Double = 0
+    Public Shared lp16 As Double = 0
+    Public Shared lp17 As Double = 0
+    Public Shared lp18 As Double = 0
+    Public Shared lp19 As Double = 0
+    Public Shared lp20 As Double = 0
+    Public Shared lp21 As Double = 0
+    Public Shared lp22 As Double = 0
+    Public Shared lp23 As Double = 0
+    Public Shared lp24 As Double = 0
 
     Public Shared ep01 As Double = 89.005
     Public Shared ep02 As Double = 91.75
@@ -257,6 +310,16 @@ Public Class Sounds
     Public Shared ep12 As Double = 58.125
     Public Shared ep13 As Double = 335.415
     Public Shared ep14 As Double = 149.866
+    Public Shared ep15 As Double = 233
+    Public Shared ep16 As Double = 233
+    Public Shared ep17 As Double = 233
+    Public Shared ep18 As Double = 233
+    Public Shared ep19 As Double = 233
+    Public Shared ep20 As Double = 233
+    Public Shared ep21 As Double = 233
+    Public Shared ep22 As Double = 233
+    Public Shared ep23 As Double = 233
+    Public Shared ep24 As Double = 233
 
     Public Shared ding As Integer
     Public Shared Sub Load()
@@ -274,6 +337,16 @@ Public Class Sounds
         mu12 = Bass.CreateStream(MyResource.th07_12, 0, MyResource.th07_12.Length, BassFlags.Loop)
         mu13 = Bass.CreateStream(MyResource.th07_13, 0, MyResource.th07_13.Length, BassFlags.Loop)
         mu14 = Bass.CreateStream(MyResource.th07_14, 0, MyResource.th07_14.Length, BassFlags.Loop)
+        mu15 = Bass.CreateStream(MyResource.th07_15, 0, MyResource.th07_15.Length, BassFlags.Loop)
+        mu16 = Bass.CreateStream(MyResource.th07_16, 0, MyResource.th07_16.Length, BassFlags.Loop)
+        mu17 = Bass.CreateStream(MyResource.th07_17, 0, MyResource.th07_17.Length, BassFlags.Loop)
+        mu18 = Bass.CreateStream(MyResource.th07_18, 0, MyResource.th07_18.Length, BassFlags.Loop)
+        mu19 = Bass.CreateStream(MyResource.th07_19, 0, MyResource.th07_19.Length, BassFlags.Loop)
+        mu20 = Bass.CreateStream(MyResource.th07_20, 0, MyResource.th07_20.Length, BassFlags.Loop)
+        mu21 = Bass.CreateStream(MyResource.th07_21, 0, MyResource.th07_21.Length, BassFlags.Loop)
+        mu22 = Bass.CreateStream(MyResource.th07_22, 0, MyResource.th07_22.Length, BassFlags.Loop)
+        mu23 = Bass.CreateStream(MyResource.th07_23, 0, MyResource.th07_23.Length, BassFlags.Loop)
+        mu24 = Bass.CreateStream(MyResource.th07_24, 0, MyResource.th07_24.Length, BassFlags.Loop)
 
         Bass.ChannelSetSync(mu01, SyncFlags.Position, Bass.ChannelSeconds2Bytes(mu01, ep01), AddressOf Loop01, IntPtr.Zero)
         Bass.ChannelSetSync(mu02, SyncFlags.Position, Bass.ChannelSeconds2Bytes(mu02, ep02), AddressOf Loop02, IntPtr.Zero)
@@ -289,6 +362,16 @@ Public Class Sounds
         Bass.ChannelSetSync(mu12, SyncFlags.Position, Bass.ChannelSeconds2Bytes(mu12, ep12), AddressOf Loop12, IntPtr.Zero)
         Bass.ChannelSetSync(mu13, SyncFlags.Position, Bass.ChannelSeconds2Bytes(mu13, ep13), AddressOf Loop13, IntPtr.Zero)
         Bass.ChannelSetSync(mu14, SyncFlags.Position, Bass.ChannelSeconds2Bytes(mu14, ep14), AddressOf Loop14, IntPtr.Zero)
+        Bass.ChannelSetSync(mu15, SyncFlags.Position, Bass.ChannelSeconds2Bytes(mu15, ep15), AddressOf Loop15, IntPtr.Zero)
+        Bass.ChannelSetSync(mu16, SyncFlags.Position, Bass.ChannelSeconds2Bytes(mu16, ep16), AddressOf Loop16, IntPtr.Zero)
+        Bass.ChannelSetSync(mu17, SyncFlags.Position, Bass.ChannelSeconds2Bytes(mu17, ep17), AddressOf Loop17, IntPtr.Zero)
+        Bass.ChannelSetSync(mu18, SyncFlags.Position, Bass.ChannelSeconds2Bytes(mu18, ep18), AddressOf Loop18, IntPtr.Zero)
+        Bass.ChannelSetSync(mu19, SyncFlags.Position, Bass.ChannelSeconds2Bytes(mu19, ep19), AddressOf Loop19, IntPtr.Zero)
+        Bass.ChannelSetSync(mu20, SyncFlags.Position, Bass.ChannelSeconds2Bytes(mu20, ep20), AddressOf Loop20, IntPtr.Zero)
+        Bass.ChannelSetSync(mu21, SyncFlags.Position, Bass.ChannelSeconds2Bytes(mu21, ep21), AddressOf Loop21, IntPtr.Zero)
+        Bass.ChannelSetSync(mu22, SyncFlags.Position, Bass.ChannelSeconds2Bytes(mu22, ep22), AddressOf Loop22, IntPtr.Zero)
+        Bass.ChannelSetSync(mu23, SyncFlags.Position, Bass.ChannelSeconds2Bytes(mu23, ep23), AddressOf Loop23, IntPtr.Zero)
+        Bass.ChannelSetSync(mu24, SyncFlags.Position, Bass.ChannelSeconds2Bytes(mu24, ep24), AddressOf Loop24, IntPtr.Zero)
         ding = Bass.CreateStream(MyResource.ding, 0, MyResource.ding.Length, BassFlags.Default)
     End Sub
     Public Shared Sub Loop01(handle As Integer, channel As Integer, data As Integer, user As IntPtr)
@@ -333,6 +416,36 @@ Public Class Sounds
     Public Shared Sub Loop14(handle As Integer, channel As Integer, data As Integer, user As IntPtr)
         Bass.ChannelSetPosition(channel, Bass.ChannelSeconds2Bytes(channel, lp14))
     End Sub
+    Public Shared Sub Loop15(handle As Integer, channel As Integer, data As Integer, user As IntPtr)
+        Bass.ChannelSetPosition(channel, Bass.ChannelSeconds2Bytes(channel, lp15))
+    End Sub
+    Public Shared Sub Loop16(handle As Integer, channel As Integer, data As Integer, user As IntPtr)
+        Bass.ChannelSetPosition(channel, Bass.ChannelSeconds2Bytes(channel, lp16))
+    End Sub
+    Public Shared Sub Loop17(handle As Integer, channel As Integer, data As Integer, user As IntPtr)
+        Bass.ChannelSetPosition(channel, Bass.ChannelSeconds2Bytes(channel, lp17))
+    End Sub
+    Public Shared Sub Loop18(handle As Integer, channel As Integer, data As Integer, user As IntPtr)
+        Bass.ChannelSetPosition(channel, Bass.ChannelSeconds2Bytes(channel, lp18))
+    End Sub
+    Public Shared Sub Loop19(handle As Integer, channel As Integer, data As Integer, user As IntPtr)
+        Bass.ChannelSetPosition(channel, Bass.ChannelSeconds2Bytes(channel, lp19))
+    End Sub
+    Public Shared Sub Loop20(handle As Integer, channel As Integer, data As Integer, user As IntPtr)
+        Bass.ChannelSetPosition(channel, Bass.ChannelSeconds2Bytes(channel, lp20))
+    End Sub
+    Public Shared Sub Loop21(handle As Integer, channel As Integer, data As Integer, user As IntPtr)
+        Bass.ChannelSetPosition(channel, Bass.ChannelSeconds2Bytes(channel, lp21))
+    End Sub
+    Public Shared Sub Loop22(handle As Integer, channel As Integer, data As Integer, user As IntPtr)
+        Bass.ChannelSetPosition(channel, Bass.ChannelSeconds2Bytes(channel, lp22))
+    End Sub
+    Public Shared Sub Loop23(handle As Integer, channel As Integer, data As Integer, user As IntPtr)
+        Bass.ChannelSetPosition(channel, Bass.ChannelSeconds2Bytes(channel, lp23))
+    End Sub
+    Public Shared Sub Loop24(handle As Integer, channel As Integer, data As Integer, user As IntPtr)
+        Bass.ChannelSetPosition(channel, Bass.ChannelSeconds2Bytes(channel, lp24))
+    End Sub
 End Class
 
 Public Class Texts
@@ -358,6 +471,8 @@ Public Class Texts
     Public Shared dialog0602b As StreamReader
     Public Shared dialog0701a As StreamReader
     Public Shared dialog0701b As StreamReader
+    Public Shared dialog0702a As StreamReader
+    Public Shared dialog0702b As StreamReader
     Public Shared Sub Load()
         dialog0101a = New StreamReader(New MemoryStream(MyResource.dialog0101a))
         dialog0101b = New StreamReader(New MemoryStream(MyResource.dialog0101b))
@@ -381,5 +496,7 @@ Public Class Texts
         dialog0602b = New StreamReader(New MemoryStream(MyResource.dialog0602b))
         dialog0701a = New StreamReader(New MemoryStream(MyResource.dialog0701a))
         dialog0701b = New StreamReader(New MemoryStream(MyResource.dialog0701b))
+        dialog0702a = New StreamReader(New MemoryStream(MyResource.dialog0702a))
+        dialog0702b = New StreamReader(New MemoryStream(MyResource.dialog0702b))
     End Sub
 End Class

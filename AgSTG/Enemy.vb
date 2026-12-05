@@ -465,7 +465,7 @@ Public Class Enemy
         Public Overrides Sub Render()
             If Ticks = 0 Then
                 Init()
-                STG.BackLayer_BlackHole.Radius = 1
+                STG.BackLayer_BlackHole.Radius = 0.5
             End If
             If CurrentSpell > -1 Then
                 If SpellCards(CurrentSpell).IsEnabled Then
@@ -664,7 +664,7 @@ Public Class Enemy
         ''' <param name="X">X坐标</param>
         ''' <param name="Y">Y坐标</param>
         Public Sub New(BossID As Byte, X As Double, Y As Double, Master As Boss)
-            MyBase.New(EnemyType.Boss, BossID, X, Y, 99999, "", 99999)
+            MyBase.New(EnemyType.Boss僚机, BossID, X, Y, 99999, "", 99999)
             IsEnabled = False
             Opacity = 1
             SetSize(128, 128, 24)
