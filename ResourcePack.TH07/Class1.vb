@@ -70,6 +70,8 @@ Public Class Textures
     Public Shared circle_red As ImageBrush
     Public Shared circle_cyan As ImageBrush
     Public Shared circle_magenta As ImageBrush
+
+    Public Shared cusbullet(4, 3) As ImageBrush
     Public Shared Sub Load()
 
         game_background = New ImageBrush(B2I(MyResource.game_background))
@@ -231,6 +233,11 @@ Public Class Textures
         circle_red = New ImageBrush(B2I(MyResource.circle_red))
         circle_cyan = New ImageBrush(B2I(MyResource.circle_cyan))
         circle_magenta = New ImageBrush(B2I(MyResource.circle_magenta))
+        For i = 0 To 4
+            For j = 0 To 3
+                cusbullet(i, j) = New ImageBrush(B2I(MyResource.ResourceManager.GetObject("cusbullet0" + CStr(i) + "0" + CStr(j))))
+            Next
+        Next
     End Sub
     Public Shared Function B2I(byteArray As Byte()) As BitmapImage
         Using stream As Stream = New MemoryStream(byteArray)

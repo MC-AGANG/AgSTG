@@ -56,10 +56,10 @@ Public Class StageEx
 
     Private Sub EnemySpawnEx()
         Select Case Ticks
-            Case 120
-                STG.Add(New Item("8", 192, 224))
-                Ticks = 11200
-                BG.Ticks = 11200
+            'Case 120
+            '    STG.Add(New Item("8", 192, 224))
+            '    Ticks = 11200
+            '    BG.Ticks = 11200
             Case 400
                 For i = 0 To 3
                     STG.Add(New Enemy(EnemyType.小妖精, 0, i * 16, 192 - i * 16, 5, "0000", 400, 2, 90) With {.Act = AddressOf .EXW1})
@@ -297,13 +297,13 @@ Public Class B15S0
         MyBase.New(owner)
         Type = SpellType.Life
         UsualHP = 3200
-        UsualTime = 2400
-        SpellHP = 3200
-        SpellTime = 2400
+        UsualTime = 3000
+        SpellHP = 3600
+        SpellTime = 3000
         Score = 8000000
         HaveUsual = True
         Items = "000000000011111111114"
-        SpellName = "妖妖梦"
+        SpellName = "败家「败我家 -挥霍-」"
         Illustration = Textures.illustrations(7)(12)
     End Sub
     Public Overrides Sub Render()
@@ -311,10 +311,26 @@ Public Class B15S0
         If Not AtSpell Then
             If Ticks > 60 Then
                 With Owner.Wings(0)
-
+                    If Ticks Mod 90 = 0 Then
+                        For i = -75 To 75 Step 25
+                            STG.Add(New Bullet(BulletType.大玉, 0, .X, .Y, 1.5, i) With {.Act = AddressOf .CusTexture1})
+                        Next
+                    End If
+                    If Ticks Mod 100 = 0 Then
+                        .DefaultMove(30)
+                    End If
                 End With
                 With Owner
-
+                    If Ticks Mod 25 = 0 Then
+                        Dim px As Double = Rnd() * 160 - 80
+                        Dim py As Double = Rnd() * 80 - 40
+                        For i = -30 To 30 Step 30
+                            STG.Add(New Bullet(BulletType.星弹, 0, .X + px, .Y + py, 2, i) With {.Act = AddressOf .CusTexture5})
+                        Next
+                    End If
+                    If Ticks Mod 100 = 50 Then
+                        .DefaultMove(30)
+                    End If
                 End With
             End If
         Else
@@ -329,8 +345,34 @@ Public Class B15S0
                 ResourcePack.Sounds.CurrentMusic = Sounds.mu16
                 StageEx.BG.CV_Spell.Visibility = Visibility.Visible
                 StageEx.BG.RC_SpellBack.Fill = Textures.st07s(0)
-            ElseIf Ticks > 30 Then
-
+            ElseIf Ticks >= 30 Then
+                Dim t As Integer = (Ticks - 30) Mod 1200
+                With Owner.Wings(0)
+                    If t = 30 Then
+                        For i = 0 To 30 Step 15
+                            STG.Add(New Bullet.Laser(BulletColor.天蓝, .X, .Y, 90 + i, 16, 400, 450) With {.Act = AddressOf .B15S0B1})
+                        Next
+                    ElseIf t >= 660 AndAlso t <= 1180 Then
+                        If t Mod 15 = 0 Then
+                            For i = -30 To 30 Step 15
+                                STG.Add(New Bullet(BulletType.鳞弹, BulletColor.蓝, .X, .Y, 1.5, i + Rnd() * 10 - 5 + (t - 840) / 4) With {.Act = AddressOf .B15S0B2})
+                            Next
+                        End If
+                    End If
+                End With
+                With Owner
+                    If t = 630 Then
+                        For i = 0 To 30 Step 15
+                            STG.Add(New Bullet.Laser(BulletColor.品红, .X, .Y, 270 - i, 16, 400, 450) With {.Act = AddressOf .B15S0B1})
+                        Next
+                    ElseIf t >= 60 AndAlso t <= 580 Then
+                        If t Mod 15 = 0 Then
+                            For i = -30 To 30 Step 15
+                                STG.Add(New Bullet(BulletType.鳞弹, 0, .X, .Y, 1.5, i + Rnd() * 10 - 5 - (t - 240) / 4) With {.Act = AddressOf .B15S0B2})
+                            Next
+                        End If
+                    End If
+                End With
             End If
         End If
     End Sub
@@ -340,6 +382,8 @@ Public Class B15S0
             ResourcePack.Sounds.PlayMusic(Sounds.mu15)
             Bass.ChannelSetPosition(Sounds.mu15, Bass.ChannelGetPosition(Sounds.mu16))
             StageEx.BG.CV_Spell.Visibility = Visibility.Hidden
+            Owner.Wings(0).MoveTo(128, 128, 30)
+            Owner.MoveTo(256, 128, 30)
         End If
         Return MyBase.Break()
     End Function
@@ -350,32 +394,57 @@ Public Class B15S1
         MyBase.New(owner)
         Type = SpellType.Life
         UsualHP = 3200
-        UsualTime = 2400
-        SpellHP = 3200
-        SpellTime = 2400
+        UsualTime = 3000
+        SpellHP = 3600
+        SpellTime = 3000
         Score = 8000000
         HaveUsual = True
         Items = "000000000011111111114"
-        SpellName = "永夜抄"
+        SpellName = "泡沫「点石成金之梦」"
         Illustration = Textures.illustrations(7)(12)
     End Sub
     Public Overrides Sub Render()
         MyBase.Render()
         If Not AtSpell Then
-            If Ticks > 60 Then
-                With Owner.Wings(0)
-
-                End With
+            If Ticks >= 60 Then
                 With Owner
-
+                    Dim t = (Ticks - 60) Mod 240
+                    If t <= 120 Then
+                        If t Mod 15 = 0 Then
+                            For i = 0 To 2
+                                Dim px As Double = .X + Sin(t / 60 + PI * 2 / 3 * i) * t * 3
+                                Dim py As Double = .Y + Cos(t / 60 + PI * 2 / 3 * i) * t * 3
+                                If STG.Player.GetDistance(px, py) > 64 Then
+                                    STG.Add(New Bullet(BulletType.大玉, 0, px, py, 0, Rnd() * 360, 0) With {.Act = AddressOf .B15S1B1})
+                                End If
+                                px = .X + Sin(-t / 60 + PI * 2 / 3 * i - 0.1) * t * 2
+                                py = .Y + Cos(t / 60 + PI * 2 / 3 * i - 0.1) * t * 2
+                                If STG.Player.GetDistance(px, py) > 64 Then
+                                    STG.Add(New Bullet(BulletType.大玉, 0, px, py, 0, Rnd() * 360, 0) With {.Act = AddressOf .B15S1B1})
+                                End If
+                            Next
+                        End If
+                    ElseIf t = 150 Then
+                        .DefaultMove(30)
+                    End If
+                End With
+                With Owner.Wings(0)
+                    If Ticks Mod 80 = 0 Then
+                        For i = 0 To 350 Step 10
+                            STG.Add(New Bullet(BulletType.黑心弹, BulletColor.深蓝, .X, .Y, 1, i))
+                        Next
+                    End If
+                    If Ticks Mod 100 = 0 Then
+                        .DefaultMove(30)
+                    End If
                 End With
             End If
         Else
             If Ticks = 0 Then
                 Owner.IsEnabled = True
                 Owner.Wings(0).IsEnabled = True
-                Owner.MoveTo(160, 128, 30)
-                Owner.Wings(0).MoveTo(224, 128, 30)
+                Owner.MoveTo(192, 432, 30)
+                Owner.Wings(0).MoveTo(192, 128, 30)
                 ResourcePack.Sounds.StopSound(ResourcePack.Sounds.CurrentMusic)
                 ResourcePack.Sounds.PlayMusic(Sounds.mu17)
                 Bass.ChannelSetPosition(Sounds.mu17, Bass.ChannelGetPosition(Sounds.mu15))
@@ -383,7 +452,26 @@ Public Class B15S1
                 StageEx.BG.CV_Spell.Visibility = Visibility.Visible
                 StageEx.BG.RC_SpellBack.Fill = Textures.st07s(1)
             ElseIf Ticks > 30 Then
-
+                With Owner.Wings(0)
+                    If Ticks Mod 12 = 0 Then
+                        For i = 0 To 288 Step 72
+                            STG.Add(New Bullet(BulletType.椭弹, 3, .X, .Y, 2.5, Ticks + i, 0) With {.Tag = "1"})
+                        Next
+                    End If
+                End With
+                With Owner
+                    For Each b In STG.SearchBullet("1")
+                        If .GetDistance(b) <= 64 Then
+                            b.Background = Textures.cusbullet(4, 2)
+                            b.Direction = Rnd() * 360
+                            b.Speed = 0.5
+                            b.Tag = ""
+                        End If
+                    Next
+                    If Ticks Mod 120 = 0 Then
+                        .MoveTo(Rnd() * 384, 432, 100)
+                    End If
+                End With
             End If
         End If
     End Sub
@@ -393,6 +481,8 @@ Public Class B15S1
             ResourcePack.Sounds.PlayMusic(Sounds.mu15)
             Bass.ChannelSetPosition(Sounds.mu15, Bass.ChannelGetPosition(Sounds.mu17))
             StageEx.BG.CV_Spell.Visibility = Visibility.Hidden
+            Owner.MoveTo(192, -128, 30)
+            Owner.Wings(0).MoveTo(192, 128, 30)
         End If
         Return MyBase.Break()
     End Function
@@ -403,13 +493,13 @@ Public Class B15S2
         MyBase.New(owner)
         Type = SpellType.Life
         UsualHP = 3200
-        UsualTime = 2400
-        SpellHP = 3200
-        SpellTime = 2400
+        UsualTime = 3000
+        SpellHP = 3600
+        SpellTime = 3000
         Score = 8000000
         HaveUsual = True
         Items = "000000000011111111114"
-        SpellName = "花映冢"
+        SpellName = "裁决「深陷泥潭」"
         Illustration = Textures.illustrations(7)(12)
     End Sub
     Public Overrides Sub Render()
@@ -417,18 +507,22 @@ Public Class B15S2
         If Not AtSpell Then
             If Ticks > 60 Then
                 With Owner.Wings(0)
-
-                End With
-                With Owner
-
+                    If Ticks Mod 20 = 0 Then
+                        Dim s As Double = 1 + Rnd()
+                        For i = 0 To 350 Step 10
+                            STG.Add(New Bullet(BulletType.滴弹, BulletColor.天蓝, .X, .Y, s, i))
+                        Next
+                    End If
+                    If Ticks Mod 100 = 0 Then
+                        .DefaultMove(30)
+                    End If
                 End With
             End If
         Else
             If Ticks = 0 Then
                 Owner.IsEnabled = True
                 Owner.Wings(0).IsEnabled = True
-                Owner.MoveTo(160, 128, 30)
-                Owner.Wings(0).MoveTo(224, 128, 30)
+                Owner.Wings(0).MoveTo(192, 128, 30)
                 ResourcePack.Sounds.StopSound(ResourcePack.Sounds.CurrentMusic)
                 ResourcePack.Sounds.PlayMusic(Sounds.mu18)
                 Bass.ChannelSetPosition(Sounds.mu18, Bass.ChannelGetPosition(Sounds.mu15))
@@ -436,7 +530,18 @@ Public Class B15S2
                 StageEx.BG.CV_Spell.Visibility = Visibility.Visible
                 StageEx.BG.RC_SpellBack.Fill = Textures.st07s(2)
             ElseIf Ticks > 30 Then
-
+                If Ticks Mod 300 = 60 Then
+                    With Owner.Wings(0)
+                        STG.Add(New Bullet.Laser(BulletColor.蓝, .X, .Y, 32, 400, 120))
+                        STG.Add(New Bullet(BulletType.菌弹, BulletColor.蓝, .X, .Y, 4) With {.Act = AddressOf .B15S2B1, .Tag = "1"})
+                        For i = 0 To 30 Step 15
+                            STG.Add(New Bullet.Laser(BulletColor.蓝, .X, .Y, 80 - i, 24, 400, 120))
+                            STG.Add(New Bullet.Laser(BulletColor.蓝, .X, .Y, 280 + i, 24, 400, 120))
+                        Next
+                    End With
+                ElseIf Ticks Mod 300 = 240 Then
+                    Owner.Wings(0).DefaultMove(30)
+                End If
             End If
         End If
     End Sub
@@ -446,6 +551,8 @@ Public Class B15S2
             ResourcePack.Sounds.PlayMusic(Sounds.mu15)
             Bass.ChannelSetPosition(Sounds.mu15, Bass.ChannelGetPosition(Sounds.mu18))
             StageEx.BG.CV_Spell.Visibility = Visibility.Hidden
+            Owner.MoveTo(192, 128, 30)
+            Owner.Wings(0).MoveTo(192, -128, 30)
         End If
         Return MyBase.Break()
     End Function
@@ -456,32 +563,37 @@ Public Class B15S3
         MyBase.New(owner)
         Type = SpellType.Life
         UsualHP = 3200
-        UsualTime = 2400
-        SpellHP = 3200
-        SpellTime = 2400
+        UsualTime = 3000
+        SpellHP = 3600
+        SpellTime = 3000
         Score = 8000000
         HaveUsual = True
         Items = "000000000011111111114"
-        SpellName = "风神录"
+        SpellName = "幻觉「天降横财」"
         Illustration = Textures.illustrations(7)(12)
     End Sub
     Public Overrides Sub Render()
         MyBase.Render()
         If Not AtSpell Then
             If Ticks > 60 Then
-                With Owner.Wings(0)
-
-                End With
                 With Owner
-
+                    If Ticks Mod 40 = 0 Then
+                        Dim r As Double = Rnd() * 10
+                        For i = 0 To 350 Step 10
+                            STG.Add(New Bullet(BulletType.滴弹, BulletColor.橙, .X - 64, .Y, 2, i + 10, 0))
+                        Next
+                    ElseIf Ticks Mod 40 = 20 Then
+                        Dim r As Double = Rnd() * 10
+                        For i = 0 To 350 Step 10
+                            STG.Add(New Bullet(BulletType.滴弹, BulletColor.黄, .X + 64, .Y, 2, i + 10, 0))
+                        Next
+                    End If
                 End With
             End If
         Else
             If Ticks = 0 Then
                 Owner.IsEnabled = True
                 Owner.Wings(0).IsEnabled = True
-                Owner.MoveTo(160, 128, 30)
-                Owner.Wings(0).MoveTo(224, 128, 30)
                 ResourcePack.Sounds.StopSound(ResourcePack.Sounds.CurrentMusic)
                 ResourcePack.Sounds.PlayMusic(Sounds.mu19)
                 Bass.ChannelSetPosition(Sounds.mu19, Bass.ChannelGetPosition(Sounds.mu15))
@@ -489,7 +601,12 @@ Public Class B15S3
                 StageEx.BG.CV_Spell.Visibility = Visibility.Visible
                 StageEx.BG.RC_SpellBack.Fill = Textures.st07s(3)
             ElseIf Ticks > 30 Then
-
+                If Ticks Mod 5 = 0 Then
+                    STG.Add(New Bullet(BulletType.滴弹, BulletColor.天蓝, 64 + Rnd() * 16 - 8, 0, 6, 180, 0) With {.Tag = CStr(Ticks), .Act = AddressOf .B15S3B1})
+                    STG.Add(New Bullet(BulletType.滴弹, BulletColor.天蓝, 320 + Rnd() * 16 - 8, 0, 6, 180, 0) With {.Tag = CStr(-Ticks), .Act = AddressOf .B15S3B1})
+                    STG.Add(New Bullet(BulletType.滴弹, BulletColor.天蓝, 150 + Rnd() * 16 - 8, 0, 6, 180, 0) With {.Tag = "x1", .Act = AddressOf .B15S3B1})
+                    STG.Add(New Bullet(BulletType.滴弹, BulletColor.天蓝, 235 + Rnd() * 16 - 8, 0, 6, 180, 0) With {.Tag = "x2", .Act = AddressOf .B15S3B1})
+                End If
             End If
         End If
     End Sub
@@ -509,42 +626,97 @@ Public Class B15S4
         MyBase.New(owner)
         Type = SpellType.Life
         UsualHP = 3200
-        UsualTime = 2400
-        SpellHP = 3200
-        SpellTime = 2400
+        UsualTime = 3000
+        SpellHP = 3600
+        SpellTime = 3000
         Score = 8000000
         HaveUsual = True
         Items = "000000000011111111114"
-        SpellName = "星莲船"
+        SpellName = "风口「一飞冲天」"
         Illustration = Textures.illustrations(7)(12)
     End Sub
     Public Overrides Sub Render()
         MyBase.Render()
         If Not AtSpell Then
             If Ticks > 60 Then
-                With Owner.Wings(0)
-
-                End With
-                With Owner
-
-                End With
+                Dim t As Integer = Ticks Mod 300
+                If t > 60 AndAlso t Mod 5 = 0 Then
+                    With Owner
+                        For i = 0 To 1
+                            STG.Add(New Bullet(BulletType.滴弹, BulletColor.品红, .X, .Y, 1.5 + i / 10, t * 2, 0))
+                            STG.Add(New Bullet(BulletType.滴弹, BulletColor.品红, .X, .Y, 1.5 + i / 10, -t * 2, 0))
+                            STG.Add(New Bullet(BulletType.炎弹, 1, .X, .Y, 2.5 + i / 10, t * 2, 0))
+                            STG.Add(New Bullet(BulletType.炎弹, 1, .X, .Y, 2.5 + i / 10, -t * 2, 0))
+                        Next
+                    End With
+                ElseIf t = 30 Then
+                    Owner.DefaultMove(30)
+                End If
             End If
         Else
-            If Ticks = 0 Then
-                Owner.IsEnabled = True
-                Owner.Wings(0).IsEnabled = True
-                Owner.MoveTo(160, 128, 30)
-                Owner.Wings(0).MoveTo(224, 128, 30)
-                ResourcePack.Sounds.StopSound(ResourcePack.Sounds.CurrentMusic)
-                ResourcePack.Sounds.PlayMusic(Sounds.mu20)
-                Bass.ChannelSetPosition(Sounds.mu20, Bass.ChannelGetPosition(Sounds.mu15))
-                ResourcePack.Sounds.CurrentMusic = Sounds.mu20
-                StageEx.BG.CV_Spell.Visibility = Visibility.Visible
-                StageEx.BG.RC_SpellBack.Fill = Textures.st07s(4)
-            ElseIf Ticks > 30 Then
+            With Owner
+                If Ticks = 0 Then
+                    .IsEnabled = True
+                    .Wings(0).IsEnabled = True
+                    .MoveTo(192, 224, 30)
+                    ResourcePack.Sounds.StopSound(ResourcePack.Sounds.CurrentMusic)
+                    ResourcePack.Sounds.PlayMusic(Sounds.mu20)
+                    Bass.ChannelSetPosition(Sounds.mu20, Bass.ChannelGetPosition(Sounds.mu15))
+                    ResourcePack.Sounds.CurrentMusic = Sounds.mu20
+                    StageEx.BG.CV_Spell.Visibility = Visibility.Visible
+                    StageEx.BG.RC_SpellBack.Fill = Textures.st07s(4)
+                    .Defence = 0.95
+                ElseIf Ticks = 30 Then
+                    With Owner
+                        STG.Add(New Bullet.Laser(BulletColor.红, .X - 128, .Y + 64, 180, 32, 500, 120) With {.Act = AddressOf .B15S4B1})
+                        STG.Add(New Bullet.Laser(BulletColor.红, .X + 128, .Y + 64, 180, 32, 500, 120) With {.Act = AddressOf .B15S4B1})
+                        STG.Add(New Bullet.Laser(BulletColor.红, .X - 96, .Y - 64, 180, 32, 500, 120) With {.Act = AddressOf .B15S4B1})
+                        STG.Add(New Bullet.Laser(BulletColor.红, .X + 96, .Y - 64, 180, 32, 500, 120) With {.Act = AddressOf .B15S4B1})
+                    End With
+                ElseIf Ticks = 90 Then
+                    .MoveTo(192, 100, 30)
+                ElseIf Ticks = 250 Then
+                    .Defence = 0
+                ElseIf Ticks = 500 Then
+                    With Owner
+                        STG.Add(New Bullet.Laser(BulletColor.红, .X - 128, .Y + 64, 180, 32, 500, 120) With {.Breakable = False, .Tag = "1", .Act = AddressOf .B15S4B2})
+                        STG.Add(New Bullet.Laser(BulletColor.红, .X + 128, .Y + 64, 180, 32, 500, 120) With {.Breakable = False, .Act = AddressOf .B15S4B2})
+                        STG.Add(New Bullet.Laser(BulletColor.红, .X - 96, .Y - 64, 180, 32, 500, 120) With {.Breakable = False, .Act = AddressOf .B15S4B2})
+                        STG.Add(New Bullet.Laser(BulletColor.红, .X + 96, .Y - 64, 180, 32, 500, 120) With {.Breakable = False, .Tag = "1", .Act = AddressOf .B15S4B2})
+                    End With
+                End If
+                If Ticks >= 120 AndAlso Ticks < 240 Then
+                    If Ticks Mod 5 = 0 Then
+                        Preset1(.X - 128, .Y + 64, Ticks - 120)
+                        Preset1(.X + 128, .Y + 64, Ticks - 120)
+                        Preset1(.X - 96, .Y - 64, Ticks - 120)
+                        Preset1(.X + 96, .Y - 64, Ticks - 120)
+                    End If
+                ElseIf Ticks >= 240 Then
+                    If Ticks Mod 5 = 0 Then
+                        Preset2(.X - 128, .Y + 64, 180 + 7.5 * Sin((Ticks - 240) / 30))
+                        Preset2(.X + 128, .Y + 64, 180 - 7.5 * Sin((Ticks - 240) / 30))
+                        Preset2(.X - 96, .Y - 64, 180 - 7.5 * Sin((Ticks - 240) / 30))
+                        Preset2(.X + 96, .Y - 64, 180 + 7.5 * Sin((Ticks - 240) / 30))
+                    End If
+                    If Ticks Mod 50 = 0 AndAlso Ticks > 360 Then
+                        For i = -45 To 45 Step 45
+                            STG.Add(New Bullet(BulletType.大玉, 0, .X, .Y, 2, i) With {.Act = AddressOf .CusTexture2})
+                        Next
+                    End If
+                End If
+            End With
 
-            End If
         End If
+    End Sub
+    Private Sub Preset1(x As Double, y As Double, Direction As Double)
+        STG.Add(New Bullet(BulletType.鳞弹, BulletColor.蓝, x, y, 4, Direction, 0))
+        STG.Add(New Bullet(BulletType.鳞弹, BulletColor.蓝, x, y, 4, -Direction, 0))
+    End Sub
+    Private Sub Preset2(x As Double, y As Double, Direction As Double)
+        STG.Add(New Bullet(BulletType.鳞弹, BulletColor.蓝, x, y, 4, Direction, 0))
+        STG.Add(New Bullet(BulletType.鳞弹, BulletColor.蓝, x, y, 4, Direction + 60, 0))
+        STG.Add(New Bullet(BulletType.鳞弹, BulletColor.蓝, x, y, 4, Direction - 60, 0))
     End Sub
     Public Overrides Function Break() As Boolean
         If AtSpell Then
@@ -552,6 +724,13 @@ Public Class B15S4
             ResourcePack.Sounds.PlayMusic(Sounds.mu15)
             Bass.ChannelSetPosition(Sounds.mu15, Bass.ChannelGetPosition(Sounds.mu20))
             StageEx.BG.CV_Spell.Visibility = Visibility.Hidden
+            Owner.Wings(0).MoveTo(128, 128, 30)
+            Owner.MoveTo(256, 128, 30)
+            For Each b In STG.SearchBullet
+                If Not b.Breakable Then
+                    b.Break(True, True)
+                End If
+            Next
         End If
         Return MyBase.Break()
     End Function
@@ -562,40 +741,72 @@ Public Class B15S5
         MyBase.New(owner)
         Type = SpellType.Life
         UsualHP = 3200
-        UsualTime = 2400
-        SpellHP = 3200
-        SpellTime = 2400
+        UsualTime = 3000
+        SpellHP = 3600
+        SpellTime = 3000
         Score = 8000000
         HaveUsual = True
         Items = "000000000011111111114"
-        SpellName = "神灵庙"
+        SpellName = "异器「聚宝盆」"
         Illustration = Textures.illustrations(7)(12)
     End Sub
     Public Overrides Sub Render()
         MyBase.Render()
         If Not AtSpell Then
             If Ticks > 60 Then
-                With Owner.Wings(0)
-
-                End With
-                With Owner
-
-                End With
+                If Ticks Mod 300 = 90 Then
+                    With Owner.Wings(0)
+                        Dim r As Double = Rnd() * 10
+                        For i = 0 To 350 Step 10
+                            STG.Add(New Bullet(BulletType.箭头, 6, .X, .Y, 2, i + r, 0) With {.Act = AddressOf .B15S5B1})
+                        Next
+                    End With
+                ElseIf Ticks Mod 300 = 120 Then
+                    With Owner
+                        Dim r As Double = Rnd() * 10
+                        For i = 0 To 350 Step 10
+                            STG.Add(New Bullet(BulletType.箭头, 6, .X, .Y, 2, i + r, 0) With {.Act = AddressOf .B15S5B1})
+                        Next
+                    End With
+                ElseIf Ticks Mod 300 = 200 Then
+                    Owner.Wings(0).DefaultMove(60)
+                    Owner.DefaultMove(60)
+                End If
             End If
         Else
             If Ticks = 0 Then
                 Owner.IsEnabled = True
                 Owner.Wings(0).IsEnabled = True
-                Owner.MoveTo(160, 128, 30)
-                Owner.Wings(0).MoveTo(224, 128, 30)
+                Owner.MoveTo(192, 448, 30)
+                Owner.Wings(0).MoveTo(32, 64, 30)
                 ResourcePack.Sounds.StopSound(ResourcePack.Sounds.CurrentMusic)
                 ResourcePack.Sounds.PlayMusic(Sounds.mu21)
                 Bass.ChannelSetPosition(Sounds.mu21, Bass.ChannelGetPosition(Sounds.mu15))
                 ResourcePack.Sounds.CurrentMusic = Sounds.mu21
                 StageEx.BG.CV_Spell.Visibility = Visibility.Visible
                 StageEx.BG.RC_SpellBack.Fill = Textures.st07s(5)
-            ElseIf Ticks > 30 Then
-
+            ElseIf Ticks >= 60 Then
+                With Owner.Wings(0)
+                    If Ticks Mod 6 = 0 Then
+                        STG.Add(New Bullet(BulletType.光玉, 6, .X + Rnd() * 128 - 64, 16, 2, 180, 0) With {.Tag = "1"})
+                    End If
+                    If Ticks Mod 320 = 60 Then
+                        .MoveTo(352, 64, 160)
+                    ElseIf Ticks Mod 320 = 220 Then
+                        .MoveTo(32, 64, 160)
+                    End If
+                End With
+                With Owner
+                    If Ticks Mod 100 = 0 Then
+                        .MoveTo(64 + Rnd() * 256, 448, 100)
+                    End If
+                    For Each b In STG.SearchBullet("1")
+                        If .GetDistance(b) <= 64 AndAlso b.IsEnabled Then
+                            STG.Add(New Bullet(BulletType.中玉, 0, b.X, b.Y, 0) With {.Act = AddressOf .B15S5B2})
+                            b.Break(False)
+                        End If
+                    Next
+                End With
             End If
         End If
     End Sub
@@ -605,6 +816,8 @@ Public Class B15S5
             ResourcePack.Sounds.PlayMusic(Sounds.mu15)
             Bass.ChannelSetPosition(Sounds.mu15, Bass.ChannelGetPosition(Sounds.mu21))
             StageEx.BG.CV_Spell.Visibility = Visibility.Hidden
+            Owner.Wings(0).MoveTo(128, 128, 30)
+            Owner.MoveTo(256, 128, 30)
         End If
         Return MyBase.Break()
     End Function
@@ -615,32 +828,48 @@ Public Class B15S6
         MyBase.New(owner)
         Type = SpellType.Life
         UsualHP = 3200
-        UsualTime = 2400
-        SpellHP = 3200
-        SpellTime = 2400
+        UsualTime = 3000
+        SpellHP = 3600
+        SpellTime = 3000
         Score = 8000000
         HaveUsual = True
         Items = "000000000011111111114"
-        SpellName = "绀珠传"
+        SpellName = "错觉「触底反弹」"
         Illustration = Textures.illustrations(7)(12)
     End Sub
     Public Overrides Sub Render()
         MyBase.Render()
         If Not AtSpell Then
-            If Ticks > 60 Then
-                With Owner.Wings(0)
-
-                End With
-                With Owner
-
-                End With
+            If Ticks >= 60 Then
+                Dim t = (Ticks - 60) Mod 400
+                Dim w As Integer = Ticks \ 400
+                If w > 5 Then
+                    w = 5
+                End If
+                If t >= 0 AndAlso t <= 36 + w * 12 Then
+                    With Owner
+                        If t Mod 12 = 0 Then
+                            For i = 0 To 352 Step 8
+                                STG.Add(New Bullet(BulletType.小玉, BulletColor.黄, .X, .Y, 1.5, i + t / 3, 0))
+                            Next
+                        End If
+                    End With
+                ElseIf t >= 204 AndAlso t <= 240 + w * 12 Then
+                    With Owner.Wings(0)
+                        If t Mod 12 = 0 Then
+                            For i = 0 To 352 Step 8
+                                STG.Add(New Bullet(BulletType.小玉, BulletColor.天蓝, .X, .Y, 1.5, i + t / 3, 0))
+                            Next
+                        End If
+                    End With
+                End If
             End If
         Else
             If Ticks = 0 Then
                 Owner.IsEnabled = True
                 Owner.Wings(0).IsEnabled = True
-                Owner.MoveTo(160, 128, 30)
-                Owner.Wings(0).MoveTo(224, 128, 30)
+                Owner.Wings(0).MoveTo(128, 128, 30)
+                Owner.MoveTo(256, 128, 30)
                 ResourcePack.Sounds.StopSound(ResourcePack.Sounds.CurrentMusic)
                 ResourcePack.Sounds.PlayMusic(Sounds.mu22)
                 Bass.ChannelSetPosition(Sounds.mu22, Bass.ChannelGetPosition(Sounds.mu15))
@@ -648,7 +877,23 @@ Public Class B15S6
                 StageEx.BG.CV_Spell.Visibility = Visibility.Visible
                 StageEx.BG.RC_SpellBack.Fill = Textures.st07s(6)
             ElseIf Ticks > 30 Then
-
+                If Ticks Mod 10 = 0 Then
+                    STG.Add(New Bullet(BulletType.椭弹, 5, ((Ticks * 2) Mod 384) + Rnd() * 32 - 16, 0, 2, 180, 0) With {.Act = AddressOf .B15S6B1})
+                    STG.Add(New Bullet(BulletType.椭弹, 5, 384 - (((Ticks * 2) Mod 384) + Rnd() * 32 - 16), 0, 2, 180, 0) With {.Act = AddressOf .B15S6B1})
+                End If
+                If Ticks Mod 180 = 0 Then
+                    With Owner
+                        For i = 0 To 350 Step 20
+                            STG.Add(New Bullet(BulletType.小星弹, BulletColor.红, .X, .Y, 1.5, i))
+                        Next
+                    End With
+                ElseIf Ticks Mod 180 = 90 Then
+                    With Owner.Wings(0)
+                        For i = 0 To 350 Step 20
+                            STG.Add(New Bullet(BulletType.小星弹, BulletColor.绿, .X, .Y, 1.5, i))
+                        Next
+                    End With
+                End If
             End If
         End If
     End Sub
@@ -658,6 +903,8 @@ Public Class B15S6
             ResourcePack.Sounds.PlayMusic(Sounds.mu15)
             Bass.ChannelSetPosition(Sounds.mu15, Bass.ChannelGetPosition(Sounds.mu22))
             StageEx.BG.CV_Spell.Visibility = Visibility.Hidden
+            Owner.Wings(0).MoveTo(256, 128, 30)
+            Owner.MoveTo(128, 128, 30)
         End If
         Return MyBase.Break()
     End Function
@@ -668,32 +915,56 @@ Public Class B15S7
         MyBase.New(owner)
         Type = SpellType.Life
         UsualHP = 3200
-        UsualTime = 2400
-        SpellHP = 3200
-        SpellTime = 2400
+        UsualTime = 3000
+        SpellHP = 3600
+        SpellTime = 3000
         Score = 8000000
         HaveUsual = True
         Items = "000000000011111111114"
-        SpellName = "旧作"
+        SpellName = "膨胀「金圆券」"
         Illustration = Textures.illustrations(7)(12)
     End Sub
     Public Overrides Sub Render()
         MyBase.Render()
         If Not AtSpell Then
-            If Ticks > 60 Then
-                With Owner.Wings(0)
-
-                End With
-                With Owner
-
-                End With
+            If Ticks >= 60 Then
+                Dim t As Integer = (Ticks - 60) Mod 300
+                If t >= 30 AndAlso t < 75 AndAlso t Mod 4 = 0 Then
+                    With Owner
+                        For i = 0 To 315 Step 45
+                            STG.Add(New Bullet(BulletType.苦无, BulletColor.橙, .X, .Y, 2.5, i + t, 0))
+                            STG.Add(New Bullet(BulletType.苦无, BulletColor.黄, .X, .Y, 2.25, i + t, 0))
+                        Next
+                    End With
+                ElseIf t >= 75 AndAlso t < 120 AndAlso t Mod 4 = 0 Then
+                    With Owner
+                        For i = 0 To 315 Step 45
+                            STG.Add(New Bullet(BulletType.苦无, BulletColor.橙, .X, .Y, 2.5, i - t + 100, 0))
+                            STG.Add(New Bullet(BulletType.苦无, BulletColor.黄, .X, .Y, 2.25, i - t + 100, 0))
+                        Next
+                    End With
+                ElseIf t >= 180 AndAlso t < 225 AndAlso t Mod 4 = 0 Then
+                    With Owner.Wings(0)
+                        For i = 0 To 315 Step 45
+                            STG.Add(New Bullet(BulletType.苦无, BulletColor.蓝, .X, .Y, 2.5, i + t, 0))
+                            STG.Add(New Bullet(BulletType.苦无, BulletColor.天蓝, .X, .Y, 2.25, i + t, 0))
+                        Next
+                    End With
+                ElseIf t >= 225 AndAlso t < 270 AndAlso t Mod 4 = 0 Then
+                    With Owner.Wings(0)
+                        For i = 0 To 315 Step 45
+                            STG.Add(New Bullet(BulletType.苦无, BulletColor.蓝, .X, .Y, 2.5, i - t + 90, 0))
+                            STG.Add(New Bullet(BulletType.苦无, BulletColor.天蓝, .X, .Y, 2.25, i - t + 90, 0))
+                        Next
+                    End With
+                End If
             End If
         Else
             If Ticks = 0 Then
                 Owner.IsEnabled = True
                 Owner.Wings(0).IsEnabled = True
-                Owner.MoveTo(160, 128, 30)
-                Owner.Wings(0).MoveTo(224, 128, 30)
+                Owner.MoveTo(192, 96, 30)
+                Owner.Wings(0).MoveTo(192, 160, 30)
                 ResourcePack.Sounds.StopSound(ResourcePack.Sounds.CurrentMusic)
                 ResourcePack.Sounds.PlayMusic(Sounds.mu23)
                 Bass.ChannelSetPosition(Sounds.mu23, Bass.ChannelGetPosition(Sounds.mu15))
@@ -701,7 +972,18 @@ Public Class B15S7
                 StageEx.BG.CV_Spell.Visibility = Visibility.Visible
                 StageEx.BG.RC_SpellBack.Fill = Textures.st07s(7)
             ElseIf Ticks > 30 Then
-
+                If Ticks Mod 60 = 0 Then
+                    With Owner.Wings(0)
+                        For i = 0 To 345 Step 15
+                            STG.Add(New Bullet(BulletType.点弹, BulletColor.白, .X, .Y, 1, i))
+                        Next
+                    End With
+                End If
+                If Ticks Mod 300 = 60 Then
+                    With Owner
+                        STG.Add(New Bullet(BulletType.大玉, 0, .X, .Y, .GetDistance(STG.Player) / 90) With {.Act = AddressOf .B15S7B1})
+                    End With
+                End If
             End If
         End If
     End Sub
@@ -711,6 +993,8 @@ Public Class B15S7
             ResourcePack.Sounds.PlayMusic(Sounds.mu15)
             Bass.ChannelSetPosition(Sounds.mu15, Bass.ChannelGetPosition(Sounds.mu23))
             StageEx.BG.CV_Spell.Visibility = Visibility.Hidden
+            Owner.MoveTo(192, -129, 30)
+            Owner.Wings(0).MoveTo(192, 128, 30)
         End If
         Return MyBase.Break()
     End Function
@@ -719,44 +1003,97 @@ Public Class B15S8
     Inherits SpellCard
     Public Sub New(owner As Enemy.Boss)
         MyBase.New(owner)
-        Type = SpellType.Life
-        UsualHP = 3200
-        UsualTime = 2400
-        SpellHP = 3200
-        SpellTime = 2400
+        Type = SpellType.Time
+        SpellHP = 999999
+        SpellTime = 3000
         Score = 8000000
         HaveUsual = True
         Items = "000000000011111111114"
-        SpellName = "天空璋"
+        SpellName = "破灭「空中飞人」"
         Illustration = Textures.illustrations(7)(12)
     End Sub
     Public Overrides Sub Render()
         MyBase.Render()
-        If Not AtSpell Then
-            If Ticks > 60 Then
-                With Owner.Wings(0)
-
-                End With
-                With Owner
-
-                End With
+        If Ticks = 0 Then
+            Owner.Wings(0).IsEnabled = False
+            Owner.Wings(0).Opacity = 0.25
+            ResourcePack.Sounds.StopSound(ResourcePack.Sounds.CurrentMusic)
+            ResourcePack.Sounds.PlayMusic(Sounds.mu24)
+            Bass.ChannelSetPosition(Sounds.mu24, Bass.ChannelGetPosition(Sounds.mu15))
+            ResourcePack.Sounds.CurrentMusic = Sounds.mu24
+            StageEx.BG.CV_Spell.Visibility = Visibility.Visible
+            StageEx.BG.RC_SpellBack.Fill = Textures.st07s(8)
+        ElseIf Ticks = 59 Then
+            Owner.Wings(0).Direction = 180
+            Owner.Wings(0).Speed = 0
+        ElseIf Ticks >= 60 AndAlso Ticks < 800 Then
+            If Ticks Mod 15 = 0 Then
+                Preset1(Sin((Ticks * 2) / 180 * PI) * 45, BulletColor.品红)
             End If
-        Else
-            If Ticks = 0 Then
-                Owner.IsEnabled = True
-                Owner.Wings(0).IsEnabled = True
-                Owner.MoveTo(160, 128, 30)
-                Owner.Wings(0).MoveTo(224, 128, 30)
-                ResourcePack.Sounds.StopSound(ResourcePack.Sounds.CurrentMusic)
-                ResourcePack.Sounds.PlayMusic(Sounds.mu24)
-                Bass.ChannelSetPosition(Sounds.mu24, Bass.ChannelGetPosition(Sounds.mu15))
-                ResourcePack.Sounds.CurrentMusic = Sounds.mu24
-                StageEx.BG.CV_Spell.Visibility = Visibility.Visible
-                StageEx.BG.RC_SpellBack.Fill = Textures.st07s(8)
-            ElseIf Ticks > 30 Then
-
+            Owner.Wings(0).Speed += 0.004
+            Owner.Wings(0).X += Owner.Wings(0).Speed * Sin(Owner.Wings(0).Direction / 180 * PI)
+            Owner.Wings(0).Y -= Owner.Wings(0).Speed * Cos(Owner.Wings(0).Direction / 180 * PI)
+        ElseIf Ticks = 800 Then
+            Owner.Wings(0).MoveToCenter(20)
+        ElseIf Ticks = 830 Then
+            Owner.Wings(0).Direction = 180
+            Owner.Wings(0).Speed = 0
+            For Each b In STG.SearchBullet()
+                b.Break(False)
+            Next
+        ElseIf Ticks >= 830 AndAlso Ticks < 1600 Then
+            If Ticks Mod 15 = 0 Then
+                Preset1(Sin((Ticks * 2) / 180 * PI) * 45, BulletColor.品红)
+                Preset1(Sin((Ticks * 2 + 180) / 180 * PI) * 45, BulletColor.绿)
             End If
+            Owner.Wings(0).Speed += 0.004
+            Owner.Wings(0).X += Owner.Wings(0).Speed * Sin(Owner.Wings(0).Direction / 180 * PI)
+            Owner.Wings(0).Y -= Owner.Wings(0).Speed * Cos(Owner.Wings(0).Direction / 180 * PI)
+        ElseIf Ticks = 1600 Then
+            Owner.Wings(0).MoveToCenter(20)
+        ElseIf Ticks = 1630 Then
+            Owner.Wings(0).Direction = 180
+            Owner.Wings(0).Speed = 0
+            For Each b In STG.SearchBullet()
+                b.Break(False)
+            Next
+        ElseIf Ticks >= 1630 AndAlso Ticks < 2400 Then
+            If Ticks Mod 15 = 0 Then
+                Preset1(Sin((Ticks * 2) / 180 * PI) * 45, BulletColor.品红)
+                Preset1(Sin((Ticks * 2 + 120) / 180 * PI) * 45, BulletColor.绿)
+                Preset1(Sin((Ticks * 2 + 240) / 180 * PI) * 45, BulletColor.橙)
+            End If
+            Owner.Wings(0).Speed += 0.004
+            Owner.Wings(0).X += Owner.Wings(0).Speed * Sin(Owner.Wings(0).Direction / 180 * PI)
+            Owner.Wings(0).Y -= Owner.Wings(0).Speed * Cos(Owner.Wings(0).Direction / 180 * PI)
+        ElseIf Ticks = 2400 Then
+            Owner.Wings(0).MoveToCenter(20)
+        ElseIf Ticks = 2430 Then
+            Owner.Wings(0).Direction = 180
+            Owner.Wings(0).Speed = 0
+            For Each b In STG.SearchBullet()
+                b.Break(False)
+            Next
+        ElseIf Ticks > 2430 Then
+            If Ticks Mod 15 = 0 Then
+                Preset1(Sin((Ticks * 2) / 180 * PI) * 45, BulletColor.品红)
+                Preset1(Sin((Ticks * 2 + 90) / 180 * PI) * 45, BulletColor.绿)
+                Preset1(Sin((Ticks * 2 + 180) / 180 * PI) * 45, BulletColor.橙)
+                Preset1(Sin((Ticks * 2 + 270) / 180 * PI) * 45, BulletColor.天蓝)
+            End If
+            Owner.Wings(0).Speed += 0.005
+            Owner.Wings(0).X += Owner.Wings(0).Speed * Sin(Owner.Wings(0).Direction / 180 * PI)
+            Owner.Wings(0).Y -= Owner.Wings(0).Speed * Cos(Owner.Wings(0).Direction / 180 * PI)
         End If
+        If Owner.Wings(0).Y >= 512 Then
+            Owner.Wings(0).Y = -64
+            Owner.Wings(0).X = 64 + Rnd() * 256
+        End If
+    End Sub
+    Private Sub Preset1(Direction As Double, c As BulletColor)
+        With Owner.Wings(0)
+            STG.Add(New Bullet(BulletType.米弹, c, .X, .Y, 2, Direction, 0) With {.Act = AddressOf .B15S8B1})
+        End With
     End Sub
     Public Overrides Function Break() As Boolean
         If AtSpell Then
@@ -764,48 +1101,158 @@ Public Class B15S8
             ResourcePack.Sounds.PlayMusic(Sounds.mu15)
             Bass.ChannelSetPosition(Sounds.mu15, Bass.ChannelGetPosition(Sounds.mu24))
             StageEx.BG.CV_Spell.Visibility = Visibility.Hidden
+            Owner.Wings(0).MoveTo(256, 128, 30)
+            Owner.MoveTo(128, 128, 30)
+            Owner.Wings(0).Opacity = 1
         End If
         Return MyBase.Break()
     End Function
 End Class
 Public Class B15S9
     Inherits SpellCard
+    Private cleared(2) As Boolean
     Public Sub New(owner As Enemy.Boss)
         MyBase.New(owner)
         Type = SpellType.Life
-        UsualHP = 3200
-        UsualTime = 2400
-        SpellHP = 3200
-        SpellTime = 2400
-        Score = 8000000
-        HaveUsual = True
+        SpellHP = 16000
+        SpellTime = 7200
+        Score = 10000000
+        StageCount = 4
+        StagePercent = {0.25, 0.5, 0.75, 1}
+        HaveUsual = False
         Items = "000000000011111111114"
-        SpellName = "凭依华"
+        SpellName = "「最凶最恶的二人」"
         Illustration = Textures.illustrations(7)(12)
+        For i = 0 To 2
+            cleared(i) = False
+        Next
     End Sub
     Public Overrides Sub Render()
         MyBase.Render()
-        If Not AtSpell Then
-            If Ticks > 60 Then
-                With Owner.Wings(0)
 
-                End With
-                With Owner
-
-                End With
-            End If
-        Else
-            If Ticks = 0 Then
-                Owner.IsEnabled = True
-                Owner.Wings(0).IsEnabled = True
-                Owner.MoveTo(160, 128, 30)
-                Owner.Wings(0).MoveTo(224, 128, 30)
-                StageEx.BG.CV_Spell.Visibility = Visibility.Visible
-                StageEx.BG.RC_SpellBack.Fill = Textures.st07s(9)
-            ElseIf Ticks > 30 Then
-
+        If Ticks = 0 Then
+            Owner.IsEnabled = True
+            Owner.Wings(0).IsEnabled = True
+            Owner.Wings(0).MoveTo(256, 128, 30)
+            Owner.MoveTo(128, 128, 30)
+            StageEx.BG.CV_Spell.Visibility = Visibility.Visible
+            StageEx.BG.RC_SpellBack.Fill = Textures.st07s(9)
+        ElseIf Ticks > 30 Then
+            If Owner.HP > 12000 AndAlso Owner.Wings(0).HP > 12000 Then
+                If Ticks Mod 120 = 0 Then
+                    With Owner
+                        For i = 0 To 345 Step 15
+                            STG.Add(New Bullet(BulletType.大玉, 0, .X, .Y, 1, i) With {.Act = AddressOf .B15S9B1})
+                        Next
+                    End With
+                ElseIf Ticks Mod 120 = 60 Then
+                    With Owner.Wings(0)
+                        For i = 0 To 345 Step 15
+                            STG.Add(New Bullet(BulletType.大玉, 1, .X, .Y, 1, i) With {.Act = AddressOf .B15S9B1})
+                        Next
+                    End With
+                End If
+            ElseIf Owner.HP > 8000 AndAlso Owner.Wings(0).HP > 8000 Then
+                If Not cleared(0) Then
+                    cleared(0) = True
+                End If
+                If Ticks Mod 120 = 0 Then
+                    With Owner
+                        For i = 0 To 345 Step 15
+                            STG.Add(New Bullet(BulletType.大玉, 0, .X, .Y, 1, i) With {.Act = AddressOf .B15S9B1})
+                        Next
+                    End With
+                ElseIf Ticks Mod 120 = 60 Then
+                    With Owner.Wings(0)
+                        For i = 0 To 345 Step 15
+                            STG.Add(New Bullet(BulletType.大玉, 1, .X, .Y, 1, i) With {.Act = AddressOf .B15S9B1})
+                        Next
+                    End With
+                End If
+                If Ticks Mod 320 = 160 Then
+                    For i = 0 To 448 Step 64
+                        STG.Add(New Bullet(BulletType.大玉, 1, 0, i, 1, 90, 0) With {.Act = AddressOf .B15S9B1})
+                    Next
+                ElseIf Ticks Mod 320 = 0 Then
+                    For i = 32 To 416 Step 64
+                        STG.Add(New Bullet(BulletType.大玉, 1, 384, i, 1, 270, 0) With {.Act = AddressOf .B15S9B1})
+                    Next
+                End If
+            ElseIf Owner.HP > 4000 AndAlso Owner.Wings(0).HP > 4000 Then
+                If Not cleared(1) Then
+                    cleared(1) = True
+                End If
+                If Ticks Mod 120 = 0 Then
+                    With Owner
+                        For i = 0 To 345 Step 15
+                            STG.Add(New Bullet(BulletType.大玉, 0, .X, .Y, 1, i) With {.Act = AddressOf .B15S9B1})
+                        Next
+                    End With
+                ElseIf Ticks Mod 120 = 60 Then
+                    With Owner.Wings(0)
+                        For i = 0 To 345 Step 15
+                            STG.Add(New Bullet(BulletType.大玉, 1, .X, .Y, 1, i) With {.Act = AddressOf .B15S9B1})
+                        Next
+                    End With
+                End If
+                If Ticks Mod 320 = 160 Then
+                    For i = 0 To 448 Step 64
+                        STG.Add(New Bullet(BulletType.大玉, 1, 0, i, 1, 90, 0) With {.Act = AddressOf .B15S9B1})
+                    Next
+                ElseIf Ticks Mod 320 = 0 Then
+                    For i = 32 To 416 Step 64
+                        STG.Add(New Bullet(BulletType.大玉, 1, 384, i, 1, 270, 0) With {.Act = AddressOf .B15S9B1})
+                    Next
+                ElseIf Ticks Mod 320 = 80 Then
+                    For i = 0 To 384 Step 64
+                        STG.Add(New Bullet(BulletType.大玉, 1, i, 0, 1, 180, 0) With {.Act = AddressOf .B15S9B1})
+                    Next
+                ElseIf Ticks Mod 320 = 240 Then
+                    For i = 0 To 384 Step 64
+                        STG.Add(New Bullet(BulletType.大玉, 1, i, 448, 1, 0, 0) With {.Act = AddressOf .B15S9B1})
+                    Next
+                End If
+            Else
+                If Not cleared(2) Then
+                    cleared(2) = True
+                End If
+                If Ticks Mod 120 = 0 Then
+                    With Owner
+                        For i = 0 To 345 Step 15
+                            STG.Add(New Bullet(BulletType.大玉, 0, .X, .Y, 1, i) With {.Act = AddressOf .B15S9B1})
+                        Next
+                    End With
+                ElseIf Ticks Mod 120 = 60 Then
+                    With Owner.Wings(0)
+                        For i = 0 To 345 Step 15
+                            STG.Add(New Bullet(BulletType.大玉, 1, .X, .Y, 1, i) With {.Act = AddressOf .B15S9B1})
+                        Next
+                    End With
+                End If
+                If Ticks Mod 320 = 160 Then
+                    For i = 0 To 448 Step 64
+                        STG.Add(New Bullet(BulletType.大玉, 1, 0, i, 1, 90, 0) With {.Act = AddressOf .B15S9B1})
+                    Next
+                ElseIf Ticks Mod 320 = 0 Then
+                    For i = 32 To 416 Step 64
+                        STG.Add(New Bullet(BulletType.大玉, 1, 384, i, 1, 270, 0) With {.Act = AddressOf .B15S9B1})
+                    Next
+                ElseIf Ticks Mod 320 = 80 Then
+                    For i = 0 To 384 Step 48
+                        STG.Add(New Bullet(BulletType.大玉, 0, i, 0, 1, 180, 0) With {.Act = AddressOf .B15S9B1})
+                    Next
+                ElseIf Ticks Mod 320 = 240 Then
+                    For i = 24 To 360 Step 48
+                        STG.Add(New Bullet(BulletType.大玉, 0, i, 448, 1, 0, 0) With {.Act = AddressOf .B15S9B1})
+                    Next
+                End If
+                If Ticks Mod 10 = 0 Then
+                    STG.Add(New Bullet(BulletType.大玉, 0, 192, 128, 1, Ticks, 0) With {.Act = AddressOf .B15S9B1})
+                    STG.Add(New Bullet(BulletType.大玉, 1, 192, 128, 1, Ticks + 180, 0) With {.Act = AddressOf .B15S9B1})
+                End If
             End If
         End If
+
     End Sub
     Public Overrides Function Break() As Boolean
         If AtSpell Then
@@ -1159,15 +1606,15 @@ Module StExEnm
             For i = 8 To 11
                 .MoveTextures.Add(Textures.boss(15, i))
             Next
-            .SpellCards.Add(New B15S0(e))
-            .SpellCards.Add(New B15S1(e))
-            .SpellCards.Add(New B15S2(e))
-            .SpellCards.Add(New B15S3(e))
-            .SpellCards.Add(New B15S4(e))
-            .SpellCards.Add(New B15S5(e))
-            .SpellCards.Add(New B15S6(e))
-            .SpellCards.Add(New B15S7(e))
-            .SpellCards.Add(New B15S8(e))
+            '.SpellCards.Add(New B15S0(e))
+            '.SpellCards.Add(New B15S1(e))
+            '.SpellCards.Add(New B15S2(e))
+            '.SpellCards.Add(New B15S3(e))
+            '.SpellCards.Add(New B15S4(e))
+            '.SpellCards.Add(New B15S5(e))
+            '.SpellCards.Add(New B15S6(e))
+            '.SpellCards.Add(New B15S7(e))
+            '.SpellCards.Add(New B15S8(e))
             .SpellCards.Add(New B15S9(e))
             .Layer3.Width = 80
             .Layer3.Height = 112
@@ -1282,5 +1729,277 @@ Module StExEnm
             StageEx.BG.Stage = 2
             StageEx.BG.Ticks = 0
         End If
+    End Sub
+    <Extension>
+    Sub CusTexture1(e As Bullet)
+        With e
+            If .Ticks = 11 Then
+                .Background = Textures.cusbullet(0, Int(Rnd() * 4))
+            End If
+        End With
+    End Sub
+    <Extension>
+    Sub CusTexture2(e As Bullet)
+        With e
+            If .Ticks = 11 Then
+                .Background = Textures.cusbullet(1, Int(Rnd() * 4))
+            End If
+        End With
+    End Sub
+    <Extension>
+    Sub CusTexture3(e As Bullet)
+        With e
+            If .Ticks = 11 Then
+                .Background = Textures.cusbullet(2, Int(Rnd() * 4))
+            End If
+        End With
+    End Sub
+    <Extension>
+    Sub CusTexture4(e As Bullet)
+        With e
+            If .Ticks = 11 Then
+                .Background = Textures.cusbullet(3, Int(Rnd() * 4))
+            End If
+        End With
+    End Sub
+    <Extension>
+    Sub CusTexture5(e As Bullet)
+        With e
+            If .Ticks = 11 Then
+                .Background = Textures.cusbullet(4, Int(Rnd() * 4))
+            End If
+        End With
+    End Sub
+    <Extension>
+    Sub B15S0B1(e As Bullet.Laser)
+        With e
+            If .Ticks >= 60 AndAlso .Ticks < 180 Then
+                If .BulletColor = BulletColor.天蓝 Then
+                    .Direction -= 1.5
+                Else
+                    .Direction += 1.5
+                End If
+            ElseIf .Ticks >= 180 AndAlso .Ticks < 240 Then
+                If .BulletColor = BulletColor.天蓝 Then
+                    .Direction -= 1
+                Else
+                    .Direction += 1
+                End If
+            ElseIf .Ticks >= 240 AndAlso .Ticks < 300 Then
+                If .BulletColor = BulletColor.天蓝 Then
+                    .Direction -= 0.5
+                Else
+                    .Direction += 0.5
+                End If
+            End If
+        End With
+    End Sub
+    <Extension>
+    Sub B15S0B2(e As Bullet)
+        With e
+            If .Ticks = 11 AndAlso .BulletColor = 0 Then
+                .Background = Textures.cusbullet(3, Int(Rnd() * 4))
+            End If
+            If .Ticks >= 30 AndAlso .Ticks < 60 Then
+                .Direction += 1
+            ElseIf .Ticks >= 60 AndAlso .Ticks < 120 Then
+                .Direction -= 1
+            ElseIf .Ticks >= 120 AndAlso .Ticks < 150 Then
+                .Direction += 1
+            End If
+        End With
+    End Sub
+    <Extension>
+    Sub B15S1B1(e As Bullet)
+        With e
+            If .Ticks = 11 Then
+                .Background = Textures.cusbullet(1, Int(Rnd() * 4))
+            ElseIf .Ticks > 100 AndAlso .Ticks <= 140 Then
+                .Speed += 0.03
+            End If
+        End With
+    End Sub
+    <Extension>
+    Sub B15S2B1(e As Bullet)
+        With e
+            If (.X <= 0 OrElse .X >= 384 OrElse .Y <= 0 OrElse .Y >= 448) AndAlso .Tag = "1" Then
+                For i = -60 To 60 Step 60
+                    STG.Add(New Bullet(BulletType.大玉, 0, .X, .Y, 2, i) With {.Act = AddressOf .B15S2B2, .Tag = Int(Rnd() * 360)})
+                Next
+                .Tag = ""
+            End If
+        End With
+    End Sub
+    <Extension>
+    Sub B15S2B2(e As Bullet)
+        With e
+            If .Ticks = 11 Then
+                .Background = Textures.cusbullet(0, Int(Rnd() * 4))
+            ElseIf .Ticks Mod 5 = 0 Then
+                STG.Add(New Bullet(BulletType.米弹, BulletColor.天蓝, .X, .Y, 1, .Ticks * 3 + Val(.Tag), 0))
+            End If
+        End With
+    End Sub
+    <Extension>
+    Sub B15S3B1(e As Bullet)
+        With e
+            If .Y >= 288 Then
+                If .Tag = "x1" Then
+                    .Speed = 1
+                    .Background = Textures.cusbullet(3, 0)
+                    .TurnTo(STG.Player)
+                ElseIf .Tag = "x2" Then
+                    .Speed = 1
+                    .Background = Textures.cusbullet(3, 1)
+                    .TurnTo(STG.Player)
+                Else
+                    .Speed = 1
+                    .Background = Textures.cusbullet(4, 1)
+                    .Direction = Val(.Tag)
+                End If
+                .Act = Nothing
+            End If
+        End With
+    End Sub
+    <Extension>
+    Sub B15S4B1(e As Bullet)
+        With e
+            If .Ticks > 60 AndAlso .Ticks <= 90 Then
+                .Y -= 4.1333333333333329
+            End If
+        End With
+    End Sub
+    <Extension>
+    Sub B15S4B2(e As Bullet)
+        With e
+            If .Tag = "1" Then
+                .Direction = 180 + 7.5 * Sin((.Ticks - 60) / 30)
+            Else
+                .Direction = 180 - 7.5 * Sin((.Ticks - 60) / 30)
+            End If
+        End With
+    End Sub
+    <Extension>
+    Sub B15S5B1(e As Bullet)
+        With e
+            If .Ticks = 120 Then
+                .Speed = 0
+            ElseIf .Ticks = 180 Then
+                For i = 0 To 300 Step 60
+                    STG.Add(New Bullet(BulletType.菌弹, BulletColor.深蓝, .X, .Y, 1, i))
+                Next
+                .Break(False)
+            End If
+        End With
+    End Sub
+    <Extension>
+    Sub B15S5B2(e As Bullet)
+        With e
+            If .Ticks = 11 Then
+                .Background = Textures.cusbullet(4, Int(Rnd() * 4))
+            ElseIf .Ticks >= 30 AndAlso .Ticks < 70 Then
+                .Speed += 0.05
+            End If
+        End With
+    End Sub
+    <Extension>
+    Sub B15S6B1(e As Bullet)
+        With e
+            If .Y >= 440 Then
+                STG.Add(New Bullet.Laser(BulletColor.红, .X, .Y + 32, 0, 16, 64, 256) With {.Act = AddressOf .B15S6B2})
+                .Break(False)
+            End If
+        End With
+    End Sub
+    <Extension>
+    Sub B15S6B2(e As Bullet)
+        With e
+            .Y -= 3
+        End With
+    End Sub
+    <Extension>
+    Sub B15S7B1(e As Bullet)
+        With e
+            If .Ticks = 90 Then
+                .Speed = 0
+            ElseIf .Ticks = 120 Then
+                .SetSize(.Width + 24, .Height + 24, .HitboxSize + 12)
+                For i = 0 To 315 Step 45
+                    Dim d As Double = .Direction + i
+                    For j = 1 To 2 Step 0.5
+                        STG.Add(New Bullet(BulletType.星弹, 0, .HitboxSize * Sin(d / 180 * PI) + .X, .HitboxSize * Cos(d / 180 * PI) + .Y, j, d + 90, 0) With {.Act = AddressOf .CusTexture3})
+                    Next
+                Next
+            ElseIf .Ticks = 150 Then
+                .SetSize(.Width + 24, .Height + 24, .HitboxSize + 12)
+                For i = 0 To 315 Step 45
+                    Dim d As Double = .Direction + i + 22.5
+                    For j = 1 To 2 Step 0.5
+                        STG.Add(New Bullet(BulletType.星弹, 0, .HitboxSize * Sin(d / 180 * PI) + .X, .HitboxSize * Cos(d / 180 * PI) + .Y, j, d - 90, 0) With {.Act = AddressOf .CusTexture3})
+                    Next
+                Next
+            ElseIf .Ticks = 180 Then
+                .SetSize(.Width + 24, .Height + 24, .HitboxSize + 12)
+                For i = 0 To 315 Step 45
+                    Dim d As Double = .Direction + i
+                    For j = 1 To 2 Step 0.5
+                        STG.Add(New Bullet(BulletType.星弹, 0, .HitboxSize * Sin(d / 180 * PI) + .X, .HitboxSize * Cos(d / 180 * PI) + .Y, j, d + 90, 0) With {.Act = AddressOf .CusTexture3})
+                    Next
+                Next
+            ElseIf .Ticks = 210 Then
+                .Break(False)
+            End If
+        End With
+    End Sub
+    <Extension>
+    Sub B15S8B1(e As Bullet)
+        With e
+            If .Y <= 8 Then
+                STG.Add(New Bullet(BulletType.小玉, .BulletColor, .X, 9, 1, 180 - .Direction, 0) With {.Act = AddressOf .B15S8B2, .Tag = "0"})
+                .Clear()
+            ElseIf .X <= 8 Then
+                STG.Add(New Bullet(BulletType.小玉, .BulletColor, 9, .Y, 1, 360 - .Direction, 0) With {.Act = AddressOf .B15S8B2, .Tag = "0"})
+                .Clear()
+            ElseIf .X >= 376 Then
+                STG.Add(New Bullet(BulletType.小玉, .BulletColor, 375, .Y, 1, 360 - .Direction, 0) With {.Act = AddressOf .B15S8B2, .Tag = "0"})
+                .Clear()
+            End If
+        End With
+    End Sub
+    <Extension>
+    Sub B15S8B2(e As Bullet)
+        With e
+            Dim v1 = New Vector(.Speed * Sin(.Direction / 180 * PI), - .Speed * Cos(.Direction / 180 * PI) + 0.025)
+            .Speed = v1.Length
+            .TurnTo(.X + v1.X, .Y + v1.Y)
+            If .X <= 8 Then
+                .Direction = 360 - .Direction
+                .Speed /= 1.5
+                .X = 9
+            ElseIf .X >= 376 Then
+                .Direction = 360 - .Direction
+                .Speed /= 1.5
+                .X = 375
+            ElseIf .Y <= 8 Then
+                .Direction = 180 - .Direction
+                .Speed /= 1.5
+                .Y = 9
+            ElseIf .Y >= 440 AndAlso .Tag = "0" Then
+                .Direction = 180 - .Direction
+                .Speed /= 1.5
+                .Tag = "1"
+                .Y = 439
+            End If
+        End With
+    End Sub
+    <Extension>
+    Sub B15S9B1(e As Bullet)
+        With e
+            If .HitboxSize > 2 Then
+                If .GetDistance(STG.Player) <= 128 + .HitboxSize Then
+                    .SetSize(.Width - 0.2, .Height - 0.2, .HitboxSize - 0.1)
+                End If
+            End If
+        End With
     End Sub
 End Module

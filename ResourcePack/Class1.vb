@@ -104,7 +104,7 @@ Public Class Textures
         For j = 0 To 15
             bullet(66, j) = New ImageBrush(B2I(MyResource.ResourceManager.GetObject("bullet66" + j.ToString("D2"))))
         Next
-        For i = 33 To 40
+        For i = 33 To 41
             For j = 0 To 7
                 bullet(i, j) = New ImageBrush(B2I(MyResource.ResourceManager.GetObject("bullet" + i.ToString("D2") + j.ToString("D2"))))
             Next

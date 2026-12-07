@@ -127,6 +127,18 @@ Public MustInherit Class GameObject
         Return vec.Length
     End Function
     ''' <summary>
+    ''' 获取一个对象到某个坐标的距离
+    ''' </summary>
+    ''' <param name="Target">目标对象</param>
+    ''' <param name="X">X坐标</param>
+    ''' <param name="Y">Y坐标</param>
+    ''' <returns></returns>
+    Public Shared Function GetDistance(Target As GameObject, X As Double, Y As Double) As Double
+        Dim vec As New Vector(X - Target.X, Y - Target.Y)
+        Return vec.Length
+    End Function
+
+    ''' <summary>
     ''' 获取这个对象与目标对象之间的距离
     ''' </summary>
     ''' <param name="Target">目标对象</param>
@@ -135,29 +147,16 @@ Public MustInherit Class GameObject
         Dim vec As New Vector(X - Target.X, Y - Target.Y)
         Return vec.Length
     End Function
-    '''' <summary>
-    '''' 测量一个对象到一个激光的垂直距离
-    '''' </summary>
-    '''' <param name="StartX">激光起始点X坐标</param>
-    '''' <param name="StartY">激光起始点Y坐标</param>
-    '''' <param name="EndX">激光终止点X坐标</param>
-    '''' <param name="EndY">激光终止点Y坐标</param>
-    '''' <param name="Target">要测量的对象</param>
-    '''' <returns></returns>
-    'Public Shared Function GetLaserDistance(StartX As Double, StartY As Double, EndX As Double, EndY As Double, Target As GameObject) As Double
-    '    Return 0
-    'End Function
-    '''' <summary>
-    '''' 测量一个对象到一个激光的垂直距离
-    '''' </summary>
-    '''' <param name="StartX">激光起始点X坐标</param>
-    '''' <param name="StartY">激光起始点Y坐标</param>
-    '''' <param name="Direction">激光方向</param>
-    '''' <param name="Target">要测量的对象</param>
-    '''' <returns></returns>
-    'Public Shared Function GetLaserDistance(StartX As Double, StartY As Double, Direction As Double, Target As GameObject) As Double
-    '    Return 0
-    'End Function
+    ''' <summary>
+    ''' 获取这个对象到某个坐标的距离
+    ''' </summary>
+    ''' <param name="X">X坐标</param>
+    ''' <param name="Y">Y坐标</param>
+    ''' <returns></returns>
+    Public Function GetDistance(X As Double, Y As Double) As Double
+        Dim vec As New Vector(X - Me.X, Y - Me.Y)
+        Return vec.Length
+    End Function
 End Class
 ''' <summary>
 ''' 枚举游戏对象类型

@@ -1066,4 +1066,64 @@
   <data name="st07s10" type="System.Resources.ResXFileRef, System.Windows.Forms">
     <value>Resources\st07s10.png;System.Byte[], mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
+  <data name="cusbullet0100" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>Resources\cusbullet0100.png;System.Byte[], mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="cusbullet0101" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>Resources\cusbullet0101.png;System.Byte[], mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="cusbullet0102" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>Resources\cusbullet0102.png;System.Byte[], mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="cusbullet0103" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>Resources\cusbullet0103.png;System.Byte[], mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="cusbullet0200" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>Resources\cusbullet0200.png;System.Byte[], mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="cusbullet0201" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>Resources\cusbullet0201.png;System.Byte[], mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="cusbullet0202" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>Resources\cusbullet0202.png;System.Byte[], mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="cusbullet0203" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>Resources\cusbullet0203.png;System.Byte[], mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="cusbullet0300" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>Resources\cusbullet0300.png;System.Byte[], mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="cusbullet0301" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>Resources\cusbullet0301.png;System.Byte[], mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="cusbullet0302" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>Resources\cusbullet0302.png;System.Byte[], mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="cusbullet0303" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>Resources\cusbullet0303.png;System.Byte[], mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="cusbullet0400" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>Resources\cusbullet0400.png;System.Byte[], mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="cusbullet0401" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>Resources\cusbullet0401.png;System.Byte[], mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="cusbullet0402" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>Resources\cusbullet0402.png;System.Byte[], mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="cusbullet0403" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>Resources\cusbullet0403.png;System.Byte[], mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="cusbullet0000" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>Resources\cusbullet0000.png;System.Byte[], mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="cusbullet0001" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>Resources\cusbullet0001.png;System.Byte[], mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="cusbullet0002" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>Resources\cusbullet0002.png;System.Byte[], mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="cusbullet0003" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>Resources\cusbullet0003.png;System.Byte[], mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
 </root>

@@ -276,6 +276,21 @@ Public Class Bullet
             End If
         End If
     End Sub
+    ''' <summary>
+    ''' 使这个子弹朝向某个目标
+    ''' </summary>
+    ''' <param name="Target"></param>
+    Public Sub TurnTo(Target As GameObject)
+        Direction = Vector.AngleBetween(New Vector(0, -1), New Vector(X - Target.X, Y - Target.Y)) + 180
+    End Sub
+    ''' <summary>
+    ''' 使这个子弹朝向某个坐标
+    ''' </summary>
+    ''' <param name="x"></param>
+    ''' <param name="y"></param>
+    Public Sub TurnTo(x As Double, y As Double)
+        Direction = Vector.AngleBetween(New Vector(0, -1), New Vector(Me.X - x, Me.Y - y)) + 180
+    End Sub
     Public Class Laser
         Inherits Bullet
         Public Property LaserWidth As Double
@@ -359,6 +374,7 @@ Public Class Bullet
             If IsEnabled AndAlso Not IsNothing(Act) Then
                 Act()
             End If
+            Me_Rotate.Angle = Direction
         End Sub
         Public Overrides Sub Judge()
             If IsEnabled AndAlso STG.Player.IsEnabled Then
@@ -393,11 +409,11 @@ Public Class Bullet
             Return dist2 <= (width / 2) * (width / 2)
         End Function
         Public Overrides Sub Break(Optional Drop As Boolean = True, Optional Force As Boolean = False)
-            If Breakable OrElse False Then
+            If Breakable OrElse Force Then
                 FadeOutFrame = 1
                 IsEnabled = False
                 If Drop Then
-
+                    STG.Objects_Add.Add(New Item(ItemType.PointValue, X, Y))
                 End If
             End If
 
