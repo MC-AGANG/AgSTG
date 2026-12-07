@@ -99,6 +99,9 @@ Public Class Enemy
     ''' <param name="Value">伤害的量</param>
     Public Sub Damage(Value As Double)
         HP -= Value * (1 - Defence)
+        If Defence >= 0.99 Then
+            Sounds.PlaySound(Sounds.nodamage, 0.4)
+        End If
     End Sub
     Private Sub InitAppearance()
         Select Case EnemyType

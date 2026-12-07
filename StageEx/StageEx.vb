@@ -256,7 +256,7 @@ Public Class B9S1
             Owner.Wings(0).IsEnabled = True
             Owner.MoveTo(64, 160, 30)
             Owner.Wings(0).MoveTo(320, 160, 30)
-        ElseIf Ticks > 60 Then
+        ElseIf Ticks > 120 Then
             Dim t = (Ticks - 60) Mod 1500
             If t < 720 Then
                 If t Mod 8 = 0 Then
@@ -302,9 +302,10 @@ Public Class B15S0
         SpellTime = 3000
         Score = 8000000
         HaveUsual = True
-        Items = "000000000011111111116"
+        Items = "000000000011111111114"
         SpellName = "败家「败我家 -挥霍-」"
         Illustration = Textures.illustrations(7)(12)
+        NoBomb = True
     End Sub
     Public Overrides Sub Render()
         MyBase.Render()
@@ -403,6 +404,7 @@ Public Class B15S1
         Items = "000000000011111111117"
         SpellName = "泡沫「点石成金之梦」"
         Illustration = Textures.illustrations(7)(12)
+        NoBomb = True
     End Sub
     Public Overrides Sub Render()
         MyBase.Render()
@@ -499,9 +501,10 @@ Public Class B15S2
         SpellTime = 3000
         Score = 8000000
         HaveUsual = True
-        Items = "000000000011111111116"
+        Items = "000000000011111111114"
         SpellName = "裁决「深陷泥潭」"
         Illustration = Textures.illustrations(7)(12)
+        NoBomb = True
     End Sub
     Public Overrides Sub Render()
         MyBase.Render()
@@ -573,6 +576,7 @@ Public Class B15S3
         Items = "000000000011111111117"
         SpellName = "幻觉「天降横财」"
         Illustration = Textures.illustrations(7)(12)
+        NoBomb = True
     End Sub
     Public Overrides Sub Render()
         MyBase.Render()
@@ -634,9 +638,10 @@ Public Class B15S4
         SpellTime = 3000
         Score = 8000000
         HaveUsual = True
-        Items = "000000000011111111116"
+        Items = "000000000011111111114"
         SpellName = "风口「一飞冲天」"
         Illustration = Textures.illustrations(7)(12)
+        NoBomb = True
     End Sub
     Public Overrides Sub Render()
         MyBase.Render()
@@ -753,6 +758,7 @@ Public Class B15S5
         Items = "000000000011111111117"
         SpellName = "异器「聚宝盆」"
         Illustration = Textures.illustrations(7)(12)
+        NoBomb = True
     End Sub
     Public Overrides Sub Render()
         MyBase.Render()
@@ -838,9 +844,10 @@ Public Class B15S6
         SpellTime = 3000
         Score = 8000000
         HaveUsual = True
-        Items = "000000000011111111116"
+        Items = "000000000011111111114"
         SpellName = "错觉「触底反弹」"
         Illustration = Textures.illustrations(7)(12)
+        NoBomb = True
     End Sub
     Public Overrides Sub Render()
         MyBase.Render()
@@ -929,6 +936,7 @@ Public Class B15S7
         Items = "000000000011111111117"
         SpellName = "膨胀「金圆券」"
         Illustration = Textures.illustrations(7)(12)
+        NoBomb = True
     End Sub
     Public Overrides Sub Render()
         MyBase.Render()
@@ -1015,7 +1023,7 @@ Public Class B15S8
         SpellTime = 3000
         Score = 8000000
         HaveUsual = True
-        Items = "000000000011111111116"
+        Items = "000000000011111111114"
         SpellName = "破灭「空中飞人」"
         Illustration = Textures.illustrations(7)(12)
     End Sub
@@ -1134,6 +1142,7 @@ Public Class B15S9
         For i = 0 To 2
             cleared(i) = False
         Next
+        NoBomb = True
     End Sub
     Public Overrides Sub Render()
         MyBase.Render()
@@ -1615,15 +1624,15 @@ Module StExEnm
             For i = 8 To 11
                 .MoveTextures.Add(Textures.boss(15, i))
             Next
-            '.SpellCards.Add(New B15S0(e))
-            '.SpellCards.Add(New B15S1(e))
-            '.SpellCards.Add(New B15S2(e))
-            '.SpellCards.Add(New B15S3(e))
-            '.SpellCards.Add(New B15S4(e))
-            '.SpellCards.Add(New B15S5(e))
-            '.SpellCards.Add(New B15S6(e))
-            '.SpellCards.Add(New B15S7(e))
-            '.SpellCards.Add(New B15S8(e))
+            .SpellCards.Add(New B15S0(e))
+            .SpellCards.Add(New B15S1(e))
+            .SpellCards.Add(New B15S2(e))
+            .SpellCards.Add(New B15S3(e))
+            .SpellCards.Add(New B15S4(e))
+            .SpellCards.Add(New B15S5(e))
+            .SpellCards.Add(New B15S6(e))
+            .SpellCards.Add(New B15S7(e))
+            .SpellCards.Add(New B15S8(e))
             .SpellCards.Add(New B15S9(e))
             .Layer3.Width = 80
             .Layer3.Height = 112

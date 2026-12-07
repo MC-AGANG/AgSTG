@@ -82,6 +82,11 @@ Public MustInherit Class SpellCard
     ''' </summary>
     ''' <returns></returns>
     Public Property Illustration As ImageBrush = Nothing
+    ''' <summary>
+    ''' 获取或设置这张符卡是否会受到bomb的伤害
+    ''' </summary>
+    ''' <returns></returns>
+    Public Property NoBomb As Boolean = False
     Public StagePercent() As Double
     ''' <summary>
     ''' 控制符卡的行为<br/>
@@ -136,6 +141,19 @@ Public MustInherit Class SpellCard
                 STG.timerarea.Visibility = Visibility.Hidden
             End If
             STG.SpellCardLabel.Update(Score)
+            If NoBomb Then
+                If STG.Player.SpellFrame > 0 Then
+                    Owner.Defence = 1
+                    For Each w In Owner.Wings
+                        w.Defence = 1
+                    Next
+                ElseIf Owner.Defence = 1 Then
+                    Owner.Defence = 0
+                    For Each w In Owner.Wings
+                        w.Defence = 0
+                    Next
+                End If
+            End If
         Else
             STG.UpdateTime(UsualTime - Ticks)
             If Ticks > UsualTime Then
@@ -171,6 +189,12 @@ Public MustInherit Class SpellCard
                             End If
                             Exit For
                         End If
+                    Next
+                End If
+                If Owner.Defence = 1 Then
+                    Owner.Defence = 0
+                    For Each w In Owner.Wings
+                        w.Defence = 0
                     Next
                 End If
                 Return True
