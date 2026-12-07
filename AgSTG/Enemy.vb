@@ -260,6 +260,9 @@ Public Class Enemy
         End If
         FadeOutFrame += 1
     End Sub
+    ''' <summary>
+    ''' 掉落内置的掉落物
+    ''' </summary>
     Public Sub DropItem()
         If Not IsNothing(DropItems) Then
             For Each c In DropItems
@@ -277,6 +280,26 @@ Public Class Enemy
                 STG.Objects_Add.Add(New Item(Val(c), tx, ty))
             Next
         End If
+    End Sub
+    ''' <summary>
+    ''' 掉落指定物品
+    ''' </summary>
+    ''' <param name="items">掉落物</param>
+    Public Sub DropItem(items As String)
+        For Each c In items
+            Dim rx As Double = (Rnd() * HitboxSize * 4) - (Rnd() * HitboxSize * 2)
+            Dim ry As Double = (Rnd() * HitboxSize * 4) - (Rnd() * HitboxSize * 2)
+            Dim tx As Double = X + rx
+            Dim ty As Double = Y + ry
+            If EnemyType < 100 Then
+                Dim elp As New Ellipse With {.Fill = Brushes.Transparent, .Stroke = Brushes.White, .StrokeThickness = 1, .Height = 4, .Width = 4}
+                Canvas.SetLeft(elp, rx)
+                Canvas.SetTop(elp, ry)
+                MainBoard.Children.Add(elp)
+                ItemCircle.Add(elp)
+            End If
+            STG.Objects_Add.Add(New Item(Val(c), tx, ty))
+        Next
     End Sub
     Private Sub RenderItemCircle()
         For Each elp In ItemCircle

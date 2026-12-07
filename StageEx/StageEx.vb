@@ -180,7 +180,7 @@ Public Class B9S0
         SpellTime = 2400
         Score = 8000000
         HaveUsual = True
-        Items = "000000000011111111114"
+        Items = "000000000011111111113"
         SpellName = "弦乐「风暴的合奏」"
         Illustration = Textures.illustrations(6)(8)
     End Sub
@@ -231,7 +231,7 @@ Public Class B9S0
     End Sub
     Public Overrides Function Break() As Boolean
         If AtSpell Then
-
+            Owner.Wings(0).DropItem("000000000011111111115")
         End If
         Return MyBase.Break()
     End Function
@@ -245,7 +245,7 @@ Public Class B9S1
         SpellTime = 2400
         Score = 8000000
         HaveUsual = False
-        Items = "000000000011111111114"
+        Items = "000000000011111111115"
         SpellName = "弦乐「净琉璃世界」"
         Illustration = Textures.illustrations(6)(8)
     End Sub
@@ -285,7 +285,7 @@ Public Class B9S1
     End Sub
     Public Overrides Function Break() As Boolean
         If AtSpell Then
-
+            Owner.Wings(0).DropItem("000000000011111111113")
         End If
         Return MyBase.Break()
     End Function
@@ -302,7 +302,7 @@ Public Class B15S0
         SpellTime = 3000
         Score = 8000000
         HaveUsual = True
-        Items = "000000000011111111114"
+        Items = "000000000011111111116"
         SpellName = "败家「败我家 -挥霍-」"
         Illustration = Textures.illustrations(7)(12)
     End Sub
@@ -384,6 +384,7 @@ Public Class B15S0
             StageEx.BG.CV_Spell.Visibility = Visibility.Hidden
             Owner.Wings(0).MoveTo(128, 128, 30)
             Owner.MoveTo(256, 128, 30)
+            Owner.Wings(0).DropItem("00000000001111111111")
         End If
         Return MyBase.Break()
     End Function
@@ -399,7 +400,7 @@ Public Class B15S1
         SpellTime = 3000
         Score = 8000000
         HaveUsual = True
-        Items = "000000000011111111114"
+        Items = "000000000011111111117"
         SpellName = "泡沫「点石成金之梦」"
         Illustration = Textures.illustrations(7)(12)
     End Sub
@@ -498,7 +499,7 @@ Public Class B15S2
         SpellTime = 3000
         Score = 8000000
         HaveUsual = True
-        Items = "000000000011111111114"
+        Items = "000000000011111111116"
         SpellName = "裁决「深陷泥潭」"
         Illustration = Textures.illustrations(7)(12)
     End Sub
@@ -553,6 +554,7 @@ Public Class B15S2
             StageEx.BG.CV_Spell.Visibility = Visibility.Hidden
             Owner.MoveTo(192, 128, 30)
             Owner.Wings(0).MoveTo(192, -128, 30)
+            Owner.Wings(0).DropItem("00000000001111111111")
         End If
         Return MyBase.Break()
     End Function
@@ -568,7 +570,7 @@ Public Class B15S3
         SpellTime = 3000
         Score = 8000000
         HaveUsual = True
-        Items = "000000000011111111114"
+        Items = "000000000011111111117"
         SpellName = "幻觉「天降横财」"
         Illustration = Textures.illustrations(7)(12)
     End Sub
@@ -616,6 +618,7 @@ Public Class B15S3
             ResourcePack.Sounds.PlayMusic(Sounds.mu15)
             Bass.ChannelSetPosition(Sounds.mu15, Bass.ChannelGetPosition(Sounds.mu19))
             StageEx.BG.CV_Spell.Visibility = Visibility.Hidden
+            Owner.Wings(0).DropItem("00000000001111111111")
         End If
         Return MyBase.Break()
     End Function
@@ -631,7 +634,7 @@ Public Class B15S4
         SpellTime = 3000
         Score = 8000000
         HaveUsual = True
-        Items = "000000000011111111114"
+        Items = "000000000011111111116"
         SpellName = "风口「一飞冲天」"
         Illustration = Textures.illustrations(7)(12)
     End Sub
@@ -731,6 +734,7 @@ Public Class B15S4
                     b.Break(True, True)
                 End If
             Next
+            Owner.Wings(0).DropItem("00000000001111111111")
         End If
         Return MyBase.Break()
     End Function
@@ -746,7 +750,7 @@ Public Class B15S5
         SpellTime = 3000
         Score = 8000000
         HaveUsual = True
-        Items = "000000000011111111114"
+        Items = "000000000011111111117"
         SpellName = "异器「聚宝盆」"
         Illustration = Textures.illustrations(7)(12)
     End Sub
@@ -818,6 +822,7 @@ Public Class B15S5
             StageEx.BG.CV_Spell.Visibility = Visibility.Hidden
             Owner.Wings(0).MoveTo(128, 128, 30)
             Owner.MoveTo(256, 128, 30)
+            Owner.Wings(0).DropItem("00000000001111111111")
         End If
         Return MyBase.Break()
     End Function
@@ -833,7 +838,7 @@ Public Class B15S6
         SpellTime = 3000
         Score = 8000000
         HaveUsual = True
-        Items = "000000000011111111114"
+        Items = "000000000011111111116"
         SpellName = "错觉「触底反弹」"
         Illustration = Textures.illustrations(7)(12)
     End Sub
@@ -905,6 +910,7 @@ Public Class B15S6
             StageEx.BG.CV_Spell.Visibility = Visibility.Hidden
             Owner.Wings(0).MoveTo(256, 128, 30)
             Owner.MoveTo(128, 128, 30)
+            Owner.Wings(0).DropItem("00000000001111111111")
         End If
         Return MyBase.Break()
     End Function
@@ -920,7 +926,7 @@ Public Class B15S7
         SpellTime = 3000
         Score = 8000000
         HaveUsual = True
-        Items = "000000000011111111114"
+        Items = "000000000011111111117"
         SpellName = "膨胀「金圆券」"
         Illustration = Textures.illustrations(7)(12)
     End Sub
@@ -995,6 +1001,7 @@ Public Class B15S7
             StageEx.BG.CV_Spell.Visibility = Visibility.Hidden
             Owner.MoveTo(192, -129, 30)
             Owner.Wings(0).MoveTo(192, 128, 30)
+            Owner.Wings(0).DropItem("00000000001111111111")
         End If
         Return MyBase.Break()
     End Function
@@ -1008,7 +1015,7 @@ Public Class B15S8
         SpellTime = 3000
         Score = 8000000
         HaveUsual = True
-        Items = "000000000011111111114"
+        Items = "000000000011111111116"
         SpellName = "破灭「空中飞人」"
         Illustration = Textures.illustrations(7)(12)
     End Sub
@@ -1104,6 +1111,7 @@ Public Class B15S8
             Owner.Wings(0).MoveTo(256, 128, 30)
             Owner.MoveTo(128, 128, 30)
             Owner.Wings(0).Opacity = 1
+            Owner.Wings(0).DropItem("00000000001111111111")
         End If
         Return MyBase.Break()
     End Function
@@ -1120,7 +1128,7 @@ Public Class B15S9
         StageCount = 4
         StagePercent = {0.25, 0.5, 0.75, 1}
         HaveUsual = False
-        Items = "000000000011111111114"
+        Items = "000000000011111111117"
         SpellName = "「最凶最恶的二人」"
         Illustration = Textures.illustrations(7)(12)
         For i = 0 To 2
@@ -1257,6 +1265,7 @@ Public Class B15S9
     Public Overrides Function Break() As Boolean
         If AtSpell Then
             StageEx.BG.CV_Spell.Visibility = Visibility.Hidden
+            Owner.Wings(0).DropItem("00000000001111111111")
         End If
         Return MyBase.Break()
     End Function
