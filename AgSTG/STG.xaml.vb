@@ -296,6 +296,8 @@ Public Class STG
                 PointValue = 15000
             Case Difficulty.Lunatic
                 PointValue = 20000
+            Case Difficulty.Extra
+                PointValue = 25000
         End Select
         Power = 100
         If Not ReplayMode Then
@@ -305,8 +307,14 @@ Public Class STG
             NextStage()
         End If
         For Each e In Objects
-            e.Clear()
+            MainBoard.Children.Remove(e)
         Next
+        For Each e In Objects_Add
+            MainBoard.Children.Remove(e)
+        Next
+        Objects.Clear()
+        Objects_Add.Clear()
+        Objects_rm.Clear()
         Select Case PlayerID
             Case 0
                 Player = New Player.Player0

@@ -55,10 +55,6 @@ Public Class StageEx
 
     Private Sub EnemySpawnEx()
         Select Case Ticks
-            'Case 120
-            '    STG.Add(New Item("8", 192, 224))
-            '    Ticks = 11200
-            '    BG.Ticks = 11200
             Case 400
                 For i = 0 To 3
                     STG.Add(New Enemy(EnemyType.小妖精, 0, i * 16, 192 - i * 16, 5, "0000", 400, 2, 90) With {.Act = AddressOf .EXW1})
@@ -1277,17 +1273,17 @@ Public Class B15S9
             Dim s() As String
             If STG.Player.PlayerType = PlayerType.灵梦 Then
                 Texts.dialog0703a.ReadLine()
-                s = Texts.dialog0602a.ReadLine().Split(",")
+                s = Texts.dialog0703a.ReadLine().Split(",")
                 STG.DialogArea.LoadPlayer(Textures.illustrations(s(0)))
                 STG.DialogArea.LoadEnemy(Textures.illustrations(s(1)))
-                STG.DialogArea.LoadDialog(Texts.dialog0602a)
+                STG.DialogArea.LoadDialog(Texts.dialog0703a)
                 STG.DialogArea.Show()
             Else
                 Texts.dialog0703b.ReadLine()
-                s = Texts.dialog0602b.ReadLine().Split(",")
+                s = Texts.dialog0703b.ReadLine().Split(",")
                 STG.DialogArea.LoadPlayer(Textures.illustrations(s(0)))
                 STG.DialogArea.LoadEnemy(Textures.illustrations(s(1)))
-                STG.DialogArea.LoadDialog(Texts.dialog0602b)
+                STG.DialogArea.LoadDialog(Texts.dialog0703b)
                 STG.DialogArea.Show()
             End If
             StageEx.finished = True
