@@ -109,6 +109,20 @@ Public Class TitlePage
         If Activated Then
             ResourcePack.Sounds.PlayMusic(Sounds.mu01)
             STG.ReplayMode = False
+            BT_Extra.IsEnabled = False
+            For Each rk In STG.ScoreRecord.Results
+                If rk.Difficulty <> Difficulty.Extra Then
+                    For Each s In rk.Scores
+                        If s.Progress = -1 Then
+                            BT_Extra.IsEnabled = True
+                            Exit For
+                        End If
+                    Next
+                    If BT_Extra.IsEnabled Then
+                        Exit For
+                    End If
+                End If
+            Next
         End If
     End Sub
     Private Sub Action()

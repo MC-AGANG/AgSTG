@@ -39,6 +39,7 @@ Public Class PausePage
         MW.TP.Page.Visibility = Visibility.Visible
         MW.GP.Visibility = Visibility.Hidden
         STG.ScoreRecord.Save(Environment.CurrentDirectory + "\score.bin")
+        STG.Stages(STG.CurrentStage).Unload()
     End Sub
     Private Sub BT_Retry_Clicked() Handles BT_Retry.Clicked
         STG.Reset()

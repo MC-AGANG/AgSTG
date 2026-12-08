@@ -32,6 +32,10 @@ Public Class GroupBox
                     Buttons(SelectedIndex).Selected = False
                     SelectedIndex += 1
                     If SelectedIndex >= Buttons.Count Then SelectedIndex = 0
+                    Do Until Buttons(SelectedIndex).IsEnabled
+                        SelectedIndex += 1
+                        If SelectedIndex >= Buttons.Count Then SelectedIndex = 0
+                    Loop
                     Buttons(SelectedIndex).Selected = True
                     switchcd = 10
                     Sounds.PlaySound(Sounds.select00)
@@ -41,6 +45,10 @@ Public Class GroupBox
                     Buttons(SelectedIndex).Selected = False
                     SelectedIndex -= 1
                     If SelectedIndex < 0 Then SelectedIndex = Buttons.Count - 1
+                    Do Until Buttons(SelectedIndex).IsEnabled
+                        SelectedIndex -= 1
+                        If SelectedIndex < 0 Then SelectedIndex = Buttons.Count - 1
+                    Loop
                     Buttons(SelectedIndex).Selected = True
                     switchcd = 10
                     Sounds.PlaySound(Sounds.select00)

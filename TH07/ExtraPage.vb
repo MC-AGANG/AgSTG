@@ -95,6 +95,13 @@ Public Class ExtraPage
         GB_Difficulty.Visibility = Visibility.Hidden
         GB_Character.IsEnabled = True
         GB_Character.Visibility = Visibility.Visible
+        If BT_Player0.IsEnabled = False Then
+            GB_Character.SelectedIndex = 1
+            BT_Player1.Selected = True
+            BT_Player0.Selected = False
+            BT_Player0.Visibility = Visibility.Hidden
+            BT_Player1.Visibility = Visibility.Visible
+        End If
     End Sub
     Public Sub Reset()
         State = False
@@ -109,6 +116,30 @@ Public Class ExtraPage
     Public Sub Page_ActivatedChanged(Activated As Boolean) Handles Page.ActivatedChanged
         If Activated Then
             Page.FreezeTime = 15
+            BT_Player0.IsEnabled = False
+            BT_Player1.IsEnabled = False
+            For Each rk In STG.ScoreRecord.Results
+                If rk.Difficulty <> Difficulty.Extra AndAlso rk.Character = PlayerType.灵梦 Then
+                    For Each s In rk.Scores
+                        If s.Progress = -1 Then
+                            BT_Player0.IsEnabled = True
+                            Exit For
+                        End If
+                    Next
+                    If BT_Player0.IsEnabled Then Exit For
+                End If
+            Next
+            For Each rk In STG.ScoreRecord.Results
+                If rk.Difficulty <> Difficulty.Extra AndAlso rk.Character = PlayerType.魔理沙 Then
+                    For Each s In rk.Scores
+                        If s.Progress = -1 Then
+                            BT_Player1.IsEnabled = True
+                            Exit For
+                        End If
+                    Next
+                    If BT_Player1.IsEnabled Then Exit For
+                End If
+            Next
         End If
     End Sub
     Private Sub Action()

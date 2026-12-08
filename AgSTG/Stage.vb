@@ -82,7 +82,7 @@ Public MustInherit Class Stage
     ''' 卸载关卡。
     ''' </summary>
     Public Sub Unload()
-        If Not IsNothing(Background) Then
+        If Not IsNothing(Background) AndAlso STG.BackLayer.Children.Contains(Background) Then
             STG.BackLayer.Children.Remove(Background)
         End If
         Reset()

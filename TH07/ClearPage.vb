@@ -43,6 +43,7 @@ Public Class ClearPage
                 MW.TP.Page.Activated = True
                 MW.TP.Page.Visibility = Visibility.Visible
                 MW.GP.Visibility = Visibility.Hidden
+                STG.Stages(STG.CurrentStage).Unload()
             End If
         End If
     End Sub
@@ -52,6 +53,7 @@ Public Class ClearPage
         MW.TP.Page.Activated = True
         MW.TP.Page.Visibility = Visibility.Visible
         MW.GP.Visibility = Visibility.Hidden
+        STG.Stages(STG.CurrentStage).Unload()
     End Sub
     Private Sub BT_Retry_Clicked() Handles BT_Retry.Clicked
         STG.Stages(STG.CurrentStage).Reset()

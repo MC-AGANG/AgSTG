@@ -266,7 +266,7 @@ Public Class STG
             _CurrentStage = Nothing
         End If
         BackLayer_BlackHole.Radius = 0
-        If Stages.Count > 0 Then
+        If Stages.Count > 0 AndAlso Stages.Count > CurrentStage Then
             Stages(CurrentStage).Unload()
         End If
         For Each s In Stages
