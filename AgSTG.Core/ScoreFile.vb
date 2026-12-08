@@ -119,7 +119,7 @@ Public Class ScoreData
     ''' 获取或设置本次游戏进行到第几关，-1代表通关
     ''' </summary>
     ''' <returns></returns>
-    Public Property Progress As Short = 1
+    Public Property Progress As Short = 0
 End Class
 ''' <summary>
 ''' 表示一个符卡的历史记录

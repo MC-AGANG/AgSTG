@@ -69,12 +69,16 @@ Public Class TitlePage
                 STG.Replays.Add(r)
             Next
             STG.Stages.Clear()
-            STG.Stages.Add(New Stage1.Stage1(rf.Difficulty))
-            STG.Stages.Add(New Stage2.Stage2(rf.Difficulty))
-            STG.Stages.Add(New Stage3.Stage3(rf.Difficulty))
-            STG.Stages.Add(New Stage4.Stage4(rf.Difficulty))
-            STG.Stages.Add(New Stage5.Stage5(rf.Difficulty))
-            STG.Stages.Add(New Stage6.Stage6(rf.Difficulty))
+            If rf.Difficulty = Difficulty.Extra Then
+                STG.Stages.Add(New StageEx.StageEx(rf.Difficulty))
+            Else
+                STG.Stages.Add(New Stage1.Stage1(rf.Difficulty))
+                STG.Stages.Add(New Stage2.Stage2(rf.Difficulty))
+                STG.Stages.Add(New Stage3.Stage3(rf.Difficulty))
+                STG.Stages.Add(New Stage4.Stage4(rf.Difficulty))
+                STG.Stages.Add(New Stage5.Stage5(rf.Difficulty))
+                STG.Stages.Add(New Stage6.Stage6(rf.Difficulty))
+            End If
             STG.Difficulty = rf.Difficulty
             STG.Reset()
             MW.GP.PropertyBoard.SetDifficulty(rf.Difficulty)

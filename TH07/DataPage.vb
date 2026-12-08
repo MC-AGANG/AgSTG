@@ -8,9 +8,10 @@ Public Class DataPage
     Public WithEvents Page As New Page
     Private GB_Difficulty As New GroupBox(32, 96, 64, 320)
     Private WithEvents BT_Easy As New Button(0, 0, 128, 32)
-    Private WithEvents BT_Normal As New Button(0, 96, 128, 32)
-    Private WithEvents BT_Hard As New Button(0, 192, 128, 32)
-    Private WithEvents BT_Lunatic As New Button(0, 288, 128, 32)
+    Private WithEvents BT_Normal As New Button(0, 72, 128, 32)
+    Private WithEvents BT_Hard As New Button(0, 144, 128, 32)
+    Private WithEvents BT_Lunatic As New Button(0, 216, 128, 32)
+    Private WithEvents BT_Extra As New Button(0, 288, 128, 32)
 
 
     Private GB_Player As New GroupBox(192, 64, 384, 32)
@@ -35,6 +36,7 @@ Public Class DataPage
         BT_Normal.Text = "普通"
         BT_Hard.Text = "困难"
         BT_Lunatic.Text = "疯狂"
+        BT_Extra.Text = "额外"
 
         BT_Reimu.Text = "博丽灵梦"
         BT_Marisa.Text = "雾雨魔理沙"
@@ -46,6 +48,7 @@ Public Class DataPage
         GB_Difficulty.Buttons.Add(BT_Normal)
         GB_Difficulty.Buttons.Add(BT_Hard)
         GB_Difficulty.Buttons.Add(BT_Lunatic)
+        GB_Difficulty.Buttons.Add(BT_Extra)
 
         GB_Player.Buttons.Add(BT_Reimu)
         GB_Player.Buttons.Add(BT_Marisa)
@@ -94,6 +97,13 @@ Public Class DataPage
         End If
     End Sub
 
+    Private Sub BT_Extra_SelectionChanged(sender As Object, Selected As Boolean) Handles BT_Extra.SelectionChanged
+        If Selected Then
+            difficulty = Difficulty.Extra
+            UpdateData()
+        End If
+    End Sub
+
     Private Sub BT_Reimu_SelectionChanged(sender As Object, Selected As Boolean) Handles BT_Reimu.SelectionChanged
         If Selected Then
             character = PlayerType.灵梦
@@ -111,12 +121,15 @@ Public Class DataPage
         For Each rs In STG.ScoreRecord.Results
             If rs.Difficulty = difficulty AndAlso rs.Character = character Then
                 For i = 0 To 9
-                    If i < 9 Then
-                        LB_Score(i).Text = CStr(i + 1) + ":" + vbTab + rs.Scores(i).Score.ToString("D10") + vbTab + rs.Scores(i).PlayerName
+                    If rs.Scores(i).Progress = 0 Then
+                        LB_Score(i).Text = CStr(i + 1) + ":" + vbTab + "--" + vbTab + rs.Scores(i).Score.ToString("D10") + vbTab + rs.Scores(i).PlayerName
+                    ElseIf rs.Scores(i).Progress = -1 Then
+                        LB_Score(i).Text = CStr(i + 1) + ":" + vbTab + "Clear" + vbTab + rs.Scores(i).Score.ToString("D10") + vbTab + rs.Scores(i).PlayerName
+                    ElseIf difficulty = Difficulty.Extra Then
+                        LB_Score(i).Text = CStr(i + 1) + ":" + vbTab + "Extra" + vbTab + rs.Scores(i).Score.ToString("D10") + vbTab + rs.Scores(i).PlayerName
                     Else
-                        LB_Score(i).Text = CStr(i + 1) + ":" + vbTab + rs.Scores(i).Score.ToString("D10") + vbTab + rs.Scores(i).PlayerName
+                        LB_Score(i).Text = CStr(i + 1) + ":" + vbTab + "Stage" + CStr(rs.Scores(i).Progress) + vbTab + rs.Scores(i).Score.ToString("D10") + vbTab + rs.Scores(i).PlayerName
                     End If
-
                 Next
             End If
         Next
