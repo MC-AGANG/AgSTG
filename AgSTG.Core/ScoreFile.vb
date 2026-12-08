@@ -38,7 +38,7 @@ Public Class ScoreFile
             rs.Difficulty = reader.ReadInt32
             rs.Character = reader.ReadInt32
             For j = 0 To RankLimit - 1
-                rs.Scores.Add(New ScoreData With {.PlayerName = reader.ReadString, .Score = reader.ReadInt64})
+                rs.Scores.Add(New ScoreData With {.PlayerName = reader.ReadString, .Score = reader.ReadInt64, .Progress = reader.ReadInt16})
             Next
             rs.Sort()
         Next
@@ -66,6 +66,7 @@ Public Class ScoreFile
             For i = 0 To RankLimit - 1
                 writer.Write(rs.Scores(i).PlayerName)
                 writer.Write(rs.Scores(i).Score)
+                writer.Write(rs.Scores(i).Progress)
             Next
         Next
         For Each sc In SpellCards
@@ -114,6 +115,11 @@ Public Class ScoreData
     ''' 获取或设置分数
     ''' </summary>
     Public Property Score As Long
+    ''' <summary>
+    ''' 获取或设置本次游戏进行到第几关，-1代表通关
+    ''' </summary>
+    ''' <returns></returns>
+    Public Property Progress As Short = 1
 End Class
 ''' <summary>
 ''' 表示一个符卡的历史记录
