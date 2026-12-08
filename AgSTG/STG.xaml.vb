@@ -328,6 +328,7 @@ Public Class STG
         SpellCardLabel.Visibility = Visibility.Hidden
         timerarea.Visibility = Visibility.Hidden
         NameArea.Visibility = Visibility.Hidden
+        RC_inv.Visibility = Visibility.Hidden
     End Sub
     ''' <summary>
     ''' 更新符卡计时器
