@@ -480,6 +480,8 @@ Public Class Texts
     Public Shared dialog0701b As StreamReader
     Public Shared dialog0702a As StreamReader
     Public Shared dialog0702b As StreamReader
+    Public Shared dialog0703a As StreamReader
+    Public Shared dialog0703b As StreamReader
     Public Shared Sub Load()
         dialog0101a = New StreamReader(New MemoryStream(MyResource.dialog0101a))
         dialog0101b = New StreamReader(New MemoryStream(MyResource.dialog0101b))
@@ -505,5 +507,7 @@ Public Class Texts
         dialog0701b = New StreamReader(New MemoryStream(MyResource.dialog0701b))
         dialog0702a = New StreamReader(New MemoryStream(MyResource.dialog0702a))
         dialog0702b = New StreamReader(New MemoryStream(MyResource.dialog0702b))
+        dialog0703a = New StreamReader(New MemoryStream(MyResource.dialog0703a))
+        dialog0703b = New StreamReader(New MemoryStream(MyResource.dialog0703b))
     End Sub
 End Class

@@ -140,7 +140,7 @@ Public Class Bullet
                 SetSize(8, 8, 2)
                 Exit Select
             Case 41
-                SetSize(64, 64, 16)
+                SetSize(64, 64, 14)
                 Exit Select
             Case 65
                 SetSize(64, 64, 20)

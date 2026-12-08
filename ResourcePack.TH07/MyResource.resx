@@ -1126,4 +1126,10 @@
   <data name="cusbullet0003" type="System.Resources.ResXFileRef, System.Windows.Forms">
     <value>Resources\cusbullet0003.png;System.Byte[], mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
+  <data name="dialog0703a" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>Resources\dialog0703a.csv;System.Byte[], mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="dialog0703b" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>Resources\dialog0703b.csv;System.Byte[], mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
 </root>

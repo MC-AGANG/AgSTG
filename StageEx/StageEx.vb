@@ -1,6 +1,5 @@
 ﻿Imports System.Math
 Imports System.Runtime.CompilerServices
-Imports System.Threading.Channels
 Imports AgSTG
 Imports ManagedBass
 Imports ResourcePack.TH07
@@ -92,8 +91,8 @@ Public Class StageEx
                     STG.Add(New Enemy(EnemyType.小妖精, Int(Rnd() * 4), 64 + Rnd() * 256, 0, 20, "1100", 300, 1.2, 150 + Rnd() * 60) With {.Act = AddressOf .EXW4})
                 End If
             Case 2500
-                STG.Add(New Enemy(EnemyType.中蝴蝶, 0, 96, 0, 100, "11110000", 300, 2, 180) With {.Act = AddressOf .EXW5})
-                STG.Add(New Enemy(EnemyType.中蝴蝶, 0, 288, 0, 100, "11110000", 300, 2, 180) With {.Act = AddressOf .EXW5})
+                STG.Add(New Enemy(EnemyType.中蝴蝶, 0, 96, 0, 100, "111100003", 300, 2, 180) With {.Act = AddressOf .EXW5})
+                STG.Add(New Enemy(EnemyType.中蝴蝶, 0, 288, 0, 100, "111100005", 300, 2, 180) With {.Act = AddressOf .EXW5})
             Case 2600 To 2750
                 If Ticks Mod 50 = 0 Then
                     STG.Add(New Enemy(EnemyType.中蝴蝶, 0, 96 + Rnd() * 192, 0, 50, "11110000", 200, 2, 180) With {.Act = AddressOf .EXW5})
@@ -114,12 +113,12 @@ Public Class StageEx
                 For i = 320 To 128 Step -64
                     STG.Add(New Enemy(EnemyType.中蝴蝶, 0, i, 0, 40, "11110000", 200, 2, 180) With {.Act = AddressOf .EXW5, .Tag = "1"})
                 Next
-            Case 3400
+            Case 3600
                 For i = 0 To 3
                     STG.Add(New Enemy(EnemyType.小妖精, 1, i * 16, 128 - i * 16, 5, "1100", 400, 2, 90) With {.Act = AddressOf .EXW6})
                     STG.Add(New Enemy(EnemyType.小妖精, 0, 384 - i * 16, 128 - i * 16, 5, "1100", 400, 2, 270) With {.Act = AddressOf .EXW6})
                 Next
-            Case 3600
+            Case 3800
                 Dim b As New Enemy.Boss(9, 128, 0) With {.Init = AddressOf .EXB9I, .Act = AddressOf .EXB9A}
                 STG.Add(b)
                 STG.Add(New Enemy.WingBoss(10, 256, 0, b) With {.Init = AddressOf .EXB10I, .Act = AddressOf .EXB10A})
@@ -385,7 +384,7 @@ Public Class B15S0
             StageEx.BG.CV_Spell.Visibility = Visibility.Hidden
             Owner.Wings(0).MoveTo(128, 128, 30)
             Owner.MoveTo(256, 128, 30)
-            Owner.Wings(0).DropItem("00000000001111111111")
+            Owner.Wings(0).DropItem("000000000011111111116")
         End If
         Return MyBase.Break()
     End Function
@@ -557,7 +556,7 @@ Public Class B15S2
             StageEx.BG.CV_Spell.Visibility = Visibility.Hidden
             Owner.MoveTo(192, 128, 30)
             Owner.Wings(0).MoveTo(192, -128, 30)
-            Owner.Wings(0).DropItem("00000000001111111111")
+            Owner.Wings(0).DropItem("000000000011111111116")
         End If
         Return MyBase.Break()
     End Function
@@ -569,12 +568,12 @@ Public Class B15S3
         Type = SpellType.Life
         UsualHP = 3200
         UsualTime = 3000
-        SpellHP = 3600
+        SpellHP = 3200
         SpellTime = 3000
         Score = 8000000
         HaveUsual = True
         Items = "000000000011111111117"
-        SpellName = "幻觉「天降横财」"
+        SpellName = "幻想「天降横财」"
         Illustration = Textures.illustrations(7)(12)
         NoBomb = True
     End Sub
@@ -607,7 +606,7 @@ Public Class B15S3
                 StageEx.BG.CV_Spell.Visibility = Visibility.Visible
                 StageEx.BG.RC_SpellBack.Fill = Textures.st07s(3)
             ElseIf Ticks > 30 Then
-                If Ticks Mod 5 = 0 Then
+                If Ticks Mod 8 = 0 Then
                     STG.Add(New Bullet(BulletType.滴弹, BulletColor.天蓝, 64 + Rnd() * 16 - 8, 0, 6, 180, 0) With {.Tag = CStr(Ticks), .Act = AddressOf .B15S3B1})
                     STG.Add(New Bullet(BulletType.滴弹, BulletColor.天蓝, 320 + Rnd() * 16 - 8, 0, 6, 180, 0) With {.Tag = CStr(-Ticks), .Act = AddressOf .B15S3B1})
                     STG.Add(New Bullet(BulletType.滴弹, BulletColor.天蓝, 150 + Rnd() * 16 - 8, 0, 6, 180, 0) With {.Tag = "x1", .Act = AddressOf .B15S3B1})
@@ -622,7 +621,7 @@ Public Class B15S3
             ResourcePack.Sounds.PlayMusic(Sounds.mu15)
             Bass.ChannelSetPosition(Sounds.mu15, Bass.ChannelGetPosition(Sounds.mu19))
             StageEx.BG.CV_Spell.Visibility = Visibility.Hidden
-            Owner.Wings(0).DropItem("00000000001111111111")
+            Owner.Wings(0).DropItem("000000000011111111116")
         End If
         Return MyBase.Break()
     End Function
@@ -739,7 +738,7 @@ Public Class B15S4
                     b.Break(True, True)
                 End If
             Next
-            Owner.Wings(0).DropItem("00000000001111111111")
+            Owner.Wings(0).DropItem("000000000011111111116")
         End If
         Return MyBase.Break()
     End Function
@@ -797,7 +796,7 @@ Public Class B15S5
                 StageEx.BG.RC_SpellBack.Fill = Textures.st07s(5)
             ElseIf Ticks >= 60 Then
                 With Owner.Wings(0)
-                    If Ticks Mod 6 = 0 Then
+                    If Ticks Mod 8 = 0 Then
                         STG.Add(New Bullet(BulletType.光玉, 6, .X + Rnd() * 128 - 64, 16, 2, 180, 0) With {.Tag = "1"})
                     End If
                     If Ticks Mod 320 = 60 Then
@@ -828,7 +827,7 @@ Public Class B15S5
             StageEx.BG.CV_Spell.Visibility = Visibility.Hidden
             Owner.Wings(0).MoveTo(128, 128, 30)
             Owner.MoveTo(256, 128, 30)
-            Owner.Wings(0).DropItem("00000000001111111111")
+            Owner.Wings(0).DropItem("000000000011111111116")
         End If
         Return MyBase.Break()
     End Function
@@ -889,7 +888,7 @@ Public Class B15S6
                 StageEx.BG.CV_Spell.Visibility = Visibility.Visible
                 StageEx.BG.RC_SpellBack.Fill = Textures.st07s(6)
             ElseIf Ticks > 30 Then
-                If Ticks Mod 10 = 0 Then
+                If Ticks Mod 12 = 0 Then
                     STG.Add(New Bullet(BulletType.椭弹, 5, ((Ticks * 2) Mod 384) + Rnd() * 32 - 16, 0, 2, 180, 0) With {.Act = AddressOf .B15S6B1})
                     STG.Add(New Bullet(BulletType.椭弹, 5, 384 - (((Ticks * 2) Mod 384) + Rnd() * 32 - 16), 0, 2, 180, 0) With {.Act = AddressOf .B15S6B1})
                 End If
@@ -917,7 +916,7 @@ Public Class B15S6
             StageEx.BG.CV_Spell.Visibility = Visibility.Hidden
             Owner.Wings(0).MoveTo(256, 128, 30)
             Owner.MoveTo(128, 128, 30)
-            Owner.Wings(0).DropItem("00000000001111111111")
+            Owner.Wings(0).DropItem("000000000011111111116")
         End If
         Return MyBase.Break()
     End Function
@@ -1009,7 +1008,7 @@ Public Class B15S7
             StageEx.BG.CV_Spell.Visibility = Visibility.Hidden
             Owner.MoveTo(192, -129, 30)
             Owner.Wings(0).MoveTo(192, 128, 30)
-            Owner.Wings(0).DropItem("00000000001111111111")
+            Owner.Wings(0).DropItem("000000000011111111116")
         End If
         Return MyBase.Break()
     End Function
@@ -1119,7 +1118,7 @@ Public Class B15S8
             Owner.Wings(0).MoveTo(256, 128, 30)
             Owner.MoveTo(128, 128, 30)
             Owner.Wings(0).Opacity = 1
-            Owner.Wings(0).DropItem("00000000001111111111")
+            Owner.Wings(0).DropItem("000000000011111111116")
         End If
         Return MyBase.Break()
     End Function
@@ -1274,7 +1273,24 @@ Public Class B15S9
     Public Overrides Function Break() As Boolean
         If AtSpell Then
             StageEx.BG.CV_Spell.Visibility = Visibility.Hidden
-            Owner.Wings(0).DropItem("00000000001111111111")
+            Owner.Wings(0).DropItem("000000000011111111116")
+            Dim s() As String
+            If STG.Player.PlayerType = PlayerType.灵梦 Then
+                Texts.dialog0703a.ReadLine()
+                s = Texts.dialog0602a.ReadLine().Split(",")
+                STG.DialogArea.LoadPlayer(Textures.illustrations(s(0)))
+                STG.DialogArea.LoadEnemy(Textures.illustrations(s(1)))
+                STG.DialogArea.LoadDialog(Texts.dialog0602a)
+                STG.DialogArea.Show()
+            Else
+                Texts.dialog0703b.ReadLine()
+                s = Texts.dialog0602b.ReadLine().Split(",")
+                STG.DialogArea.LoadPlayer(Textures.illustrations(s(0)))
+                STG.DialogArea.LoadEnemy(Textures.illustrations(s(1)))
+                STG.DialogArea.LoadDialog(Texts.dialog0602b)
+                STG.DialogArea.Show()
+            End If
+            StageEx.finished = True
         End If
         Return MyBase.Break()
     End Function

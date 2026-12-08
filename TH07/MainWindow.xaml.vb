@@ -58,6 +58,7 @@ Class MainWindow
                 For j = 1 To 4
                     STG.ScoreRecord.Results.Add(New Ranking With {.Character = i, .Difficulty = j})
                 Next
+                STG.ScoreRecord.Results.Add(New Ranking With {.Character = i, .Difficulty = Difficulty.Extra})
             Next
             STG.ScoreRecord.Save(Environment.CurrentDirectory + "\Score.bin")
         End If

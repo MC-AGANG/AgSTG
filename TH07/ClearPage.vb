@@ -67,7 +67,7 @@ Public Class ClearPage
                 If rk.Character = STG.PlayerID AndAlso rk.Difficulty = STG.Difficulty Then
                     If STG.Score > rk.Scores(9).Score Then
                         Dim name As String = InputBox("输入你的昵称", "得分上榜")
-                        rk.Scores.Add(New ScoreData With {.PlayerName = name, .Score = STG.Score})
+                        rk.Scores.Add(New ScoreData With {.PlayerName = name, .Score = STG.Score, .Progress = -1})
                         STG.ScoreRecord.Save(Environment.CurrentDirectory + "\score.bin")
                     End If
                     Exit For
