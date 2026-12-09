@@ -54,6 +54,7 @@ Public MustInherit Class Player
         Layer2.Opacity = 0
         Layer3.Opacity = 0
         IsEnabled = False
+        Panel.SetZIndex(Me, 1)
     End Sub
     ''' <summary>
     ''' 触发撞弹

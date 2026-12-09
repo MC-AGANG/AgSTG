@@ -168,6 +168,7 @@ Public Class Bullet
                 Background = Textures.bulletin(14)
             End If
         End If
+        Panel.SetZIndex(Me, 1)
     End Sub
     Public Overrides Sub Render()
         If Ticks <= 10 Then

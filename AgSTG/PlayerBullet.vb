@@ -50,6 +50,7 @@ Public MustInherit Class PlayerBullet
             Damage = 4
             Opacity = 0.8
             Speed = 24
+            Panel.SetZIndex(Me, 0)
         End Sub
         Public Overrides Sub Render()
             If FadeOutFrame = 0 Then
@@ -81,6 +82,7 @@ Public MustInherit Class PlayerBullet
             Speed = 2
             Background = Textures.player_bullet(0, 1, 0)
             Opacity = 0.75
+            Panel.SetZIndex(Me, 0)
         End Sub
         Public Overrides Sub Render()
             If FadeOutFrame = 0 Then
@@ -126,6 +128,7 @@ Public MustInherit Class PlayerBullet
             SetSize(16, 64, 8)
             Damage = 2
             Speed = 24
+            Panel.SetZIndex(Me, 0)
         End Sub
         Public Overrides Sub Render()
             If FadeOutFrame = 0 Then
@@ -188,6 +191,7 @@ Public MustInherit Class PlayerBullet
             Layer1.Height = 128
             Layer2.Height = 128
             Layer3.Height = 128
+            Panel.SetZIndex(Me, 0)
         End Sub
         Public Overrides Sub Render()
             Dim Distance As Vector
@@ -301,6 +305,7 @@ Public MustInherit Class PlayerBullet
             Opacity = 0.8
             Speed = 24
             Background = Textures.player_bullet(1, 0, 0)
+            Panel.SetZIndex(Me, 0)
         End Sub
         Public Overrides Sub Render()
             If FadeOutFrame = 0 Then
@@ -334,6 +339,7 @@ Public MustInherit Class PlayerBullet
             Opacity = 0.8
             cx = X
             cy = Y
+            Panel.SetZIndex(Me, 0)
         End Sub
         Public Overrides Sub Render()
             If FadeOutFrame = 0 Then
@@ -385,6 +391,7 @@ Public MustInherit Class PlayerBullet
             Speed = 0
             Background = Textures.player_bullet(1, 2, 0)
             Opacity = 0.75
+            Panel.SetZIndex(Me, 0)
         End Sub
         Public Overrides Sub Render()
             If Ticks < 20 Then
@@ -442,6 +449,7 @@ Public MustInherit Class PlayerBullet
             STG.Player.Speed = 1
             Opacity = 0
             Damage = 10
+            Panel.SetZIndex(Me, 0)
         End Sub
         Public Overrides Sub Render()
             If Ticks < 10 Then
